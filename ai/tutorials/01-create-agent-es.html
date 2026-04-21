@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cómo crear tu primer Agente</title>
+  <link rel="stylesheet" href="../lib/reveal.css">
+  <link rel="stylesheet" href="../lib/theme-black.css">
+  <link rel="stylesheet" href="../lib/monokai.css">
+  <style>/* styles moved to end of body for CDN compatibility */</style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- COVER -->
+      <section class="center">
+        <h1>Cómo crear tu primer <span class="accent">Agente</span></h1>
+        <p class="muted" style="font-size:1.1em;">Vas a construir un <code>meeting-notes-summarizer</code> que convierte una transcripción en Decisiones, Tareas y Preguntas abiertas.</p>
+        <p style="margin-top:1.6em;">
+          <span class="badge badge-indigo">~15 min</span>
+          <span class="badge badge-green">Principiante</span>
+        </p>
+        <p class="muted small" style="margin-top:2em;">Apretá Espacio para empezar.</p>
+              <aside class="notes">Bienvenidos. Asegurate de que todas las pantallas muestren la diapositiva de titulo antes de continuar.</aside>
+      </section>
+
+      <!-- WHAT YOU'LL BUILD -->
+      <section>
+        <h2>Lo que vas a <span class="accent">construir</span></h2>
+        <p style="font-size:0.85em;">Al terminar, tendrás:</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.85em; margin:0; color:white; font-weight:600;">El resultado final</p>
+          <p style="font-size:0.75em; margin:0.4em 0 0 0; color:#d4d4d8;">
+            Un archivo llamado <code>meeting-notes-summarizer.md</code> guardado en tu proyecto. Pegás cualquier transcripción de reunión en Claude Code, pedís un resumen y recibís tres secciones limpias siempre.
+          </p>
+          <pre style="font-size:0.5em; margin-top:0.8em;"><code class="language-text" data-trim>
+Pegás:   una transcripción desordenada
+Pedís:   "summarize these meeting notes"
+Recibís:
+  Decisions
+    - Launch the spring campaign on May 3.
+  Action Items
+    - Ana: finalize the landing page copy by Apr 22.
+  Open Questions
+    - Do we need legal review for the giveaway terms?
+          </code></pre>
+        </div>
+              <aside class="notes">Mostra la forma del resultado esperado en tu pantalla. Los estudiantes necesitan una imagen mental antes de arrancar.</aside>
+      </section>
+
+      <!-- BEFORE YOU START -->
+      <section>
+        <h2>Antes de <span class="accent">empezar</span></h2>
+        <p style="font-size:0.8em;">Marcá cada casilla antes de continuar:</p>
+        <ul style="list-style:none; padding-left:0;">
+          <li>☐ Claude Code instalado y podés abrir una sesión de chat con él.</li>
+          <li>☐ Tenés una carpeta de proyecto en tu computadora (cualquier carpeta que uses con Claude Code sirve. "Carpeta" y "directorio" son lo mismo).</li>
+          <li>☐ Tenés un editor de texto abierto, como VS Code, Cursor, TextEdit (Mac) o Bloc de notas (Windows).</li>
+        </ul>
+        <p class="muted small" style="margin-top:1em;">¿Te falta alguna? Resolvela ahora y volvé. Los pasos de abajo asumen que todas están marcadas.</p>
+        <p class="muted small"><strong>¿Sin carpeta de proyecto?</strong> Cualquier carpeta vacía del Escritorio sirve.</p>
+        <p class="muted small"><strong>¿Sin editor?</strong> TextEdit viene con cada Mac (abrí Spotlight con <code>Cmd</code> + <code>Espacio</code>, escribí TextEdit, apretá Enter). Bloc de notas viene con cada Windows (apretá la tecla Windows, escribí Bloc de notas, apretá Enter). VS Code es gratis en code.visualstudio.com.</p>
+              <aside class="notes">Recorre el aula. Comproba que todos tengan Claude Code abierto. Aqui se pierden si no estan listos.</aside>
+      </section>
+
+      <!-- WRITE IN ENGLISH -->
+      <section>
+        <h2>Escribí tus agentes en <span class="accent">inglés</span></h2>
+        <p style="font-size:0.8em;">Aunque vos y tu equipo trabajen en español, escribí el texto que va <strong>dentro</strong> de agentes, prompts, skills, comandos y hooks en inglés. Tres razones:</p>
+        <ul style="font-size:0.78em;">
+          <li><strong>Los modelos están entrenados sobre todo en inglés.</strong> Siguen instrucciones en inglés con más fiabilidad.</li>
+          <li><strong>El inglés gasta menos tokens.</strong> Mismo significado, menos coste, respuestas más rápidas, más espacio libre en el contexto.</li>
+          <li><strong>Mejor obediencia a las instrucciones.</strong> Palabras como "must", "never", "only" pesan más en inglés.</li>
+        </ul>
+        <p class="muted small" style="margin-top:0.6em;">Podés seguir hablando con Claude en español. Esta regla solo aplica a los archivos que escribís para el modelo: archivos de agente, de skill, de comando, scripts de hook, system prompts.</p>
+        <p class="muted small">Todos los ejemplos de código de esta serie están en inglés a propósito. Copialos tal cual.</p>
+              <aside class="notes">Pregunta frecuente: 'Puedo escribir prompts en español?' Si para chatear, no para archivos de agente.</aside>
+      </section>
+
+      <!-- SHOW HIDDEN FOLDERS -->
+      <section>
+        <h2>Una cosa que <span class="accent-amber">activar primero</span></h2>
+        <p style="font-size:0.8em;">En el siguiente paso vas a trabajar con una carpeta llamada <code>.claude</code>. Las carpetas cuyo nombre empieza por punto están <strong>ocultas por defecto</strong>. No las vas a ver en Finder ni en el Explorador hasta que actives los elementos ocultos.</p>
+        <div class="grid-2" style="margin-top:0.8em;">
+          <div class="card">
+            <h4>Mac (Finder)</h4>
+            <p style="font-size:0.7em;">Abrí Finder y apretá <code>Cmd</code> + <code>Shift</code> + <code>.</code> (punto). Las carpetas ocultas aparecen. Apretá la misma combinación otra vez para esconderlas.</p>
+          </div>
+          <div class="card">
+            <h4>Windows (Explorador)</h4>
+            <p style="font-size:0.7em;">Abrí el Explorador, andá a la pestaña <code>Vista</code> y marcá <code>Elementos ocultos</code>. En Windows 11: <code>Vista &rarr; Mostrar &rarr; Elementos ocultos</code>.</p>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top:0.8em;">Hacelo una vez ahora. Cada tutorial de la serie usa una carpeta <code>.claude</code>.</p>
+        <p class="muted small">En gestores de archivos de Linux (Nautilus, Files): apretá <code>Ctrl</code> + <code>H</code> para mostrar u ocultar elementos.</p>
+              <aside class="notes">Hacelo en vivo en tu pantalla. La mitad de la sala no encuentra el atajo sin verlo.</aside>
+      </section>
+
+      <!-- STEP 1: open .claude/agents -->
+      <section>
+        <h2>Paso 1: <span class="accent">Abrí la carpeta de agentes</span></h2>
+        <p style="font-size:0.8em;">En Finder (Mac) o Explorador (Windows), abrí tu carpeta de proyecto y buscá una subcarpeta llamada <code>.claude/agents</code>. Si no la ves, o necesitás activar los elementos ocultos (diapositiva anterior) o crearla a mano. Hacé clic derecho dentro de la carpeta del proyecto, elegí <code>Nueva carpeta</code> y ponele de nombre <code>.claude</code>. Después abrí esa carpeta y creá otra dentro llamada <code>agents</code>.</p>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">Deberías ver:</span></p>
+        <pre style="font-size:0.5em;"><code class="language-text" data-trim>
+mi-proyecto/
+  .claude/
+    agents/     <- aquí vivirá tu archivo de agente
+          </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">¿Listo? Apretá Espacio para el Paso 2.</p>
+        <p class="muted small"><strong>Aviso de Mac:</strong> al escribir un nombre de carpeta que empieza por punto, Finder puede preguntar "¿estás seguro?". Apretá <code>Usar "."</code> y continuá.</p>
+        <p class="muted small"><strong>Truco Windows:</strong> el Explorador no te dejará nombrar una carpeta solo <code>.claude</code>. Escribí <code>.claude.</code> (con punto al final) y Windows lo guardará como <code>.claude</code>.</p>
+              <aside class="notes">Dale 2 minutos. Recorre la sala para revisar la estructura de carpetas.</aside>
+      </section>
+
+      <!-- STEP 2: create the file -->
+      <section>
+        <h2>Paso 2: <span class="accent">Creá el archivo del agente</span></h2>
+        <p style="font-size:0.8em;">Dentro de <code>.claude/agents/</code>, creá un archivo vacío y ponele exactamente este nombre:</p>
+        <pre data-id="step2" style="font-size:0.6em;"><code class="language-text" data-trim>
+meeting-notes-summarizer.md
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;">La terminación <code>.md</code> es importante. Marcá el archivo como Markdown (un formato de texto plano). Abrí el archivo en tu editor para poder pegar contenido en el siguiente paso.</p>
+        <p class="muted small" style="margin-top:0.6em;">¿Listo? Apretá Espacio para el Paso 3.</p>
+        <p class="muted small"><strong>Nombre del archivo = nombre del agente.</strong> Mantenlo en minúsculas con guiones, sin espacios.</p>
+        <p class="muted small"><strong>Cuidado con la extensión.</strong> TextEdit en Mac puede guardar el archivo como <code>meeting-notes-summarizer.md.txt</code>. Elegí <code>Formato &rarr; Convertir en texto sin formato</code> antes de guardar, o renombralo después para quitar el <code>.txt</code>. En el Bloc de notas de Windows, en el cuadro Guardar pon <code>Tipo</code> en <code>Todos los archivos</code> y escribí el nombre completo incluyendo <code>.md</code>.</p>
+              <aside class="notes">Cuidado con .md.txt en Mac. Mostra la correccion del menu Formato en vivo.</aside>
+      </section>
+
+      <!-- STEP 3: paste frontmatter -->
+      <section>
+        <h2>Paso 3: <span class="accent">Pegá la cabecera</span></h2>
+        <p style="font-size:0.8em;">Pegá este bloque al principio del archivo. El bloque entre las dos líneas de tres guiones se llama <strong>frontmatter</strong>: un pequeño panel de ajustes para el archivo. Los tres guiones de la primera y última línea son obligatorios.</p>
+        <pre data-id="step3" style="font-size:0.55em;"><code class="language-yaml" data-trim data-line-numbers>
+---
+name: meeting-notes-summarizer
+description:
+tools: Read
+model: sonnet
+---
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;">Deja <code>description:</code> vacío por ahora. Lo rellenas en el siguiente paso. Guardá el archivo.</p>
+        <p class="muted small" style="margin-top:0.6em;">¿Listo? Apretá Espacio para el Paso 4.</p>
+        <p class="muted small"><code>tools: Read</code> significa que el agente puede leer texto pero no puede modificar archivos de tu computadora. <code>model: sonnet</code> elige un modelo Claude rápido y capaz. Todo lo que vaya debajo del <code>---</code> de cierre serán las instrucciones del agente.</p>
+              <aside class="notes">Deciles que copien y peguen, no que tipeen. Los errores en los --- rompen todo.</aside>
+      </section>
+
+      <!-- STEP 4: description good vs bad -->
+      <section>
+        <h2>Paso 4: <span class="accent">Escribí la descripción</span></h2>
+        <p style="font-size:0.8em;">La <code>description</code> es cómo Claude decide cuándo elegir este agente. Nombra la entrada, la salida y cuándo usarlo.</p>
+        <div class="compare-bad" style="font-size:0.7em;">
+          <strong style="color:#fca5a5;">Mala:</strong> <code>description: ayuda con reuniones</code>
+        </div>
+        <div class="compare-good" style="font-size:0.7em;">
+          <strong style="color:#6ee7b7;">Buena:</strong> <code>description: Toma una transcripción de reunión y devolvé tres secciones: Decisiones, Tareas con responsable y fecha, y Preguntas abiertas. Úsalo cuando pidan resumir notas de reunión.</code>
+        </div>
+        <p style="font-size:0.75em; margin-top:0.6em;">Sustituí la línea vacía <code>description:</code> por la versión Buena. Guardá el archivo.</p>
+        <p class="muted small" style="margin-top:0.6em;">¿Listo? Apretá Espacio para el Paso 5.</p>
+              <aside class="notes">Buen momento para preguntar: 'Que hace mala a una descripcion?' Dejalos responder.</aside>
+      </section>
+
+      <!-- STEP 5: paste instructions body -->
+      <section>
+        <h2>Paso 5: <span class="accent">Pegá las instrucciones</span></h2>
+        <p style="font-size:0.8em;">Debajo del <code>---</code> de cierre, pegá esto. Le dice al agente cómo es un buen resumen.</p>
+        <pre data-id="step5" style="font-size:0.42em;"><code class="language-markdown" data-trim data-line-numbers>
+You summarize meeting transcripts into three sections, in this order:
+
+## Decisions
+One bullet per decision the group actually made. Start with a verb.
+
+## Action Items
+One bullet per task, in the form: Owner: task, due date.
+If no owner or date was given, write "owner: TBD" or "due: TBD".
+
+## Open Questions
+One bullet per question that came up and was NOT resolved.
+
+Rules:
+- Keep bullets short. One line each.
+- Do not copy the transcript back. Summarize only.
+- If a section has nothing, write "None" under its heading.
+
+Example output:
+
+## Decisions
+- Launch the spring campaign on May 3.
+
+## Action Items
+- Ana: finalize landing page copy, due Apr 22.
+
+## Open Questions
+- Does the giveaway need legal review?
+        </code></pre>
+        <p class="muted small" style="margin-top:0.3em;">Guardá el archivo. ¿Listo? Apretá Espacio para el Paso 6.</p>
+              <aside class="notes">Es el pegado mas largo. Dale 90 segundos. Recorre la sala.</aside>
+      </section>
+
+      <!-- STEP 6: reload -->
+      <section>
+        <h2>Paso 6: <span class="accent">Recargá Claude Code</span></h2>
+        <p style="font-size:0.8em;">Claude Code solo ve archivos de agente nuevos al arrancar o al recargar agentes. Hacé una de estas dos:</p>
+        <pre data-id="step6" style="font-size:0.55em;"><code class="language-text" data-trim data-line-numbers>
+Opción A: dentro de Claude Code, escribí
+   /agents
+y apretá Enter. Deberías ver "meeting-notes-summarizer" en la lista.
+
+Opción B: cerrá Claude Code y empezá una sesión nueva.
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">Deberías ver:</span> tu nuevo agente en la lista.</p>
+        <p class="muted small" style="margin-top:0.6em;">¿Listo? Apretá Espacio para el Paso 7.</p>
+        <p class="muted small"><strong>¿No aparece?</strong> Comprobá que el archivo termina en <code>.md</code>, está dentro de <code>.claude/agents/</code> y la cabecera tiene <code>---</code> en su primera y última línea.</p>
+              <aside class="notes">Si /agents no lo muestra, que cierren y reinicien. No debuguees en clase.</aside>
+      </section>
+
+      <!-- STEP 7: test with transcript -->
+      <section>
+        <h2>Paso 7: <span class="accent">Probalo con una transcripción real</span></h2>
+        <p style="font-size:0.8em;">En Claude Code, pegá esta transcripción falsa de una reunión de marketing y pide "resume estas notas de reunión":</p>
+        <pre data-id="step7" style="font-size:0.45em;"><code class="language-text" data-trim data-line-numbers>
+Ana: Fijamos el lanzamiento de la campaña de primavera para el 3 de mayo.
+Diego: Me sirve. Me quedo con el presupuesto de anuncios. Necesito números finales de Sofía antes del 25 de abril.
+Sofía: Ok. Todavía le debo a Ana el copy de la landing. Lo mando antes del 22 de abril.
+Ana: Una duda, ¿hace falta que legal revise las bases del sorteo?
+Diego: No lo tengo claro, lo aparcamos y decidimos la semana que viene.
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.4em;"><span class="accent-green">Deberías ver:</span> tres títulos (Decisiones, Tareas, Preguntas abiertas) con los elementos correctos debajo de cada uno.</p>
+        <p class="muted small" style="margin-top:0.4em;">¿Tres secciones en la forma correcta? Ya está.</p>
+        <p class="muted small">Tu redacción exacta variará. Lo que importa es la forma: tres secciones en orden, viñetas debajo, responsables y fechas en las tareas, y la pregunta del sorteo/legal bajo Preguntas abiertas.</p>
+              <aside class="notes">Ejecutalo en tu pantalla primero para que vean la salida esperada.</aside>
+      </section>
+
+      <!-- TROUBLESHOOTING -->
+      <section>
+        <h2><span class="accent">Solución de problemas</span></h2>
+        <table style="font-size:0.6em; width:100%; border-collapse:collapse;">
+          <thead>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.15);">
+              <th style="text-align:left; padding:0.4em;">Ves</th>
+              <th style="text-align:left; padding:0.4em;">Causa</th>
+              <th style="text-align:left; padding:0.4em;">Solución</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">Claude responde normal e ignora al agente.</td>
+              <td style="padding:0.4em;">La <code>description</code> es demasiado vaga para que Claude la elija.</td>
+              <td style="padding:0.4em;">Reescribe la descripción nombrando entrada, salida y frase gatillo. Recarga con <code>/agents</code>.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">Te devuelve un párrafo en vez de tres secciones.</td>
+              <td style="padding:0.4em;">Las instrucciones están demasiado sueltas.</td>
+              <td style="padding:0.4em;">Abrí el archivo y agregá "Usá siempre los tres títulos exactos. No escribas texto fuera de ellos." Guardá y recargá.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">Las tareas salen sin responsable ni fecha.</td>
+              <td style="padding:0.4em;">El agente es educado y omite lo que falta.</td>
+              <td style="padding:0.4em;">En tu prompt agregá: "Para cada tarea incluye responsable y fecha. Si falta, escribí TBD."</td>
+            </tr>
+            <tr>
+              <td style="padding:0.4em;">El agente repetí la transcripción en vez de resumir.</td>
+              <td style="padding:0.4em;">Las instrucciones no lo prohibían con suficiente fuerza.</td>
+              <td style="padding:0.4em;">Editá el archivo y agregá arriba: "No cites ni repitas la transcripción. Solo resume." Recargá.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="muted small" style="margin-top:0.6em;"><strong>¿Sigues atascado?</strong> Leé el archivo del agente de arriba abajo. La mayoría de los problemas son un fallo en la cabecera o un <code>---</code> que falta.</p>
+              <aside class="notes">Pregunta si alguien tuvo un problema antes de mostrar esta diapositiva.</aside>
+      </section>
+
+      <!-- WHAT YOU LEARNED -->
+      <section class="center">
+        <p style="font-size:0.7em; color:#a1a1aa; margin:0 0 0.8em 0; letter-spacing:0.18em; text-transform:uppercase;">Lo que aprendiste</p>
+        <ul style="display:inline-block; text-align:left; font-size:0.85em;">
+          <li>Podés crear un agente guardando un archivo markdown en <code>.claude/agents/</code>.</li>
+          <li>Una buena <code>description</code> es lo que hace que Claude elija el agente correcto.</li>
+          <li>Instrucciones claras con un ejemplo te dan la misma forma de salida cada vez.</li>
+        </ul>
+              <aside class="notes">Repaso rapido. Pedi a alguien que nombre algo que aprendio.</aside>
+      </section>
+
+      <!-- EXERCISE -->
+      <section>
+        <h2><span class="badge badge-amber">Ejercicio</span> Crea un segundo agente</h2>
+        <p style="font-size:0.8em;">Ahora que sabes como crear un agente, crea uno desde cero por tu cuenta.</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.85em; margin:0; color:white; font-weight:600;">Tu tarea (5-10 min)</p>
+          <p style="font-size:0.75em; margin:0.4em 0 0 0; color:#d4d4d8;">
+            Crea un agente <code>email-subject-liner.md</code> en <code>.claude/agents/</code> que reciba el cuerpo de un email y devuelva 3 opciones de asunto: una formal, una amigable y una corta.
+          </p>
+        </div>
+        <ul style="font-size:0.72em; margin-top:0.6em;">
+          <li>Escribi una <code>description</code> clara que nombre la entrada, la salida y la frase de activación.</li>
+          <li>Incluí un ejemplo de buena salida en las instrucciones.</li>
+          <li>Probalo pegando un email real y pidiendo asuntos.</li>
+        </ul>
+        <p class="muted small" style="margin-top:0.6em;"><span class="accent-green">Listo cuando:</span> obtengas tres asuntos distintos con el tono correcto para cada uno.</p>
+        <aside class="notes">Dales 7-8 minutos. Recorre la sala. Problema común: descripción demasiado vaga. Recordales el ejemplo bueno vs malo del Paso 4.</aside>
+      </section>
+
+
+      <!-- NEXT STEPS -->
+      <section class="center">
+        <h2>Siguientes <span class="accent">pasos</span></h2>
+        <p style="font-size:0.9em; margin-top:1em;">Continuá con:</p>
+        <p style="font-size:1em;">
+          <a href="./02-multifile-framework-es.html" class="accent">02 &middot; Divide tu agente en varios archivos</a>
+        </p>
+        <p class="muted small" style="margin-top:2em;">Tutoriales de IA de Roxom &bull; Cómo crear tu primer Agente</p>
+              <aside class="notes">Dale 2 minutos. Recorre la sala para revisar la estructura de carpetas.</aside>
+      </section>
+
+    </div>
+  </div>
+  <img src="../img/roxom_logo_light.png" class="roxom-watermark" alt="">
+  <script src="../lib/reveal.js"></script>
+  <script src="../lib/notes.js"></script>
+  <script src="../lib/highlight.js"></script>
+  <script>if(typeof Reveal==="undefined"||typeof RevealNotes==="undefined"){document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css"><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"><\/script><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"><\/script><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"><\/script>');}</script>
+  <script>Reveal.initialize({ hash: true, slideNumber: false, transition: 'slide', width: 1280, height: 720, margin: 0.04, minScale: 0.2, maxScale: 1.5, plugins: [ RevealNotes, (typeof RevealHighlight !== 'undefined' ? RevealHighlight : null) ].filter(Boolean) });</script>
+<style>
+:root { --r-heading-text-transform: none; --r-main-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font-weight: 700; --r-main-font-size: 38px; }
+    .reveal { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 { text-transform: none !important; font-weight: 700 !important; }
+    .reveal h1 { font-size: 2em; }
+    .reveal h2 { font-size: 1.4em; }
+    .reveal .slides section { text-align: left; padding: 0 40px; overflow: hidden; box-sizing: border-box; }
+    .reveal .slides section.center { text-align: center; }
+    .accent { color: #818cf8; }
+    .accent-green { color: #6ee7b7; }
+    .accent-amber { color: #fcd34d; }
+    .muted { color: #a1a1aa; }
+    .small { font-size: 0.7em; }
+    .reveal ul { font-size: 0.75em; line-height: 1.6; }
+    .reveal li { margin-bottom: 0.3em; }
+    .card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 0.8em; overflow: hidden; }
+    .card h4 { margin: 0 0 0.3em 0; color: #818cf8; font-size: 0.8em; }
+    .card p { margin: 0; font-size: 0.6em; color: #a1a1aa; line-height: 1.4; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1em; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.6em; }
+    .badge { display: inline-block; padding: 0.2em 0.7em; border-radius: 999px; font-size: 0.55em; font-weight: 600; vertical-align: middle; margin-left: 0.3em; }
+    .badge-indigo { background: rgba(99,102,241,0.2); color: #a5b4fc; }
+    .badge-green { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .badge-amber { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .badge-red { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .highlight-box { background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1)); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 1.5em; margin: 0.8em 0; }
+    .big-number { font-size: 3.5em; font-weight: 800; color: #818cf8; line-height: 1; }
+    .stat-label { font-size: 0.65em; color: #a1a1aa; margin-top: 0.3em; }
+    .compare-good { border-left: 3px solid #10b981; padding-left: 1em; margin: 0.5em 0; }
+    .compare-bad { border-left: 3px solid #ef4444; padding-left: 1em; margin: 0.5em 0; }
+    blockquote { border-left: 3px solid #818cf8; padding-left: 1em; font-style: italic; color: #d4d4d8; }
+    .reveal pre { box-shadow: none; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; }
+    .reveal pre code { border-radius: 12px; padding: 1em 1.2em; max-height: 520px; font-family: 'SFMono-Regular', Menlo, Consolas, monospace; }
+    .reveal table { font-size: 0.7em; }
+    .reveal table th { color: #818cf8; font-weight: 600; }
+    .reveal code { background: rgba(255,255,255,0.08); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
+.roxom-watermark {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  height: 64px;
+  width: auto;
+  opacity: 1;
+  filter: invert(1);
+  pointer-events: none;
+  z-index: 10;
+}
+@media print { .roxom-watermark { opacity: 0.35; } }
+</style>
+</body>
+</html>

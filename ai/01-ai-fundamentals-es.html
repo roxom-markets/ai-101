@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IA para todos - Entendiendo las herramientas que moldean nuestro trabajo</title>
+  <link rel="stylesheet" href="lib/reveal.css">
+  <link rel="stylesheet" href="lib/theme-black.css">
+  <style>/* styles moved to end of body for CDN compatibility */</style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Slide 1: Título -->
+      <section class="center">
+        <h1>IA para <span class="accent">todos</span></h1>
+        <p class="muted" style="font-size:1.1em;">Entendiendo las herramientas que moldean nuestro trabajo</p>
+        <p class="muted small" style="margin-top:2em;">Roxom 2026</p>
+        <aside class="notes">
+          <strong>Abrir con calidez. Establecer expectativas.</strong>
+          <ul>
+            <li>1 hora, las preguntas son bienvenidas en todo momento.</li>
+            <li>Sin jerga que no puedas preguntar durante la sesión.</li>
+            <li>Al final: sabrás qué es la IA, cómo usarla y por dónde empezar.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 2: Por qué importa -->
+      <section class="center">
+        <h2>¿Por qué <span class="accent">importa</span>?</h2>
+        <div class="highlight-box" style="margin-top:1.8em;">
+          <p style="font-size:1.05em; margin:0; color:white; font-weight:600;">La IA pasó de los laboratorios de investigación al trabajo de todos los días.</p>
+          <p style="font-size:0.9em; margin:0.8em 0 0 0;">Cada rol en la empresa puede usarla para trabajar más rápido y dedicar más tiempo a lo que solo los humanos pueden hacer.</p>
+        </div>
+        <p class="muted small" style="margin-top:2em;">La pregunta ya no es "¿voy a usar IA?" Es "¿qué tan bien la voy a usar?"</p>
+        <aside class="notes">
+          <strong>Aterriza el encuadre: esto es inevitable, hay que adelantarse.</strong>
+          <ul>
+            <li>Lee la línea de cierre lentamente.</li>
+            <li>Opcional: menciona algo concreto que un colega hizo con IA recientemente.</li>
+            <li>Salta rápido si vas con tiempo justo; el siguiente slide lleva el mensaje.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 3: IA en cada departamento -->
+      <section>
+        <h2>IA en cada <span class="accent">departamento</span></h2>
+        <svg viewBox="0 0 900 430" style="width:100%;max-width:800px;display:block;margin:0.4em auto;">
+          <rect x="30" y="10" width="260" height="85" rx="12" fill="rgba(99,102,241,0.12)" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="160" y="42" text-anchor="middle" fill="white" font-size="15" font-weight="600">Growth</text>
+          <text x="160" y="65" text-anchor="middle" fill="#a1a1aa" font-size="11">Creación de contenido, análisis de audiencia,</text>
+          <text x="160" y="81" text-anchor="middle" fill="#a1a1aa" font-size="11">optimización de campañas</text>
+
+          <rect x="320" y="10" width="260" height="85" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="450" y="42" text-anchor="middle" fill="white" font-size="15" font-weight="600">Markets</text>
+          <text x="450" y="65" text-anchor="middle" fill="#a1a1aa" font-size="11">Análisis de trading, reportes de mercado,</text>
+          <text x="450" y="81" text-anchor="middle" fill="#a1a1aa" font-size="11">insights de datos de exchanges</text>
+
+          <rect x="610" y="10" width="260" height="85" rx="12" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1.5"/>
+          <text x="740" y="42" text-anchor="middle" fill="white" font-size="15" font-weight="600">Operaciones</text>
+          <text x="740" y="65" text-anchor="middle" fill="#a1a1aa" font-size="11">Documentación de procesos, reportes,</text>
+          <text x="740" y="81" text-anchor="middle" fill="#a1a1aa" font-size="11">automatización de flujos</text>
+
+          <rect x="30" y="105" width="260" height="85" rx="12" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="160" y="137" text-anchor="middle" fill="white" font-size="15" font-weight="600">Finanzas</text>
+          <text x="160" y="160" text-anchor="middle" fill="#a1a1aa" font-size="11">Análisis de datos, generación de reportes,</text>
+          <text x="160" y="176" text-anchor="middle" fill="#a1a1aa" font-size="11">identificación de tendencias</text>
+
+          <rect x="320" y="105" width="260" height="85" rx="12" fill="rgba(236,72,153,0.12)" stroke="#ec4899" stroke-width="1.5"/>
+          <text x="450" y="137" text-anchor="middle" fill="white" font-size="15" font-weight="600">RRHH</text>
+          <text x="450" y="160" text-anchor="middle" fill="#a1a1aa" font-size="11">Descripciones de puesto, docs de onboarding,</text>
+          <text x="450" y="176" text-anchor="middle" fill="#a1a1aa" font-size="11">redacción de políticas</text>
+
+          <rect x="610" y="105" width="260" height="85" rx="12" fill="rgba(99,102,241,0.12)" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="740" y="137" text-anchor="middle" fill="white" font-size="15" font-weight="600">Ingeniería</text>
+          <text x="740" y="160" text-anchor="middle" fill="#a1a1aa" font-size="11">Generación de código, revisiones, tests,</text>
+          <text x="740" y="176" text-anchor="middle" fill="#a1a1aa" font-size="11">documentación, debugging</text>
+
+          <rect x="30" y="200" width="260" height="85" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="160" y="232" text-anchor="middle" fill="white" font-size="15" font-weight="600">Producto</text>
+          <text x="160" y="255" text-anchor="middle" fill="#a1a1aa" font-size="11">Redacción de specs, user research,</text>
+          <text x="160" y="271" text-anchor="middle" fill="#a1a1aa" font-size="11">análisis competitivo</text>
+
+          <rect x="320" y="200" width="260" height="85" rx="12" fill="rgba(236,72,153,0.12)" stroke="#ec4899" stroke-width="1.5"/>
+          <text x="450" y="232" text-anchor="middle" fill="white" font-size="15" font-weight="600">Diseño</text>
+          <text x="450" y="255" text-anchor="middle" fill="#a1a1aa" font-size="11">Moodboards, variaciones de copy,</text>
+          <text x="450" y="271" text-anchor="middle" fill="#a1a1aa" font-size="11">exploración de layouts</text>
+
+          <rect x="610" y="200" width="260" height="85" rx="12" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1.5"/>
+          <text x="740" y="232" text-anchor="middle" fill="white" font-size="15" font-weight="600">Comms</text>
+          <text x="740" y="255" text-anchor="middle" fill="#a1a1aa" font-size="11">Anuncios, comunicados de prensa,</text>
+          <text x="740" y="271" text-anchor="middle" fill="#a1a1aa" font-size="11">posts en redes sociales</text>
+
+          <rect x="175" y="305" width="550" height="105" rx="12" fill="rgba(99,102,241,0.08)" stroke="#818cf8" stroke-width="1" stroke-dasharray="4"/>
+          <text x="450" y="333" text-anchor="middle" fill="#a1a1aa" font-size="12" font-style="italic">¿No ves tu rol aquí? La IA también ayuda ahí.</text>
+          <text x="450" y="365" text-anchor="middle" fill="white" font-size="14" font-weight="600">Todos se benefician de la misma habilidad clave:</text>
+          <text x="450" y="390" text-anchor="middle" fill="#818cf8" font-size="14" font-weight="600">Aprender a comunicarse con claridad con la IA</text>
+        </svg>
+        <aside class="notes">
+          <strong>Apunta a la sala: cada función está en esta grilla.</strong>
+          <ul>
+            <li>Pasada rápida, no te detengas en cada caja.</li>
+            <li>Pregunta: "¿cuál de estos reconoces en tu propio trabajo?"</li>
+            <li>Aterriza el banner: la comunicación es la habilidad, no ninguna herramienta en particular.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 4: Qué es la IA, realmente -->
+      <section>
+        <h2>¿Qué es la IA, <span class="accent">realmente</span>?</h2>
+        <p style="font-size:0.9em; margin-top:0.8em;">Olvídate de los robots de ciencia ficción. La IA de hoy es <strong>reconocimiento de patrones a escala masiva</strong>.</p>
+        <div class="highlight-box" style="margin-top:1em;">
+          <p style="font-size:0.85em; margin:0;">Piénsalo como un <span class="accent">asistente muy bien leído</span> que ha estudiado miles de millones de documentos, conversaciones y ejemplos. Haces una pregunta, y recurre a todo ese conocimiento para darte una respuesta útil.</p>
+        </div>
+        <p style="font-size:0.8em; margin-top:1em;" class="muted">No puede pensar ni sentir. Encuentra patrones en los datos y los usa para generar respuestas útiles.</p>
+        <aside class="notes">
+          <strong>Mata la imagen de Terminator. Reemplaza con "asistente bien leído."</strong>
+          <ul>
+            <li>Enfatiza: reconocimiento de patrones, no pensamiento ni sentimiento.</li>
+            <li>Este es el modelo mental que vamos a usar el resto de la hora.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 5: La analogía -->
+      <section class="center">
+        <h2>Una forma útil de pensarlo</h2>
+        <p style="font-size:0.95em; margin-top:1.2em; color:#d4d4d8;">Le pides a alguien nuevo que redacte un email de lanzamiento de producto. <span class="muted">¿Qué haces?</span></p>
+
+        <div style="margin:1.4em auto 0; max-width:620px; text-align:left;">
+          <p style="font-size:0.85em; margin:0 0 0.6em 0;"><span class="accent" style="font-weight:700; margin-right:0.7em;">1.</span>Le pasas los detalles del producto.</p>
+          <p style="font-size:0.85em; margin:0 0 0.6em 0;"><span class="accent" style="font-weight:700; margin-right:0.7em;">2.</span>Le dices para quién es.</p>
+          <p style="font-size:0.85em; margin:0 0 0.6em 0;"><span class="accent" style="font-weight:700; margin-right:0.7em;">3.</span>Le muestras un ejemplo previo que te haya gustado.</p>
+          <p style="font-size:0.85em; margin:0 0 0.6em 0;"><span class="accent" style="font-weight:700; margin-right:0.7em;">4.</span>Revisas su borrador antes de que salga.</p>
+        </div>
+
+        <div class="highlight-box" style="margin:1.6em auto 0; max-width:620px;">
+          <p style="font-size:1.05em; margin:0; color:white; font-weight:600;">Así exactamente es como se le hace un prompt a la IA.</p>
+        </div>
+        <aside class="notes">
+          <strong>Cuenta el escenario como una historia, no como lista. Pausa en el remate.</strong>
+          <ul>
+            <li>Recorre los cuatro pasos con gestos; son acciones pequeñas que todos conocen.</li>
+            <li>Contacto visual en "así exactamente es como se le hace un prompt a la IA."</li>
+            <li>Vuelve a este slide cuando alguien se trabe más adelante.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 6: Cómo funciona -->
+      <section class="center">
+        <h2>¿Cómo <span class="accent">funciona</span>?</h2>
+        <svg viewBox="0 0 900 220" style="width:100%;max-width:800px;display:block;margin:1.2em auto;">
+          <defs>
+            <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#818cf8"/>
+            </marker>
+          </defs>
+          <rect x="30" y="50" width="200" height="120" rx="12" fill="rgba(99,102,241,0.12)" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="130" y="100" text-anchor="middle" fill="white" font-size="16" font-weight="600">Tú escribes</text>
+          <text x="130" y="125" text-anchor="middle" fill="#a1a1aa" font-size="13">un mensaje (prompt)</text>
+
+          <line x1="230" y1="110" x2="320" y2="110" stroke="#818cf8" stroke-width="2" marker-end="url(#arr1)"/>
+
+          <rect x="330" y="50" width="240" height="120" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="450" y="95" text-anchor="middle" fill="white" font-size="16" font-weight="600">La IA lo procesa</text>
+          <text x="450" y="120" text-anchor="middle" fill="#a1a1aa" font-size="13">usando patrones de su entrenamiento</text>
+          <text x="450" y="142" text-anchor="middle" fill="#a1a1aa" font-size="11">miles de millones de libros, artículos, código...</text>
+
+          <line x1="570" y1="110" x2="660" y2="110" stroke="#818cf8" stroke-width="2" marker-end="url(#arr1)"/>
+
+          <rect x="670" y="50" width="200" height="120" rx="12" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1.5"/>
+          <text x="770" y="100" text-anchor="middle" fill="white" font-size="16" font-weight="600">Recibes una respuesta</text>
+          <text x="770" y="125" text-anchor="middle" fill="#a1a1aa" font-size="13">texto, código, análisis...</text>
+        </svg>
+        <p class="muted" style="font-size:0.85em;">Como mandarle mensajes a un colega muy bien informado que nunca duerme.</p>
+        <aside class="notes">
+          <strong>Un solo flujo: tú escribes, la IA procesa, recibes una respuesta.</strong>
+          <ul>
+            <li>No entres en transformers, tokens ni matemática de entrenamiento.</li>
+            <li>Ancla en la metáfora del mensaje de texto.</li>
+            <li>Slide de transición, pasa rápido.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 7: Los proveedores de IA -->
+      <section>
+        <h2>Conoce a los <span class="accent">proveedores de IA</span></h2>
+        <div class="grid-4" style="margin-top:1em;">
+          <div class="card">
+            <h4>Anthropic</h4>
+            <p>Hace <strong style="color:white;">Claude</strong>. Conocida por seguridad, razonamiento y trabajos largos. Nuestra herramienta principal.</p>
+          </div>
+          <div class="card">
+            <h4>OpenAI</h4>
+            <p>Hace <strong style="color:white;">ChatGPT</strong> y los modelos GPT. La IA más conocida. Buena para casi todo.</p>
+          </div>
+          <div class="card">
+            <h4>Google</h4>
+            <p>Hace <strong style="color:white;">Gemini</strong>. Fuerte en búsqueda, resumen y herramientas de Google.</p>
+          </div>
+          <div class="card">
+            <h4>Meta</h4>
+            <p>Hace <strong style="color:white;">Llama</strong>. Modelos open source que cualquiera puede correr y personalizar.</p>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top:1em;">Cada uno tiene fortalezas distintas. Elegimos Claude como IA principal, pero nuestro setup soporta a todos.</p>
+        <aside class="notes">
+          <strong>Cuatro nombres grandes. Usamos Claude, pero las ideas sirven para todos.</strong>
+          <ul>
+            <li>La mayoría ya conoce ChatGPT; algunos conocen Gemini por Gmail.</li>
+            <li>Menciona por qué elegimos Claude (seguridad, razonamiento, trabajos largos).</li>
+            <li>No compares modelos en profundidad; esta audiencia no lo necesita.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 8: Qué es un prompt -->
+      <section>
+        <h2>¿Qué es un <span class="accent">prompt</span>?</h2>
+        <p style="font-size:0.85em;">El mensaje que le mandas a la IA. Mejores prompts llevan a mejores resultados.</p>
+        <div class="grid-2" style="margin-top:1em;">
+          <div class="compare-bad">
+            <p style="font-size:0.8em; color:#fca5a5; margin:0 0 0.3em 0; font-weight:600;">Prompt vago</p>
+            <p style="font-size:0.8em; margin:0;">"Escribe algo sobre nuestro producto"</p>
+            <p class="muted small" style="margin-top:0.5em;">La IA tiene que adivinar qué quieres. Los resultados serán genéricos.</p>
+          </div>
+          <div class="compare-good">
+            <p style="font-size:0.8em; color:#6ee7b7; margin:0 0 0.3em 0; font-weight:600;">Prompt específico</p>
+            <p style="font-size:0.8em; margin:0;">"Escribe una descripción de producto de 200 palabras para nuestra plataforma de trading de cripto, dirigida a inversores primerizos. Tono: amigable y tranquilizador."</p>
+            <p class="muted small" style="margin-top:0.5em;">Objetivo, audiencia, tono y largo claros. Mucho mejores resultados.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          <strong>Prompt = el mensaje. La calidad del prompt determina la calidad del output.</strong>
+          <ul>
+            <li>Lee los dos ejemplos en voz alta. Pausa entre ellos.</li>
+            <li>Invita a alguien a sugerir una mejora al vago.</li>
+            <li>Adelanta: el contexto viene a continuación.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 9: Qué es el contexto -->
+      <section>
+        <h2>¿Qué es el <span class="accent">contexto</span>?</h2>
+        <p style="font-size:0.85em;">Información de fondo que la IA necesita para hacer bien su trabajo.</p>
+        <svg viewBox="0 0 900 250" style="width:100%;max-width:800px;display:block;margin:1em auto;">
+          <rect x="30" y="20" width="400" height="200" rx="12" fill="rgba(239,68,68,0.08)" stroke="#ef4444" stroke-width="1.5"/>
+          <text x="230" y="55" text-anchor="middle" fill="#fca5a5" font-size="14" font-weight="600">Sin contexto</text>
+          <text x="230" y="90" text-anchor="middle" fill="white" font-size="14">"Escribe un email a mi equipo."</text>
+          <text x="230" y="130" text-anchor="middle" fill="#a1a1aa" font-size="12">La IA no sabe quién es tu equipo,</text>
+          <text x="230" y="152" text-anchor="middle" fill="#a1a1aa" font-size="12">de qué va el email, ni qué tono usar.</text>
+          <text x="230" y="190" text-anchor="middle" fill="#ef4444" font-size="13" font-weight="600">Resultado: Genérico, poco útil</text>
+
+          <rect x="470" y="20" width="400" height="200" rx="12" fill="rgba(16,185,129,0.08)" stroke="#10b981" stroke-width="1.5"/>
+          <text x="670" y="55" text-anchor="middle" fill="#6ee7b7" font-size="14" font-weight="600">Con contexto</text>
+          <text x="670" y="90" text-anchor="middle" fill="white" font-size="13">"Escribe un email corto diciéndole a mi equipo</text>
+          <text x="670" y="112" text-anchor="middle" fill="white" font-size="13">que la reunión del viernes se mueve al lunes.</text>
+          <text x="670" y="134" text-anchor="middle" fill="white" font-size="13">Tono amigable, menos de 80 palabras."</text>
+          <text x="670" y="190" text-anchor="middle" fill="#10b981" font-size="13" font-weight="600">Resultado: Específico, accionable</text>
+        </svg>
+        <p class="muted small">Como darle el briefing a alguien nuevo antes de empezar una tarea.</p>
+        <aside class="notes">
+          <strong>Contexto = fondo. Conecta con la analogía del nuevo integrante.</strong>
+          <ul>
+            <li>La IA no sabe de tu empresa, tu trimestre ni tu equipo.</li>
+            <li>Hábito a construir: siempre compartir los docs y restricciones relevantes.</li>
+            <li>El buen ejemplo es lo que un prompt útil parece en la realidad.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 10: Privacidad y seguridad -->
+      <section>
+        <h2>Privacidad y <span class="accent">seguridad</span></h2>
+        <p style="font-size:0.85em; margin-top:0.6em;">Todo lo que le mandas a la IA sale de nuestros sistemas. Una vez que sale, no se puede recuperar.</p>
+        <div class="grid-2" style="margin-top:1em;">
+          <div class="compare-good">
+            <p style="font-size:0.85em; color:#6ee7b7; margin:0 0 0.5em 0; font-weight:600;">Seguro de compartir</p>
+            <ul style="font-size:0.75em;">
+              <li>Preguntas generales y aprendizaje</li>
+              <li>Información pública</li>
+              <li>Código de tus propios proyectos</li>
+              <li>Borradores y lluvia de ideas</li>
+              <li>Ideas de mejora de procesos</li>
+            </ul>
+          </div>
+          <div class="compare-bad">
+            <p style="font-size:0.85em; color:#fca5a5; margin:0 0 0.5em 0; font-weight:600;">Nunca compartir</p>
+            <ul style="font-size:0.75em;">
+              <li>Contraseñas, API keys o secretos</li>
+              <li>Datos personales de clientes</li>
+              <li>Credenciales financieras</li>
+              <li>Claves privadas o seeds de wallets</li>
+              <li>Tratos de negocio confidenciales</li>
+            </ul>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top:1em;">Ante la duda, pregunta. Mejor prevenir que lamentar.</p>
+        <aside class="notes">
+          <strong>Ancla de seguridad. Establece las reglas antes de profundizar.</strong>
+          <ul>
+            <li>Dedica tiempo extra a la columna "Nunca compartir".</li>
+            <li>Nombra al contacto interno para "ante la duda".</li>
+            <li>Este slide gana confianza con legales, compliance y seguridad.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 11: Errores comunes -->
+      <section>
+        <h2>Errores <span class="accent-amber">comunes</span></h2>
+        <div class="grid-2" style="margin-top:1em;">
+          <div class="card" style="border-color: rgba(245,158,11,0.3);">
+            <h4 style="color:#fcd34d;">Errores que cometemos</h4>
+            <ul style="font-size:0.7em; margin:0.5em 0 0 1em;">
+              <li>Ser demasiado vago. La IA no lee mentes.</li>
+              <li>Saltarse el contexto. La IA no conoce tu proyecto ni tu audiencia.</li>
+              <li>Confiar ciegamente en el output. La IA suena segura incluso cuando se equivoca.</li>
+              <li>Pedir muchas cosas a la vez. Divídelo.</li>
+              <li>Rendirte tras un intento. Refina en vez de empezar de cero.</li>
+            </ul>
+          </div>
+          <div class="card" style="border-color: rgba(245,158,11,0.3);">
+            <h4 style="color:#fcd34d;">En lo que la IA no es buena</h4>
+            <ul style="font-size:0.7em; margin:0.5em 0 0 1em;">
+              <li>Juicio creativo. Genera opciones; tú decides.</li>
+              <li>Decisiones éticas. La responsabilidad sigue siendo tuya.</li>
+              <li>Tu contexto específico. Solo sabe lo que tú le compartes.</li>
+              <li>Información en tiempo real. Tiene una fecha de corte de conocimiento.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top:1em;">Tú eres el experto. La IA es la asistente.</p>
+        <aside class="notes">
+          <strong>Dos modos de falla: errores del usuario y limitaciones de la IA.</strong>
+          <ul>
+            <li>Cuenta una historia rápida sobre "equivocada con confianza". Es la más sorprendente.</li>
+            <li>Aterriza: la IA no te va a avisar cuando se equivoque. Tienes que verificar.</li>
+            <li>Conecta de vuelta: tú eres el experto.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 12: Buenas prácticas -->
+      <section>
+        <h2>Buenas <span class="accent">prácticas</span></h2>
+        <div style="margin-top:1em;">
+          <ul>
+            <li><strong class="accent-green">Sé específico.</strong> Dile a la IA exactamente qué necesitas: formato, largo, audiencia, tono.</li>
+            <li><strong class="accent-green">Da ejemplos.</strong> Muéstrale cómo se ve un buen output.</li>
+            <li><strong class="accent-green">Itera.</strong> Tu primer prompt es un punto de partida. Refina según la respuesta.</li>
+            <li><strong class="accent-green">Revisa el output.</strong> La IA suena segura incluso cuando se equivoca. Siempre revisa.</li>
+            <li><strong class="accent-green">Divide los pedidos grandes en más chicos.</strong> Las tareas simples dan mejores resultados.</li>
+            <li><strong class="accent-green">Da contexto.</strong> Cuanto más contexto relevante, mejor el resultado.</li>
+          </ul>
+        </div>
+        <aside class="notes">
+          <strong>Seis hábitos. "Iterar" es el que más gente se saltea.</strong>
+          <ul>
+            <li>No leas los seis; elige los 2-3 más relevantes para esta audiencia.</li>
+            <li>Martilla la iteración: la primera respuesta es un borrador, no la respuesta.</li>
+            <li>Si vas corto de tiempo, salta y pasa a Agentes.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 13: Puente - De prompts a sistemas -->
+      <section class="center">
+        <h2>De prompts a <span class="accent">sistemas</span></h2>
+        <p style="font-size:0.95em; margin-top:1.4em; color:#d4d4d8;">Hasta ahora: una IA, una conversación. Alcanza para la mayoría de lo que haces día a día.</p>
+        <p style="font-size:0.95em; margin-top:0.8em; color:#d4d4d8;">Pero a veces la tarea es más grande. Varios pasos, varias habilidades, varias herramientas.</p>
+        <div class="highlight-box" style="margin:1.6em auto 0; max-width:660px;">
+          <p style="font-size:1.05em; margin:0; color:white; font-weight:600;">La próxima sección muestra cómo se ve la IA cuando la escalas.</p>
+        </div>
+        <p class="muted small" style="margin-top:1.6em;">Agentes, orquestadores, habilidades, comandos, hooks, MCP, flujos. La próxima presentación de Alfie sobre swarms profundiza en cómo todo esto funciona en conjunto.</p>
+        <aside class="notes">
+          <strong>Cambio de acto. Señal: esto es profundidad opcional, no un giro abrupto.</strong>
+          <ul>
+            <li>Tranquiliza: si solo recuerdas prompts y contexto, ya estás por delante de la mayoría.</li>
+            <li>Adelanta el vocabulario en pantalla; la audiencia lo verá en los próximos slides.</li>
+            <li>Apunta hacia adelante: la presentación de Alfie sobre swarms cubre esto a fondo.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 14: Qué es un agente -->
+      <section>
+        <h2>¿Qué es un <span class="accent">agente</span>?</h2>
+        <p style="font-size:0.85em;">Una IA especializada que sabe mucho de <strong>una sola cosa</strong>.</p>
+        <svg viewBox="0 0 900 270" style="width:100%;max-width:800px;display:block;margin:0.8em auto;">
+          <rect x="30" y="30" width="330" height="210" rx="12" fill="rgba(161,161,170,0.05)" stroke="#52525b" stroke-width="1.5" stroke-dasharray="5"/>
+          <text x="195" y="115" text-anchor="middle" fill="#a1a1aa" font-size="17" font-weight="600">Una IA generalista</text>
+          <text x="195" y="150" text-anchor="middle" fill="#71717a" font-size="13">Decente en todo,</text>
+          <text x="195" y="172" text-anchor="middle" fill="#71717a" font-size="13">genial en nada.</text>
+
+          <text x="420" y="142" text-anchor="middle" fill="#a1a1aa" font-size="22" font-weight="700">vs</text>
+
+          <rect x="480" y="30" width="390" height="60" rx="12" fill="rgba(99,102,241,0.12)" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="675" y="55" text-anchor="middle" fill="white" font-size="14" font-weight="600">El asistente de investigación</text>
+          <text x="675" y="75" text-anchor="middle" fill="#a1a1aa" font-size="11">Encuentra y resume información</text>
+
+          <rect x="480" y="105" width="390" height="60" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="675" y="130" text-anchor="middle" fill="white" font-size="14" font-weight="600">El analista de datos</text>
+          <text x="675" y="150" text-anchor="middle" fill="#a1a1aa" font-size="11">Convierte números en insights</text>
+
+          <rect x="480" y="180" width="390" height="60" rx="12" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1.5"/>
+          <text x="675" y="205" text-anchor="middle" fill="white" font-size="14" font-weight="600">El redactor de contenido</text>
+          <text x="675" y="225" text-anchor="middle" fill="#a1a1aa" font-size="11">Redacta emails, posts y documentos</text>
+        </svg>
+        <p style="font-size:0.78em; margin-top:0.6em;">Misma IA por debajo. La diferencia: cada especialista corre con un <strong class="accent">rol definido</strong>, <strong class="accent">contexto curado</strong> y <strong class="accent">acceso a herramientas específicas</strong> para su trabajo. Un generalista no tiene nada de eso. Solo tu prompt contra sus datos de entrenamiento.</p>
+        <aside class="notes">
+          <strong>Los especialistas le ganan a los generalistas. Deja que el visual lo diga.</strong>
+          <ul>
+            <li>Arranca apuntando a la caja gris del generalista. Di: "esta es una IA cruda, recién sacada de la caja."</li>
+            <li>Barre a la derecha. Di: "esto es lo que pasa cuando le das un rol a la IA."</li>
+            <li>Adelanta: el siguiente slide, cómo coordinan los especialistas en tareas más grandes.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 15: Qué hay dentro de un agente -->
+      <section>
+        <h2>¿Qué hay <span class="accent">dentro</span> de un agente?</h2>
+        <p style="font-size:0.8em; margin-top:0.4em;" class="muted">Un agente es solo un archivo de texto. Esto es lo que va adentro.</p>
+        <div class="grid-2" style="margin-top:0.8em; gap:1.4em;">
+          <div style="background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:0.9em 1em; font-family:'SFMono-Regular', Menlo, Consolas, monospace; font-size:0.5em; line-height:1.5; color:#d4d4d8; text-align:left;">
+            <div style="color:#71717a;">---</div>
+            <div><span style="color:#818cf8;">name:</span> data-analyst</div>
+            <div><span style="color:#818cf8;">description:</span> Convierte números en insights</div>
+            <div><span style="color:#818cf8;">tools:</span></div>
+            <div>&nbsp;&nbsp;- bigquery</div>
+            <div>&nbsp;&nbsp;- python</div>
+            <div><span style="color:#818cf8;">model:</span> sonnet</div>
+            <div style="color:#71717a;">---</div>
+            <div>&nbsp;</div>
+            <div>Eres un analista de datos.</div>
+            <div>&nbsp;</div>
+            <div style="color:#6ee7b7;">Cómo trabajar:</div>
+            <div>1. Lee la pregunta con atención.</div>
+            <div>2. Trae los datos relevantes.</div>
+            <div>3. Resume lo interesante.</div>
+            <div>&nbsp;</div>
+            <div style="color:#fcd34d;">Reglas:</div>
+            <div>- Siempre cita la tabla fuente.</div>
+            <div>- Nunca inventes números que no puedas respaldar.</div>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:0.7em; border-left:3px solid #818cf8;">
+              <h4 style="color:#818cf8;">Identidad</h4>
+              <p style="font-size:0.7em;"><strong style="color:white;">name</strong> y <strong style="color:white;">description</strong>. Una línea sobre quién es este agente y qué hace.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.7em; border-left:3px solid #6ee7b7;">
+              <h4 style="color:#6ee7b7;">Capacidades</h4>
+              <p style="font-size:0.7em;"><strong style="color:white;">tools</strong> y <strong style="color:white;">model</strong>. A qué puede acceder el agente y qué cerebro de IA corre el trabajo.</p>
+            </div>
+            <div class="card" style="border-left:3px solid #fcd34d;">
+              <h4 style="color:#fcd34d;">Instrucciones</h4>
+              <p style="font-size:0.7em;">Todo lo que va debajo del <code style="color:#71717a; font-size:1em;">---</code>. Cómo pensar, cómo trabajar, qué evitar.</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          <strong>Desmitifica: los agentes son solo texto. No hay magia ni se requiere código.</strong>
+          <ul>
+            <li>Apunta al bloque de arriba. Di: "esta es la etiqueta y los poderes."</li>
+            <li>Apunta al bloque de abajo. Di: "este es el manual que sigue."</li>
+            <li>Aterriza: "podrías escribir uno de estos ahora mismo en un editor de texto."</li>
+            <li>Conecta hacia adelante: el mismo patrón aplica a las habilidades y flujos.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 16: Algunos frameworks van más allá -->
+      <section>
+        <h2>Algunos frameworks van <span class="accent">más allá</span></h2>
+        <p style="font-size:0.8em; margin-top:0.4em;" class="muted">El agent.md básico se mantiene mínimo. Frameworks más elaborados dividen al agente en varios archivos, cada uno con un rol específico. Ejemplo: openclaw.</p>
+        <div class="grid-2" style="margin-top:0.9em; gap:1.4em; align-items:start;">
+          <div style="background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:1em 1.2em; font-family:'SFMono-Regular', Menlo, Consolas, monospace; font-size:0.6em; line-height:1.7; color:#d4d4d8; text-align:left;">
+            <div style="color:#71717a;">agent/</div>
+            <div>├── <span style="color:#818cf8;">SOUL.md</span></div>
+            <div>├── <span style="color:#818cf8;">IDENTITY.md</span></div>
+            <div>├── <span style="color:#818cf8;">AGENTS.md</span></div>
+            <div>├── <span style="color:#818cf8;">USER.md</span></div>
+            <div>├── <span style="color:#818cf8;">TOOLS.md</span></div>
+            <div>├── <span style="color:#818cf8;">HEARTBEAT.md</span></div>
+            <div>└── <span style="color:#818cf8;">MEMORY.md</span></div>
+          </div>
+          <div style="font-size:0.7em; line-height:1.5;">
+            <p style="margin:0 0 0.35em 0;"><strong class="accent">SOUL.md</strong>: valores, voz, cómo manejar decisiones ambiguas</p>
+            <p style="margin:0 0 0.35em 0;"><strong class="accent">IDENTITY.md</strong>: nombre, rol, propósito en una línea</p>
+            <p style="margin:0 0 0.35em 0;"><strong class="accent">AGENTS.md</strong>: otros especialistas a los que este agente puede recurrir</p>
+            <p style="margin:0 0 0.35em 0;"><strong class="accent">USER.md</strong>: contexto sobre a quién sirve</p>
+            <p style="margin:0 0 0.35em 0;"><strong class="accent">TOOLS.md</strong>: herramientas disponibles y cuándo usar cada una</p>
+            <p style="margin:0 0 0.35em 0;"><strong class="accent">HEARTBEAT.md</strong>: rutinas programadas que corre por su cuenta</p>
+            <p style="margin:0 0 0.35em 0;"><strong class="accent">MEMORY.md</strong>: notas persistentes entre sesiones</p>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top:1em;">No hay un enfoque correcto. Solo recuerda que las IAs son máquinas. Cosas como un SOUL.md queman más tokens a cambio de personalidad, no de inteligencia.</p>
+        <aside class="notes">
+          <strong>Muestra el espectro: de un archivo a muchos.</strong>
+          <ul>
+            <li>Conecta con el slide anterior: un agent.md alcanza para la mayoría de los casos.</li>
+            <li>Apunta al árbol: frameworks como openclaw separan las responsabilidades para claridad y reutilización.</li>
+            <li>Enfatiza: los conceptos son los mismos, solo organizados distinto.</li>
+            <li>No te detengas en cada archivo; una pasada rápida alcanza.</li>
+            <li>Aterriza el pie: las IAs son máquinas. Más archivos significa más tokens, no más inteligencia.</li>
+            <li>Si alguien pregunta qué es un token: una unidad chiquita de texto que procesa la IA. Más texto entrando = más tokens = más costo.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 17: Qué es un orquestador -->
+      <section>
+        <h2>¿Qué es un <span class="accent">orquestador</span>?</h2>
+        <p style="font-size:0.85em;">Un agente cuya especialidad es la coordinación. Descompone tu pedido, asigna al especialista correcto y se asegura de que el trabajo se haga. Piénsalo como el project manager de la IA.</p>
+        <svg viewBox="0 0 900 290" style="width:100%;max-width:800px;display:block;margin:0.8em auto;">
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#818cf8"/>
+            </marker>
+          </defs>
+          <rect x="300" y="10" width="300" height="80" rx="12" fill="rgba(99,102,241,0.15)" stroke="#818cf8" stroke-width="2"/>
+          <text x="450" y="45" text-anchor="middle" fill="white" font-size="18" font-weight="700">Orquestador</text>
+          <text x="450" y="68" text-anchor="middle" fill="#a1a1aa" font-size="12">"El project manager"</text>
+
+          <line x1="350" y1="90" x2="150" y2="160" stroke="#818cf8" stroke-width="2" marker-end="url(#arr2)"/>
+          <line x1="450" y1="90" x2="450" y2="160" stroke="#818cf8" stroke-width="2" marker-end="url(#arr2)"/>
+          <line x1="550" y1="90" x2="750" y2="160" stroke="#818cf8" stroke-width="2" marker-end="url(#arr2)"/>
+
+          <rect x="50" y="170" width="200" height="70" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="150" y="200" text-anchor="middle" fill="white" font-size="14" font-weight="600">Agente A</text>
+          <text x="150" y="222" text-anchor="middle" fill="#a1a1aa" font-size="11">Maneja la parte 1</text>
+
+          <rect x="350" y="170" width="200" height="70" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="450" y="200" text-anchor="middle" fill="white" font-size="14" font-weight="600">Agente B</text>
+          <text x="450" y="222" text-anchor="middle" fill="#a1a1aa" font-size="11">Maneja la parte 2</text>
+
+          <rect x="650" y="170" width="200" height="70" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="750" y="200" text-anchor="middle" fill="white" font-size="14" font-weight="600">Agente C</text>
+          <text x="750" y="222" text-anchor="middle" fill="#a1a1aa" font-size="11">Maneja la parte 3</text>
+        </svg>
+        <p class="muted small">Haces un solo pedido. El orquestador lo divide en tareas y asigna cada una al mejor especialista.</p>
+        <aside class="notes">
+          <strong>Un orquestador también es un agente. Su especialidad es la coordinación.</strong>
+          <ul>
+            <li>Refuerza: mismo concepto que los slides anteriores, solo un rol enfocado en asignar trabajo.</li>
+            <li>La analogía del PM es universal; todos han trabajado con uno o han sido uno.</li>
+            <li>Ejemplo: "lanza este producto" se convierte en planear, asignar, revisar.</li>
+            <li>Aterriza: haces un solo pedido, no cinco.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 18: Qué es una habilidad -->
+      <section>
+        <h2>¿Qué es una <span class="accent">habilidad</span>?</h2>
+        <p style="font-size:0.85em;">Un atajo que se dispara automáticamente. Como entrenar a un asistente para que maneje pedidos recurrentes.</p>
+        <div class="grid-2" style="margin-top:1em;">
+          <div class="highlight-box">
+            <p style="font-size:0.85em; margin:0 0 0.5em 0; font-weight:600; color:white;">Cómo funciona</p>
+            <p style="font-size:0.8em; margin:0; color:#a1a1aa;">Defines un disparador: "cuando alguien pregunte por X, sigue estos pasos." De ahí en adelante, la IA reconoce el patrón automáticamente y aplica el proceso correcto.</p>
+          </div>
+          <div class="highlight-box">
+            <p style="font-size:0.85em; margin:0 0 0.5em 0; font-weight:600; color:white;">Ejemplo</p>
+            <p style="font-size:0.8em; margin:0; color:#a1a1aa;">"Cuando alguien pida el reporte semanal, trae los últimos números, destaca qué cambió y dale formato de email corto." Cada vez, el mismo proceso confiable.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          <strong>Atajo auto-disparado. La IA reconoce un patrón y ejecuta el proceso.</strong>
+          <ul>
+            <li>Recorre el ejemplo del reporte semanal; pregunta quién ya hace algo así.</li>
+            <li>Resalta: una vez configurado, el proceso corre igual cada vez.</li>
+            <li>El contraste con comandos está en el siguiente slide.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 19: Qué es un comando -->
+      <section>
+        <h2>¿Qué es un <span class="accent">comando</span>?</h2>
+        <p style="font-size:0.85em;">Una acción que pides explícitamente. Como apretar un botón.</p>
+        <div class="grid-3" style="margin-top:1em;">
+          <div class="card">
+            <h4>/resumir</h4>
+            <p>Condensa un documento largo en los puntos clave</p>
+          </div>
+          <div class="card">
+            <h4>/redactar-email</h4>
+            <p>Convierte unas notas en un email pulido</p>
+          </div>
+          <div class="card">
+            <h4>/traducir</h4>
+            <p>Convierte texto a otro idioma preservando el tono</p>
+          </div>
+        </div>
+        <div class="highlight-box" style="margin-top:1em;">
+          <p style="font-size:0.8em; margin:0; color:#a1a1aa;"><strong style="color:white;">Habilidad vs Comando:</strong> Una habilidad se dispara automáticamente cuando la IA reconoce un patrón. Un comando solo corre cuando lo escribes explícitamente. Las habilidades son como el autocorrector; los comandos son como los botones de una barra de herramientas.</p>
+        </div>
+        <aside class="notes">
+          <strong>Acción explícita. Como apretar un botón.</strong>
+          <ul>
+            <li>Habilidad vs Comando: autocorrector vs botón es la analogía ancla.</li>
+            <li>Pregunta: "¿cuál de estos tres usarías mañana?"</li>
+            <li>Mantén conceptual. No expliques la sintaxis de slash.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 20: Qué es un hook -->
+      <section>
+        <h2>¿Qué es un <span class="accent">hook</span>?</h2>
+        <p style="font-size:0.85em;">Una verificación de seguridad automática que corre en segundo plano.</p>
+        <svg viewBox="0 0 900 220" style="width:100%;max-width:800px;display:block;margin:1em auto;">
+          <defs>
+            <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#818cf8"/>
+            </marker>
+          </defs>
+          <rect x="30" y="60" width="180" height="100" rx="12" fill="rgba(99,102,241,0.12)" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="120" y="100" text-anchor="middle" fill="white" font-size="14" font-weight="600">Haces el trabajo</text>
+          <text x="120" y="125" text-anchor="middle" fill="#a1a1aa" font-size="11">Escribir, editar, crear...</text>
+
+          <line x1="210" y1="110" x2="290" y2="110" stroke="#818cf8" stroke-width="2" marker-end="url(#arr3)"/>
+
+          <rect x="300" y="60" width="300" height="100" rx="12" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="450" y="95" text-anchor="middle" fill="white" font-size="14" font-weight="600">El hook corre automáticamente</text>
+          <text x="450" y="120" text-anchor="middle" fill="#fcd34d" font-size="12">Revisa problemas, hace cumplir reglas</text>
+          <text x="450" y="140" text-anchor="middle" fill="#a1a1aa" font-size="11">No tienes que acordarte de ejecutarlo</text>
+
+          <line x1="600" y1="110" x2="680" y2="110" stroke="#818cf8" stroke-width="2" marker-end="url(#arr3)"/>
+
+          <rect x="690" y="60" width="180" height="100" rx="12" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1.5"/>
+          <text x="780" y="100" text-anchor="middle" fill="white" font-size="14" font-weight="600">Output seguro</text>
+          <text x="780" y="125" text-anchor="middle" fill="#a1a1aa" font-size="11">Problemas detectados temprano</text>
+        </svg>
+        <p class="muted small">Como el corrector ortográfico que corre antes de enviar un email. Nunca tienes que pensar en él.</p>
+        <aside class="notes">
+          <strong>Verificación de seguridad automática. Corre sin que tengas que acordarte.</strong>
+          <ul>
+            <li>Corrector-ortográfico-antes-de-enviar es la analogía ancla.</li>
+            <li>Conecta con privacidad: los hooks pueden bloquear compartir datos sensibles.</li>
+            <li>Tranquilidad: las barreras corren en segundo plano.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 21: Qué es MCP -->
+      <section>
+        <h2>¿Qué es <span class="accent">MCP</span>?</h2>
+        <p style="font-size:0.85em;">Model Context Protocol. Una forma para que la IA <strong>use otras herramientas</strong>.</p>
+        <p style="font-size:0.8em; margin-top:0.5em;">En vez de solo chatear, la IA se puede conectar con el software que ya usas.</p>
+        <svg viewBox="0 0 900 240" style="width:100%;max-width:800px;display:block;margin:0.8em auto;">
+          <defs>
+            <marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#818cf8"/>
+            </marker>
+          </defs>
+          <rect x="330" y="10" width="240" height="70" rx="12" fill="rgba(99,102,241,0.15)" stroke="#818cf8" stroke-width="2"/>
+          <text x="450" y="52" text-anchor="middle" fill="white" font-size="16" font-weight="700">IA + MCP</text>
+
+          <line x1="350" y1="80" x2="130" y2="130" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arr4)"/>
+          <line x1="410" y1="80" x2="330" y2="130" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arr4)"/>
+          <line x1="490" y1="80" x2="530" y2="130" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arr4)"/>
+          <line x1="550" y1="80" x2="730" y2="130" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arr4)"/>
+
+          <rect x="40" y="140" width="180" height="70" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="130" y="172" text-anchor="middle" fill="white" font-size="13" font-weight="600">Linear</text>
+          <text x="130" y="192" text-anchor="middle" fill="#a1a1aa" font-size="11">Gestión de proyectos</text>
+
+          <rect x="240" y="140" width="180" height="70" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="330" y="172" text-anchor="middle" fill="white" font-size="13" font-weight="600">Figma</text>
+          <text x="330" y="192" text-anchor="middle" fill="#a1a1aa" font-size="11">Archivos de diseño</text>
+
+          <rect x="440" y="140" width="180" height="70" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="530" y="172" text-anchor="middle" fill="white" font-size="13" font-weight="600">Notion</text>
+          <text x="530" y="192" text-anchor="middle" fill="#a1a1aa" font-size="11">Documentación</text>
+
+          <rect x="640" y="140" width="180" height="70" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="730" y="172" text-anchor="middle" fill="white" font-size="13" font-weight="600">GitHub</text>
+          <text x="730" y="192" text-anchor="middle" fill="#a1a1aa" font-size="11">Repositorios de código</text>
+        </svg>
+        <p class="muted small">Piénsalo como darle a tu asistente acceso a las herramientas de la empresa, más allá de la ventana del chat.</p>
+        <aside class="notes">
+          <strong>IA usando tus herramientas reales, no solo chateando.</strong>
+          <ul>
+            <li>Nombra las herramientas en pantalla; la mayoría reconoce Linear, Figma, Notion, GitHub.</li>
+            <li>Ejemplo: "pídele a la IA que te resuma los issues de Linear de esta semana para tu equipo."</li>
+            <li>La sigla no importa; enfócate en lo que desbloquea.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 22: Qué es un flujo de trabajo -->
+      <section>
+        <h2>¿Qué es un <span class="accent">flujo de trabajo</span>?</h2>
+        <p style="font-size:0.85em;">Un proceso de varios pasos que combina agentes, habilidades y comandos. Como una receta.</p>
+        <svg viewBox="0 0 900 200" style="width:100%;max-width:800px;display:block;margin:1em auto;">
+          <defs>
+            <marker id="arr5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#818cf8"/>
+            </marker>
+          </defs>
+          <rect x="30" y="50" width="170" height="100" rx="12" fill="rgba(99,102,241,0.12)" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="115" y="85" text-anchor="middle" fill="white" font-size="13" font-weight="600">Paso 1</text>
+          <text x="115" y="108" text-anchor="middle" fill="#a1a1aa" font-size="11">Analizar el problema</text>
+          <text x="115" y="128" text-anchor="middle" fill="#818cf8" font-size="10">Agente Analizador</text>
+
+          <line x1="200" y1="100" x2="250" y2="100" stroke="#818cf8" stroke-width="2" marker-end="url(#arr5)"/>
+
+          <rect x="260" y="50" width="170" height="100" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="345" y="85" text-anchor="middle" fill="white" font-size="13" font-weight="600">Paso 2</text>
+          <text x="345" y="108" text-anchor="middle" fill="#a1a1aa" font-size="11">Crear un plan</text>
+          <text x="345" y="128" text-anchor="middle" fill="#8b5cf6" font-size="10">Agente Planificador</text>
+
+          <line x1="430" y1="100" x2="480" y2="100" stroke="#818cf8" stroke-width="2" marker-end="url(#arr5)"/>
+
+          <rect x="490" y="50" width="170" height="100" rx="12" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="575" y="85" text-anchor="middle" fill="white" font-size="13" font-weight="600">Paso 3</text>
+          <text x="575" y="108" text-anchor="middle" fill="#a1a1aa" font-size="11">Hacer el trabajo</text>
+          <text x="575" y="128" text-anchor="middle" fill="#f59e0b" font-size="10">Agente Especialista</text>
+
+          <line x1="660" y1="100" x2="710" y2="100" stroke="#818cf8" stroke-width="2" marker-end="url(#arr5)"/>
+
+          <rect x="720" y="50" width="170" height="100" rx="12" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1.5"/>
+          <text x="805" y="85" text-anchor="middle" fill="white" font-size="13" font-weight="600">Paso 4</text>
+          <text x="805" y="108" text-anchor="middle" fill="#a1a1aa" font-size="11">Verificar el resultado</text>
+          <text x="805" y="128" text-anchor="middle" fill="#10b981" font-size="10">Agente Verificador</text>
+        </svg>
+        <p class="muted small">Ejemplo: redactar un reporte trimestral. Un paso analiza los datos, el siguiente redacta las secciones, el tercero revisa. Todo corre automáticamente una vez que lo arrancas.</p>
+        <aside class="notes">
+          <strong>Receta de varios pasos. Combina todo lo que vimos.</strong>
+          <ul>
+            <li>Recorre el ejemplo del reporte trimestral del pie.</li>
+            <li>Conecta de vuelta: agentes = especialistas, orquestador = coordinador, flujo = receta.</li>
+            <li>Aterriza: una vez configurado, corre solo.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 23: La caja de herramientas de IA -->
+      <section class="center">
+        <h2>La caja de <span class="accent">herramientas</span> de IA</h2>
+        <p class="muted" style="font-size:0.85em;">Cómo encajan todas las piezas</p>
+        <svg viewBox="0 0 900 400" style="width:100%;max-width:800px;display:block;margin:0.8em auto;">
+          <defs>
+            <marker id="arr6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#818cf8"/>
+            </marker>
+          </defs>
+
+          <rect x="350" y="10" width="200" height="60" rx="12" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="2"/>
+          <text x="450" y="48" text-anchor="middle" fill="white" font-size="16" font-weight="700">Tú</text>
+
+          <line x1="450" y1="70" x2="450" y2="100" stroke="#818cf8" stroke-width="2" marker-end="url(#arr6)"/>
+
+          <rect x="300" y="110" width="300" height="50" rx="12" fill="rgba(99,102,241,0.12)" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="450" y="142" text-anchor="middle" fill="white" font-size="14" font-weight="600">Comandos y Prompts</text>
+
+          <line x1="450" y1="160" x2="450" y2="185" stroke="#818cf8" stroke-width="2" marker-end="url(#arr6)"/>
+
+          <rect x="280" y="195" width="340" height="55" rx="12" fill="rgba(139,92,246,0.15)" stroke="#8b5cf6" stroke-width="2"/>
+          <text x="450" y="228" text-anchor="middle" fill="white" font-size="15" font-weight="700">Orquestador</text>
+
+          <line x1="340" y1="250" x2="130" y2="290" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arr6)"/>
+          <line x1="420" y1="250" x2="340" y2="290" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arr6)"/>
+          <line x1="480" y1="250" x2="540" y2="290" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arr6)"/>
+          <line x1="560" y1="250" x2="740" y2="290" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arr6)"/>
+
+          <rect x="40" y="300" width="170" height="45" rx="12" fill="rgba(99,102,241,0.1)" stroke="#818cf8" stroke-width="1"/>
+          <text x="125" y="328" text-anchor="middle" fill="white" font-size="12" font-weight="600">Agente + Habilidades</text>
+
+          <rect x="250" y="300" width="170" height="45" rx="12" fill="rgba(99,102,241,0.1)" stroke="#818cf8" stroke-width="1"/>
+          <text x="335" y="328" text-anchor="middle" fill="white" font-size="12" font-weight="600">Agente + Habilidades</text>
+
+          <rect x="460" y="300" width="170" height="45" rx="12" fill="rgba(99,102,241,0.1)" stroke="#818cf8" stroke-width="1"/>
+          <text x="545" y="328" text-anchor="middle" fill="white" font-size="12" font-weight="600">Agente + Habilidades</text>
+
+          <rect x="670" y="300" width="170" height="45" rx="12" fill="rgba(99,102,241,0.1)" stroke="#818cf8" stroke-width="1"/>
+          <text x="755" y="328" text-anchor="middle" fill="white" font-size="12" font-weight="600">Agente + Habilidades</text>
+
+          <rect x="40" y="365" width="800" height="30" rx="8" fill="rgba(245,158,11,0.1)" stroke="#f59e0b" stroke-width="1"/>
+          <text x="450" y="385" text-anchor="middle" fill="#fcd34d" font-size="11" font-weight="600">Hooks (verificaciones de seguridad automáticas en cada paso)</text>
+
+          <rect x="780" y="110" width="100" height="140" rx="12" fill="rgba(236,72,153,0.1)" stroke="#ec4899" stroke-width="1"/>
+          <text x="830" y="165" text-anchor="middle" fill="white" font-size="11" font-weight="600">MCP</text>
+          <text x="830" y="185" text-anchor="middle" fill="#a1a1aa" font-size="9">Herramientas</text>
+          <text x="830" y="200" text-anchor="middle" fill="#a1a1aa" font-size="9">externas</text>
+          <line x1="620" y1="222" x2="780" y2="180" stroke="#ec4899" stroke-width="1" stroke-dasharray="4"/>
+        </svg>
+        <aside class="notes">
+          <strong>Visual de repaso. Todo lo que aprendimos, en una imagen.</strong>
+          <ul>
+            <li>Recorre de arriba abajo: tú, prompt, orquestador, agentes + habilidades.</li>
+            <li>Resalta los hooks abajo (cada paso) y MCP al costado (herramientas externas).</li>
+            <li>No sobre-expliques. Deja que la imagen hable.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 24: Repaso de vocabulario -->
+      <section>
+        <h2>Repaso de <span class="accent">vocabulario</span></h2>
+        <div class="grid-3" style="margin-top:0.9em; gap:1em;">
+          <div class="card" style="border-left:3px solid #818cf8;">
+            <h4 style="color:#818cf8; font-size:0.7em; margin:0 0 0.7em 0; text-transform:uppercase; letter-spacing:0.08em;">Hablar con la IA</h4>
+            <p style="margin:0 0 0.55em 0; font-size:0.65em; line-height:1.5;"><strong class="accent">Prompt</strong><br><span class="muted">El mensaje que le envías a la IA</span></p>
+            <p style="margin:0 0 0.55em 0; font-size:0.65em; line-height:1.5;"><strong class="accent">Contexto</strong><br><span class="muted">Información de fondo que la IA necesita</span></p>
+            <p style="margin:0; font-size:0.65em; line-height:1.5;"><strong class="accent">Modelo</strong><br><span class="muted">El cerebro de IA (Opus, Sonnet, Haiku)</span></p>
+          </div>
+          <div class="card" style="border-left:3px solid #6ee7b7;">
+            <h4 style="color:#6ee7b7; font-size:0.7em; margin:0 0 0.7em 0; text-transform:uppercase; letter-spacing:0.08em;">Las piezas</h4>
+            <p style="margin:0 0 0.55em 0; font-size:0.65em; line-height:1.5;"><strong class="accent">Agente</strong><br><span class="muted">IA especialista en un dominio</span></p>
+            <p style="margin:0 0 0.55em 0; font-size:0.65em; line-height:1.5;"><strong class="accent">Orquestador</strong><br><span class="muted">Project manager de IA</span></p>
+            <p style="margin:0 0 0.55em 0; font-size:0.65em; line-height:1.5;"><strong class="accent">Habilidad</strong><br><span class="muted">Atajo auto-disparado</span></p>
+            <p style="margin:0; font-size:0.65em; line-height:1.5;"><strong class="accent">Comando</strong><br><span class="muted">Acción explícita que pides</span></p>
+          </div>
+          <div class="card" style="border-left:3px solid #fcd34d;">
+            <h4 style="color:#fcd34d; font-size:0.7em; margin:0 0 0.7em 0; text-transform:uppercase; letter-spacing:0.08em;">Conectar y automatizar</h4>
+            <p style="margin:0 0 0.55em 0; font-size:0.65em; line-height:1.5;"><strong class="accent">Hook</strong><br><span class="muted">Verificación de seguridad automática</span></p>
+            <p style="margin:0 0 0.55em 0; font-size:0.65em; line-height:1.5;"><strong class="accent">MCP</strong><br><span class="muted">IA conectándose a otras herramientas</span></p>
+            <p style="margin:0; font-size:0.65em; line-height:1.5;"><strong class="accent">Flujo</strong><br><span class="muted">Proceso automatizado de varios pasos</span></p>
+          </div>
+        </div>
+        <aside class="notes">
+          <strong>Diez palabras, tres clusters. Muestra el mapa del deck.</strong>
+          <ul>
+            <li>Nombra el encabezado de cada cluster: "hablar con la IA," "las piezas," "la capa conectiva."</li>
+            <li>No re-enseñes las definiciones. Deja que la audiencia escanee.</li>
+            <li>Diles: "saquen foto si les sirve."</li>
+            <li>Transiciona a los puntos clave.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 25: Puntos clave -->
+      <section class="center">
+        <p style="font-size:0.7em; color:#a1a1aa; margin:0 0 0.8em 0; letter-spacing:0.18em; text-transform:uppercase;">Puntos clave</p>
+        <h1 style="font-size:1.6em; line-height:1.25; margin:0;">La habilidad es la <span class="accent">comunicación</span>.<br>El resto son solo herramientas.</h1>
+        <p class="muted" style="font-size:0.65em; line-height:1.9; margin-top:2.4em;">
+          La IA es asistente, no reemplazo &nbsp;·&nbsp; Mejor input = mejor output &nbsp;·&nbsp; Sirve para cada rol<br>
+          Empieza chico &nbsp;·&nbsp; Siempre verifica &nbsp;·&nbsp; El panorama se mueve rápido
+        </p>
+        <aside class="notes">
+          <strong>Aterriza la frase hero. Todo lo demás son notas al pie.</strong>
+          <ul>
+            <li>Pausa entre "comunicación" y "el resto son solo herramientas."</li>
+            <li>La cinta de abajo es un repaso. Bárrela, no leas cada palabra.</li>
+            <li>Sostén el silencio un segundo, luego transiciona a las preguntas.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 26: ¿Preguntas? -->
+      <section class="center">
+        <h1>¿Preguntas?</h1>
+        <p class="muted" style="font-size:1em; margin-top:1em;">La mejor forma de aprender es probándolo tú mismo.</p>
+        <p class="muted small" style="margin-top:2em;">A continuación: Nick sobre nuestra infraestructura actual y usos</p>
+        <aside class="notes">
+          <strong>Abre el piso. Adelanta qué sigue.</strong>
+          <ul>
+            <li>Agradece a la audiencia.</li>
+            <li>Menciona la próxima sesión: Nick sobre la infraestructura actual y usos.</li>
+            <li>Ofrece seguimiento: canal de Slack, 1:1s, lo que sirva.</li>
+          </ul>
+        </aside>
+      </section>
+
+    </div>
+  </div>
+  <img src="img/roxom_logo_light.png" class="roxom-watermark" alt="">
+  <script src="lib/reveal.js"></script>
+  <script src="lib/notes.js"></script>
+  <script>if(typeof Reveal==="undefined"||typeof RevealNotes==="undefined"){document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css"><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"><\/script><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"><\/script>');}</script>
+  <script>Reveal.initialize({ hash: true, slideNumber: false, transition: 'slide', width: 1280, height: 720, margin: 0.04, minScale: 0.2, maxScale: 1.5, plugins: [ RevealNotes ] });</script>
+<style>
+:root { --r-heading-text-transform: none; --r-main-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font-weight: 700; --r-main-font-size: 38px; }
+    .reveal { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 { text-transform: none !important; font-weight: 700 !important; }
+    .reveal h1 { font-size: 2em; }
+    .reveal h2 { font-size: 1.4em; }
+    .reveal .slides section { text-align: left; padding: 0 40px; overflow: hidden; box-sizing: border-box; }
+    .reveal .slides section.center { text-align: center; }
+    .accent { color: #818cf8; }
+    .accent-green { color: #6ee7b7; }
+    .accent-amber { color: #fcd34d; }
+    .muted { color: #a1a1aa; }
+    .small { font-size: 0.7em; }
+    .reveal ul { font-size: 0.75em; line-height: 1.6; }
+    .reveal li { margin-bottom: 0.3em; }
+    .card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 0.8em; overflow: hidden; }
+    .card h4 { margin: 0 0 0.3em 0; color: #818cf8; font-size: 0.8em; }
+    .card p { margin: 0; font-size: 0.6em; color: #a1a1aa; line-height: 1.4; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1em; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.6em; }
+    .badge { display: inline-block; padding: 0.2em 0.7em; border-radius: 999px; font-size: 0.55em; font-weight: 600; vertical-align: middle; margin-left: 0.3em; }
+    .badge-indigo { background: rgba(99,102,241,0.2); color: #a5b4fc; }
+    .badge-green { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .badge-amber { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .badge-red { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .highlight-box { background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1)); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 1.5em; margin: 0.8em 0; }
+    .big-number { font-size: 3.5em; font-weight: 800; color: #818cf8; line-height: 1; }
+    .stat-label { font-size: 0.65em; color: #a1a1aa; margin-top: 0.3em; }
+    .compare-good { border-left: 3px solid #10b981; padding-left: 1em; margin: 0.5em 0; }
+    .compare-bad { border-left: 3px solid #ef4444; padding-left: 1em; margin: 0.5em 0; }
+    blockquote { border-left: 3px solid #818cf8; padding-left: 1em; font-style: italic; color: #d4d4d8; }
+.roxom-watermark {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  height: 64px;
+  width: auto;
+  opacity: 1;
+  filter: invert(1);
+  pointer-events: none;
+  z-index: 10;
+}
+@media print { .roxom-watermark { opacity: 0.35; } }
+</style>
+</body>
+</html>

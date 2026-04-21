@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to create a Slash Command</title>
+  <link rel="stylesheet" href="../lib/reveal.css">
+  <link rel="stylesheet" href="../lib/theme-black.css">
+  <link rel="stylesheet" href="../lib/monokai.css">
+  <style>/* styles moved to end of body for CDN compatibility */</style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- COVER -->
+      <section class="center">
+        <h1>How to create a <span class="accent">Slash Command</span></h1>
+        <p class="muted" style="font-size:1.1em;">Build <code>/translate-for-market</code>, a shortcut that rewrites any English message into the tone of a target market.</p>
+        <p style="margin-top:1.6em;">
+          <span class="badge badge-indigo">~10 min</span>
+          <span class="badge badge-green">Beginner</span>
+        </p>
+        <p class="muted small" style="margin-top:2em;">Press Space to begin.</p>
+              <aside class="notes">Short tutorial. 10 minutes. Good energy break after the longer ones.</aside>
+      </section>
+
+      <!-- WHAT YOU'LL BUILD -->
+      <section>
+        <h2>What you'll <span class="accent">build</span></h2>
+        <p style="font-size:0.85em;">By the end, you'll have:</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.85em; margin:0; color:white; font-weight:600;">The finished artifact</p>
+          <p style="font-size:0.75em; margin:0.4em 0 0 0; color:#d4d4d8;">
+            A <code>/translate-for-market</code> command. You pass a market code (like <code>mx</code>, <code>br</code>, <code>fr</code>) and paste an English message. It returns the message translated with the right tone, register, and regional word choices.
+          </p>
+          <pre style="font-size:0.5em; margin-top:0.8em;"><code class="language-text" data-trim>
+/translate-for-market mx
+Hi team! Our new trading feature launches Friday.
+Let us know if you have questions.
+
+=> ¡Hola equipo! Nuestra nueva función de trading sale el viernes.
+   Cualquier duda, nos avisan.
+          </code></pre>
+        </div>
+              <aside class="notes">Show the mx and br outputs side by side on your screen.</aside>
+      </section>
+
+      <!-- SKILL VS COMMAND -->
+      <section>
+        <h2>Skill vs <span class="accent">slash command</span></h2>
+        <div class="grid-2" style="margin-top:0.8em;">
+          <div class="card">
+            <h4>Skill</h4>
+            <p style="font-size:0.7em;">Auto-triggers. Claude notices your request matches the skill and runs it. Great when you want things to "just happen".</p>
+          </div>
+          <div class="card">
+            <h4>Slash command</h4>
+            <p style="font-size:0.7em;">Explicit. You type <code>/name</code> to run it. Predictable. Great when you already know the exact transformation you want.</p>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top:1em;">Translating a message for a specific market is something you decide on purpose. A slash command fits.</p>
+              <aside class="notes">Key concept slide. Let the room absorb the difference before moving on.</aside>
+      </section>
+
+      <!-- BEFORE YOU START -->
+      <section>
+        <h2>Before you <span class="accent">start</span></h2>
+        <p style="font-size:0.8em;">Tick each box before moving on:</p>
+        <ul style="list-style:none; padding-left:0;">
+          <li>&#9744; Claude Code installed and open in your terminal.</li>
+          <li>&#9744; A project folder you can work inside (any folder works).</li>
+          <li>&#9744; An English message you want to translate, around 2 short lines.</li>
+          <li>&#9744; Hidden items turned on in your file explorer (covered in tutorial 01).</li>
+        </ul>
+        <p class="muted small" style="margin-top:1em;">Missing one? Fix it now, then come back. The steps below assume all boxes are ticked.</p>
+        <p class="muted small"><strong>Reminder:</strong> write your agents, prompts, and skills in English. Tutorial 01 explains why.</p>
+        <p class="muted small">Use a real announcement from your own work if you have one handy. It makes the result feel useful right away.</p>
+              <aside class="notes">Quick check. Everyone should have Claude Code open by now.</aside>
+      </section>
+
+      <!-- WHAT IS A TERMINAL -->
+      <section>
+        <h2>Quick: what is a <span class="accent">terminal</span>?</h2>
+        <p style="font-size:0.8em;">A terminal is a window where you type commands instead of clicking. Same machine, just a different interface. You'll see one command in this tutorial. Everything else is in your editor or in Claude Code.</p>
+        <div class="grid-2" style="margin-top:0.8em;">
+          <div class="card">
+            <h4>Mac</h4>
+            <p style="font-size:0.7em;">Press <code>Cmd</code> + <code>Space</code>, type <code>Terminal</code>, press Enter. The app is built in.</p>
+          </div>
+          <div class="card">
+            <h4>Windows</h4>
+            <p style="font-size:0.7em;">Press the Windows key, type <code>Terminal</code>, press Enter. On older Windows, use <code>PowerShell</code> instead.</p>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top:0.8em;">Once it's open, you'll see a blinking cursor. That is where commands go.</p>
+        <p class="muted small"><strong>Already inside Claude Code?</strong> Open a fresh terminal window outside of Claude. The Claude prompt and your terminal prompt are different things.</p>
+        <p class="muted small">Linux: most distros launch a terminal with <code>Ctrl</code> + <code>Alt</code> + <code>T</code>.</p>
+              <aside class="notes">If the room already knows terminals, skip quickly. If not, do the live demo.</aside>
+      </section>
+
+      <!-- STEP 1 -->
+      <section>
+        <h2>Step 1: <span class="accent">open the commands folder</span></h2>
+        <p style="font-size:0.8em;">Inside your project folder, make a <code>.claude/commands/</code> folder if it doesn't exist yet. Two ways:</p>
+        <p style="font-size:0.75em; margin-top:0.4em;"><strong>Option A (file explorer):</strong> right-click in your project folder, pick <code>New Folder</code>, name it <code>.claude</code>. Open that folder, create another inside called <code>commands</code>.</p>
+        <p style="font-size:0.75em; margin-top:0.3em;"><strong>Option B (terminal):</strong> in your terminal, navigate to your project folder using <code>cd</code> (for "change directory"), then paste:</p>
+        <pre data-id="step1" style="font-size:0.55em;"><code class="language-bash" data-trim data-line-numbers>
+mkdir -p .claude/commands
+        </code></pre>
+        <p style="font-size:0.7em; margin-top:0.3em;"><code>mkdir</code> means "make directory". The <code>-p</code> flag tells it to create parent folders too if missing.</p>
+        <p style="font-size:0.75em; margin-top:0.4em;"><span class="accent-green">You should see:</span> a new <code>.claude/commands/</code> folder, empty for now.</p>
+        <p class="muted small" style="margin-top:0.4em;">Done? Press Space for Step 2.</p>
+        <p class="muted small"><strong>Folder hidden?</strong> The leading dot makes file explorers hide it. Turn on hidden items (Mac: <code>Cmd</code>+<code>Shift</code>+<code>.</code>, Windows: <code>View &rarr; Hidden items</code>).</p>
+        <p class="muted small"><strong>Which folder is the terminal in?</strong> Type <code>pwd</code> (print working directory) and press Enter. The output is the full path. Use <code>cd ~/path/to/your/project</code> to move there before running <code>mkdir</code>.</p>
+              <aside class="notes">Two options. Let them pick whichever is comfortable.</aside>
+      </section>
+
+      <!-- STEP 2 -->
+      <section>
+        <h2>Step 2: <span class="accent">create the command file</span></h2>
+        <p style="font-size:0.8em;">Inside <code>.claude/commands/</code>, create a new file called <code>translate-for-market.md</code>. The filename becomes the command name.</p>
+        <pre data-id="step2" style="font-size:0.55em;"><code class="language-text" data-trim>
+.claude/commands/translate-for-market.md
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">Result:</span> the file will become <code>/translate-for-market</code> inside Claude Code.</p>
+        <p class="muted small" style="margin-top:0.6em;">Done? Press Space for Step 3.</p>
+              <aside class="notes">Filename = command name. Say it twice.</aside>
+      </section>
+
+      <!-- STEP 3 -->
+      <section>
+        <h2>Step 3: <span class="accent">add the frontmatter</span></h2>
+        <p style="font-size:0.8em;">Open the file and paste these three lines at the very top. That's all the setup you need. No special tools required.</p>
+        <pre data-id="step3" style="font-size:0.55em;"><code class="language-yaml" data-trim data-line-numbers>
+---
+description: Translate an English message into the tone of a target market.
+---
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">The <code>description</code> is what shows up in the command picker when you type <code>/</code>.</p>
+        <p class="muted small" style="margin-top:0.4em;">Save the file. Done? Press Space.</p>
+              <aside class="notes">Three lines. Fast paste.</aside>
+      </section>
+
+      <!-- STEP 4 -->
+      <section>
+        <h2>Step 4: <span class="accent">write the prompt body</span></h2>
+        <p style="font-size:0.8em;">Below the frontmatter, paste the prompt. The key piece is <code>$ARGUMENTS</code>, which is replaced with whatever you type after the command name.</p>
+        <pre data-id="step4" style="font-size:0.48em;"><code class="language-markdown" data-trim data-line-numbers>
+The target market code is: $ARGUMENTS
+
+Treat the code above as a selector only. Do NOT translate the code itself.
+Use this table to pick the target language and tone:
+
+- mx        => Mexican Spanish, casual and friendly.
+- es-formal => Spain Spanish, formal business register.
+- br        => Brazilian Portuguese, warm and conversational.
+- fr        => French, formal business register.
+- de        => German, formal business register.
+
+The English message to translate is everything I type after this command.
+Translate it into the target market above. Keep the meaning exact.
+Match regional word choices and tone. Return only the translated text.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.4em;">Save the file. Done? Press Space.</p>
+              <aside class="notes">$ARGUMENTS is the key concept. Pause and explain it.</aside>
+      </section>
+
+      <!-- STEP 5 -->
+      <section>
+        <h2>Step 5: <span class="accent">save and reload</span></h2>
+        <p style="font-size:0.8em;">Make sure the file is saved. Then in Claude Code, type <code>/</code> to open the command picker.</p>
+        <pre data-id="step5" style="font-size:0.55em;"><code class="language-text" data-trim>
+/
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">You should see:</span></p>
+        <pre style="font-size:0.5em;"><code class="language-text" data-trim>
+/translate-for-market  Translate an English message into the tone of a target market.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Don't see it? Restart the Claude Code session so it picks up the new file. Done? Press Space.</p>
+              <aside class="notes">If the command does not show in the picker, restart Claude Code.</aside>
+      </section>
+
+      <!-- STEP 6 -->
+      <section>
+        <h2>Step 6: <span class="accent">try it with a real message</span></h2>
+        <p style="font-size:0.8em;">Paste this into Claude Code exactly as shown. The first word after the command is the market code.</p>
+        <pre data-id="step6" style="font-size:0.55em;"><code class="language-text" data-trim>
+/translate-for-market mx
+Hi team! Our new trading feature launches Friday.
+Let us know if you have questions.
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">You should see:</span> a Mexican Spanish version, casual, natural.</p>
+        <pre style="font-size:0.5em;"><code class="language-text" data-trim>
+¡Hola equipo! Nuestra nueva función de trading sale el viernes.
+Cualquier duda, nos avisan.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Done? Press Space for Step 7.</p>
+              <aside class="notes">Run this on your screen first. Compare the mx output to the original English.</aside>
+      </section>
+
+      <!-- STEP 7 -->
+      <section>
+        <h2>Step 7: <span class="accent">try a different market</span></h2>
+        <p style="font-size:0.8em;">Run the same message with a different code to confirm the argument is really steering the result.</p>
+        <pre data-id="step7" style="font-size:0.55em;"><code class="language-text" data-trim>
+/translate-for-market br
+Hi team! Our new trading feature launches Friday.
+Let us know if you have questions.
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">You should see:</span> Brazilian Portuguese, warm tone.</p>
+        <pre style="font-size:0.5em;"><code class="language-text" data-trim>
+Oi, pessoal! Nossa nova funcionalidade de trading chega na sexta.
+Qualquer dúvida, é só falar com a gente.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Same command, different argument, different language. The pipeline works.</p>
+        <p class="muted small">Try <code>fr</code>, <code>de</code>, and <code>es-formal</code> too. Compare the tone across all five.</p>
+              <aside class="notes">Same message, different market. The 'aha' moment happens here.</aside>
+      </section>
+
+      <!-- VERIFY -->
+      <section>
+        <h2>Verify it <span class="accent">works</span></h2>
+        <p style="font-size:0.8em;">Quick self-check. Run the command twice with different codes on the same message.</p>
+        <pre style="font-size:0.55em;"><code class="language-text" data-trim>
+/translate-for-market mx         &lt;your message&gt;
+/translate-for-market es-formal  &lt;your message&gt;
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">Expected:</span> two clearly different outputs. The <code>mx</code> one sounds friendly and casual. The <code>es-formal</code> one sounds polished and businesslike.</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.8em; margin:0;">If the two outputs feel distinctly different in tone, you're done. Otherwise, check Troubleshooting next.</p>
+        </div>
+        <p class="muted small">If the two outputs feel almost identical, sharpen the tone words in the prompt table. Use stronger adjectives.</p>
+              <aside class="notes">Have them run mx and es-formal back to back. The tone difference is the proof.</aside>
+      </section>
+
+      <!-- TROUBLESHOOTING -->
+      <section>
+        <h2><span class="accent">Troubleshooting</span></h2>
+        <table style="font-size:0.6em; width:100%; border-collapse:collapse;">
+          <thead>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.15);">
+              <th style="text-align:left; padding:0.4em;">You see</th>
+              <th style="text-align:left; padding:0.4em;">Cause</th>
+              <th style="text-align:left; padding:0.4em;">Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;"><code>/translate-for-market</code> not in the picker.</td>
+              <td style="padding:0.4em;">File not saved, or saved in the wrong folder.</td>
+              <td style="padding:0.4em;">Confirm the file sits at <code>.claude/commands/translate-for-market.md</code>, save it, then restart Claude Code.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">Wrong language returned (e.g. you asked for <code>br</code>, got Spanish).</td>
+              <td style="padding:0.4em;">The market code isn't in the table inside your prompt.</td>
+              <td style="padding:0.4em;">Open the file and add the missing code with its language and tone, then save.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">Tone feels too formal or too stiff for the market.</td>
+              <td style="padding:0.4em;">The tone words in your table are too neutral.</td>
+              <td style="padding:0.4em;">Edit the prompt. Use stronger words like "casual, warm, first-person plural" for informal markets.</td>
+            </tr>
+            <tr>
+              <td style="padding:0.4em;">Claude translated the market code itself (e.g. output starts with "Mexicano:").</td>
+              <td style="padding:0.4em;">The prompt didn't make it clear the code is a selector.</td>
+              <td style="padding:0.4em;">Keep the line "Treat the code above as a selector only. Do NOT translate the code itself." near the top of the prompt.</td>
+            </tr>
+          </tbody>
+        </table>
+              <aside class="notes">Most common: wrong language returned because the code is not in the table.</aside>
+      </section>
+
+      <!-- WHAT YOU LEARNED -->
+      <section class="center">
+        <p style="font-size:0.7em; color:#a1a1aa; margin:0 0 0.8em 0; letter-spacing:0.18em; text-transform:uppercase;">What you learned</p>
+        <ul style="display:inline-block; text-align:left; font-size:0.85em;">
+          <li>You can turn any repeatable prompt into a <code>/command</code> by saving a markdown file in <code>.claude/commands/</code>.</li>
+          <li>You can accept input with <code>$ARGUMENTS</code>. Whatever you type after the command name lands there.</li>
+          <li>You know when to pick a slash command (explicit, predictable) over a skill (automatic).</li>
+        </ul>
+              <aside class="notes">Three bullets. Bridge to hooks: commands are explicit, next we cover automatic.</aside>
+      </section>
+
+      <!-- EXERCISE -->
+      <section>
+        <h2><span class="badge badge-amber">Exercise</span> Create a /summarize-for-exec command</h2>
+        <p style="font-size:0.8em;">Build a second slash command that solves a different problem.</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.85em; margin:0; color:white; font-weight:600;">Your task (5-10 min)</p>
+          <p style="font-size:0.75em; margin:0.4em 0 0 0; color:#d4d4d8;">
+            Create <code>.claude/commands/summarize-for-exec.md</code>. It takes a long message (pasted after the command) and condenses it to 3 bullet points suitable for a VP or C-level reader. Formal tone, no jargon, under 60 words total.
+          </p>
+        </div>
+        <ul style="font-size:0.72em; margin-top:0.6em;">
+          <li>Use <code>$ARGUMENTS</code> to receive the message body.</li>
+          <li>Include a tone rule: "Write as if the reader has 15 seconds."</li>
+          <li>Test with a long Slack message or meeting recap.</li>
+        </ul>
+        <p class="muted small" style="margin-top:0.6em;"><span class="accent-green">Done when:</span> a 200-word message turns into 3 crisp bullets under 60 words.</p>
+        <aside class="notes">Give them 7 minutes. The key practice: using $ARGUMENTS and setting a strict tone. Compare outputs across the room for variety.</aside>
+      </section>
+
+
+      <!-- NEXT STEPS -->
+      <section class="center">
+        <h2>Next <span class="accent">steps</span></h2>
+        <p style="font-size:0.9em; margin-top:1em;">Continue with:</p>
+        <p style="font-size:1em;">
+          <a href="./05-create-hook.html" class="accent">05 &middot; How to create a Hook</a>
+        </p>
+        <p class="muted small" style="margin-top:2em;">Roxom AI Tutorials &bull; How to create a Slash Command</p>
+        <p class="muted small">Hooks fire automatically on events. Commands fire when you type them. The next tutorial covers the automatic side.</p>
+              <aside class="notes">Two options. Let them pick whichever is comfortable. Terminal users go fast, GUI users need a minute.</aside>
+      </section>
+
+    </div>
+  </div>
+  <img src="../img/roxom_logo_light.png" class="roxom-watermark" alt="">
+  <script src="../lib/reveal.js"></script>
+  <script src="../lib/notes.js"></script>
+  <script src="../lib/highlight.js"></script>
+  <script>if(typeof Reveal==="undefined"||typeof RevealNotes==="undefined"){document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css"><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"><\/script><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"><\/script><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"><\/script>');}</script>
+  <script>Reveal.initialize({ hash: true, slideNumber: false, transition: 'slide', width: 1280, height: 720, margin: 0.04, minScale: 0.2, maxScale: 1.5, plugins: [ RevealNotes, (typeof RevealHighlight !== 'undefined' ? RevealHighlight : null) ].filter(Boolean) });</script>
+<style>
+:root { --r-heading-text-transform: none; --r-main-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font-weight: 700; --r-main-font-size: 38px; }
+    .reveal { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 { text-transform: none !important; font-weight: 700 !important; }
+    .reveal h1 { font-size: 2em; }
+    .reveal h2 { font-size: 1.4em; }
+    .reveal .slides section { text-align: left; padding: 0 40px; overflow: hidden; box-sizing: border-box; }
+    .reveal .slides section.center { text-align: center; }
+    .accent { color: #818cf8; }
+    .accent-green { color: #6ee7b7; }
+    .accent-amber { color: #fcd34d; }
+    .muted { color: #a1a1aa; }
+    .small { font-size: 0.7em; }
+    .reveal ul { font-size: 0.75em; line-height: 1.6; }
+    .reveal li { margin-bottom: 0.3em; }
+    .card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 0.8em; overflow: hidden; }
+    .card h4 { margin: 0 0 0.3em 0; color: #818cf8; font-size: 0.8em; }
+    .card p { margin: 0; font-size: 0.6em; color: #a1a1aa; line-height: 1.4; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1em; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.6em; }
+    .badge { display: inline-block; padding: 0.2em 0.7em; border-radius: 999px; font-size: 0.55em; font-weight: 600; vertical-align: middle; margin-left: 0.3em; }
+    .badge-indigo { background: rgba(99,102,241,0.2); color: #a5b4fc; }
+    .badge-green { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .badge-amber { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .badge-red { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .highlight-box { background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1)); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 1.5em; margin: 0.8em 0; }
+    .big-number { font-size: 3.5em; font-weight: 800; color: #818cf8; line-height: 1; }
+    .stat-label { font-size: 0.65em; color: #a1a1aa; margin-top: 0.3em; }
+    .compare-good { border-left: 3px solid #10b981; padding-left: 1em; margin: 0.5em 0; }
+    .compare-bad { border-left: 3px solid #ef4444; padding-left: 1em; margin: 0.5em 0; }
+    blockquote { border-left: 3px solid #818cf8; padding-left: 1em; font-style: italic; color: #d4d4d8; }
+    .reveal pre { box-shadow: none; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; }
+    .reveal pre code { border-radius: 12px; padding: 1em 1.2em; max-height: 520px; font-family: 'SFMono-Regular', Menlo, Consolas, monospace; }
+    .reveal table { font-size: 0.7em; }
+    .reveal table th { color: #818cf8; font-weight: 600; }
+    .reveal code { background: rgba(255,255,255,0.08); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
+.roxom-watermark {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  height: 64px;
+  width: auto;
+  opacity: 1;
+  filter: invert(1);
+  pointer-events: none;
+  z-index: 10;
+}
+@media print { .roxom-watermark { opacity: 0.35; } }
+</style>
+</body>
+</html>

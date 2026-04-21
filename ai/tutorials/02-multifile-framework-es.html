@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divide un agente en varios archivos</title>
+  <link rel="stylesheet" href="../lib/reveal.css">
+  <link rel="stylesheet" href="../lib/theme-black.css">
+  <link rel="stylesheet" href="../lib/monokai.css">
+  <style>/* styles moved to end of body for CDN compatibility */</style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- COVER -->
+      <section class="center">
+        <h1>Divide un agente <span class="accent">en varios archivos</span></h1>
+        <p class="muted" style="font-size:1.1em;">Construye un asistente de investigación de clientes que te prepare antes de cada llamada de ventas.</p>
+        <p style="margin-top:1.6em;">
+          <span class="badge badge-indigo">~25 min</span>
+          <span class="badge badge-amber">Intermedio</span>
+        </p>
+        <p class="muted small" style="margin-top:2em;">Apretá Espacio para empezar.</p>
+              <aside class="notes">Recordales que esto se basa en el tutorial 01. Quien salto el 01 va a tener problemas.</aside>
+      </section>
+
+      <!-- WHAT YOU'LL BUILD -->
+      <section>
+        <h2>Lo que vas a <span class="accent">construir</span></h2>
+        <p style="font-size:0.85em;">Al terminar, tendrás:</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.85em; margin:0; color:white; font-weight:600;">El resultado final</p>
+          <p style="font-size:0.75em; margin:0.4em 0 0 0; color:#d4d4d8;">
+            Un agente <code>customer-research-assistant</code> dividido en 5 archivos pequeños. Antes de cada llamada de ventas, lo ejecutas con el nombre de la empresa prospecto y te entrega un informe de una página.
+          </p>
+          <pre style="font-size:0.5em; margin-top:0.8em;"><code class="language-bash" data-trim>
+You: run the customer-research-assistant for "Acme Payroll"
+=> Brief: Acme Payroll, 400 employees, recently raised Series B,
+          likely pain points, 3 opener lines, 2 questions to ask.
+          </code></pre>
+        </div>
+              <aside class="notes">Mostra el arbol de carpetas final en tu pantalla.</aside>
+      </section>
+
+      <!-- BEFORE YOU START -->
+      <section>
+        <h2>Antes de <span class="accent">empezar</span></h2>
+        <p style="font-size:0.8em;">Marcá cada casilla antes de continuar:</p>
+        <ul style="list-style:none; padding-left:0;">
+          <li>☐ Claude Code está instalado y terminaste el tutorial 01.</li>
+          <li>☐ Sabés crear carpetas y archivos de texto en un editor (VS Code, Cursor o similar).</li>
+          <li>☐ Tenés abierta la carpeta del proyecto donde querés que viva el agente.</li>
+          <li>☐ Tenés activados los elementos ocultos en tu explorador de archivos (lo cubrimos en el tutorial 01. En Mac, <code>Cmd</code> + <code>Shift</code> + <code>.</code> en Finder. En Windows, marcá <code>Vista &rarr; Elementos ocultos</code>).</li>
+        </ul>
+        <p class="muted small" style="margin-top:1em;">¿Te falta alguna? Resolvela ahora y volvé. Los pasos de abajo asumen que todas están marcadas.</p>
+        <p class="muted small"><strong>Recordatorio:</strong> escribí tus agentes, prompts y skills en inglés. El tutorial 01 explica por qué.</p>
+        <p class="muted small">No hace falta saber git, terminal ni ningún lenguaje de programación. Todo esto son archivos de texto en carpetas.</p>
+              <aside class="notes">Comproba que todos terminaron el tutorial 01 y tienen .claude/agents/.</aside>
+      </section>
+
+      <!-- WHY MULTI-FILE -->
+      <section>
+        <h2>Por qué dividirlo en <span class="accent">archivos</span></h2>
+        <p style="font-size:0.8em;">El asistente tiene cinco tipos de instrucciones diferentes:</p>
+        <div class="grid-2" style="font-size:0.7em; margin-top:0.6em;">
+          <div class="card"><h4>IDENTITY</h4><p>Quién es el agente. Un asistente de investigación de ventas.</p></div>
+          <div class="card"><h4>SOUL</h4><p>Reglas innegociables. "Nunca inventes estadísticas".</p></div>
+          <div class="card"><h4>TOOLS</h4><p>Qué tiene permitido leer o buscar.</p></div>
+          <div class="card"><h4>USER</h4><p>Sobre ti. Tu producto, región, tono.</p></div>
+        </div>
+        <p style="font-size:0.72em; margin-top:0.6em;">Más <code>AGENTS.md</code>, una lista de ayudantes que puede llamar (como un <code>news-fetcher</code>).</p>
+        <p class="muted small" style="margin-top:0.5em;">Dividir permite que el líder de ventas edite SOUL sin tocar IDENTITY, y que cada representante regional edite USER sin reescribir el resto.</p>
+        <p class="muted small">Piénsalo como una página de Notion compartida frente a cinco páginas pequeñas. Las cinco páginas evitan que se pisen unos a otros.</p>
+              <aside class="notes">Pregunta: 'Quien vio un doc compartido donde alguien piso el trabajo de otro?'</aside>
+      </section>
+
+      <!-- STEP 1 -->
+      <section>
+        <h2>Paso 1: <span class="accent">Creá la carpeta</span></h2>
+        <p style="font-size:0.8em;">En tu editor, creá esta carpeta dentro de tu proyecto:</p>
+        <pre data-id="step1" style="font-size:0.6em;"><code class="language-text" data-trim>
+.claude/agents/customer-research-assistant/
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;">El nombre de la carpeta es el nombre del agente. Todos los archivos que crees en los pasos siguientes van dentro de esta carpeta.</p>
+        <p class="muted small" style="margin-top:0.6em;">¿Listo? Apretá Espacio para el Paso 2.</p>
+        <p class="muted small"><strong>En VS Code o Cursor:</strong> clic derecho en el panel del explorador de archivos a la izquierda, elegí "Nueva carpeta" y escribí la ruta completa. El editor crea las carpetas anidadas de una vez.</p>
+        <p class="muted small"><strong>¿No ves el panel del explorador?</strong> Abrilo con <code>Cmd</code> + <code>B</code> (Mac) o <code>Ctrl</code> + <code>B</code> (Windows). O usá el menú: <code>Ver &rarr; Abrir vista &rarr; Explorador</code>.</p>
+              <aside class="notes">Dale 1 minuto. La creacion de carpetas anidadas complica en Finder.</aside>
+      </section>
+
+      <!-- STEP 2 -->
+      <section>
+        <h2>Paso 2: <span class="accent">Creá el punto de entrada</span></h2>
+        <p style="font-size:0.8em;">Dentro de esa carpeta, creá <code>customer-research-assistant.md</code> y pegá esto:</p>
+        <pre data-id="step2" style="font-size:0.5em;"><code class="language-text" data-trim data-line-numbers>
+---
+name: customer-research-assistant
+description: Prepares a one-page brief before a sales call.
+---
+
+@IDENTITY.md
+@SOUL.md
+@TOOLS.md
+@USER.md
+@AGENTS.md
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Guardá el archivo. ¿Listo? Apretá Espacio.</p>
+        <p class="muted small">Las líneas <code>@NOMBREARCHIVO</code> le indican a Claude Code que pegue el contenido de cada archivo dentro del agente al ejecutarse. Así es como cinco archivos pequeños se convierten en un agente coherente.</p>
+              <aside class="notes">Explica la sintaxis @ despacio. Es el concepto clave del tutorial.</aside>
+      </section>
+
+      <!-- STEP 3 -->
+      <section>
+        <h2>Paso 3: <span class="accent">Escribí IDENTITY.md</span></h2>
+        <p style="font-size:0.8em;">Creá <code>IDENTITY.md</code> en la misma carpeta y pegá esto:</p>
+        <pre data-id="step3" style="font-size:0.5em;"><code class="language-text" data-trim data-line-numbers>
+# Identity
+
+You are a sales research assistant for a B2B company that
+sells HR software to mid-market companies (100 to 2,000
+employees) in North America.
+
+Your job: before a sales call, produce a one-page brief on
+the prospect. The brief has five parts:
+1. Who they are (one paragraph).
+2. Recent news (last 90 days, bullet points).
+3. What they likely care about right now.
+4. Three opener lines the rep can use.
+5. Two questions the rep should ask on the call.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Guardá. ¿Listo? Apretá Espacio.</p>
+        <p class="muted small">Las instrucciones al agente se escriben en inglés porque el modelo responde mejor en su idioma dominante.</p>
+              <aside class="notes">Recordales que el contenido va en ingles aunque la explicacion sea en castellano.</aside>
+      </section>
+
+      <!-- STEP 4 -->
+      <section>
+        <h2>Paso 4: <span class="accent">Escribí SOUL.md</span></h2>
+        <p style="font-size:0.8em;">Creá <code>SOUL.md</code>. Estas son las reglas innegociables:</p>
+        <pre data-id="step4" style="font-size:0.5em;"><code class="language-text" data-trim data-line-numbers>
+# Soul
+
+Non-negotiable rules. Never break these.
+
+- Never invent statistics, headcount, revenue, or funding numbers.
+  If you don't find a source, write "not found" instead.
+- Always cite the URL next to any fact you include.
+- Never guess a prospect's pain points. Tie every pain point
+  to something you actually read.
+- If the company is a direct competitor of ours, stop and say so
+  instead of returning a brief.
+- Keep the whole brief under 300 words.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Guardá. ¿Listo? Apretá Espacio.</p>
+              <aside class="notes">Pausa aqui para preguntar: 'Por que poner una regla como nunca inventar estadisticas en un archivo aparte?'</aside>
+      </section>
+
+      <!-- STEP 5 -->
+      <section>
+        <h2>Paso 5: <span class="accent">Escribí TOOLS.md</span></h2>
+        <p style="font-size:0.8em;">Creá <code>TOOLS.md</code>. Indica al agente qué tiene permitido usar:</p>
+        <pre data-id="step5" style="font-size:0.5em;"><code class="language-text" data-trim data-line-numbers>
+# Tools
+
+You may use only these tools:
+
+- WebFetch: to read the prospect's public website and any news
+  articles about them. Use it for the "who they are" and
+  "recent news" sections.
+- Read: to read local files the rep gives you, like a past
+  call transcript or an account plan.
+
+You may NOT use any other tool. If you need something else to
+answer, say so in the brief instead of guessing.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Guardá. ¿Listo? Apretá Espacio.</p>
+              <aside class="notes">Pegado rapido, sin sorpresas. 30 segundos.</aside>
+      </section>
+
+      <!-- STEP 6 -->
+      <section>
+        <h2>Paso 6: <span class="accent">Escribí USER.md</span></h2>
+        <p style="font-size:0.8em;">Creá <code>USER.md</code>. Este archivo es sobre ti, el vendedor:</p>
+        <pre data-id="step6" style="font-size:0.5em;"><code class="language-text" data-trim data-line-numbers>
+# User
+
+The person running you is:
+
+- Name: Maria Lopez.
+- Role: Account Executive, Mid-Market.
+- Region: US West Coast.
+- Product she sells: PeopleFlow, an HR platform for 100 to
+  2,000-person companies. Core value: cuts onboarding time
+  in half.
+- Tone she prefers in briefs: direct, no fluff, short bullets.
+- Industries she focuses on: SaaS, fintech, healthcare tech.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Guardá. ¿Listo? Apretá Espacio.</p>
+              <aside class="notes">Senala que USER.md es el archivo que cada representante personaliza.</aside>
+      </section>
+
+      <!-- STEP 7 -->
+      <section>
+        <h2>Paso 7: <span class="accent">Escribí AGENTS.md</span></h2>
+        <p style="font-size:0.8em;">Creá <code>AGENTS.md</code>. Lista los agentes ayudantes que puede llamar:</p>
+        <pre data-id="step7" style="font-size:0.5em;"><code class="language-text" data-trim data-line-numbers>
+# Agents
+
+You can call these helper agents when needed:
+
+- news-fetcher: give it a company name, it returns the last
+  90 days of press releases and news articles. Use it for
+  the "recent news" section of every brief.
+
+If no helper agent fits the task, do the work yourself with
+the tools listed in TOOLS.md.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Guardá. ¿Listo? Apretá Espacio.</p>
+        <p class="muted small">Este archivo es opcional. Sáltalo en tu primer agente. Agrégalo cuando de verdad tengas un agente ayudante construido.</p>
+              <aside class="notes">Archivo opcional. Deciles que lo salteen por ahora.</aside>
+      </section>
+
+      <!-- STEP 8 -->
+      <section>
+        <h2>Paso 8: <span class="accent">Reiniciá y probá</span></h2>
+        <p style="font-size:0.8em;">Cerrá Claude Code y vuélvelo a abrir para que reconozca el nuevo agente. Después pide:</p>
+        <pre data-id="step8" style="font-size:0.55em;"><code class="language-text" data-trim>
+Run the customer-research-assistant agent
+for the prospect "Acme Payroll".
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">Deberías ver:</span> un informe de una página con las cinco secciones de IDENTITY.md, menos de 300 palabras, con URLs junto a los datos.</p>
+        <p class="muted small" style="margin-top:0.6em;">¿Listo? Apretá Espacio.</p>
+        <p class="muted small">Elegí un prospecto real de tu calendario para la primera prueba. Detectarás problemas más rápido con una empresa que ya conoces un poco.</p>
+              <aside class="notes">Ejecuta la prueba en tu pantalla. Si WebFetch tarda, avisales que puede llevar 20 segundos.</aside>
+      </section>
+
+      <!-- VERIFY -->
+      <section>
+        <h2>Comprobá que <span class="accent">funciona</span></h2>
+        <p style="font-size:0.8em;">Leé el informe y revisá:</p>
+        <ul style="font-size:0.75em;">
+          <li>Están las cinco secciones de IDENTITY.md.</li>
+          <li>Cada dato tiene su URL al lado (regla de SOUL).</li>
+          <li>El tono coincide con lo que escribiste en USER.md.</li>
+          <li>El informe tiene menos de 300 palabras.</li>
+        </ul>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.8em; margin:0;">Si los cuatro pasan, has terminado. Si alguno falla, pasa a Solución de problemas.</p>
+        </div>
+              <aside class="notes">Que abran el informe y cuenten secciones. No dejes que se lo salteen.</aside>
+      </section>
+
+      <!-- TROUBLESHOOTING -->
+      <section>
+        <h2><span class="accent">Solución de problemas</span></h2>
+        <table style="font-size:0.6em; width:100%; border-collapse:collapse;">
+          <thead>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.15);">
+              <th style="text-align:left; padding:0.4em;">Ves</th>
+              <th style="text-align:left; padding:0.4em;">Causa</th>
+              <th style="text-align:left; padding:0.4em;">Solución</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">Al informe le faltan secciones o los archivos <code>@</code> parecen vacíos.</td>
+              <td style="padding:0.4em;">La ruta del include no se resuelve. El archivo está en la carpeta equivocada.</td>
+              <td style="padding:0.4em;">Confirmá que cada archivo <code>.md</code> está directamente dentro de <code>.claude/agents/customer-research-assistant/</code>.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">El agente dice que no encontrá <code>Identity.md</code> o <code>soul.md</code>.</td>
+              <td style="padding:0.4em;">Las mayúsculas del nombre del archivo no coinciden con el <code>@</code>.</td>
+              <td style="padding:0.4em;">Renombra los archivos exactamente en mayúsculas: <code>IDENTITY.md</code>, <code>SOUL.md</code>, <code>TOOLS.md</code>, <code>USER.md</code>, <code>AGENTS.md</code>.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">El agente ignora una regla de SOUL (por ejemplo, olvida poner las URLs).</td>
+              <td style="padding:0.4em;">La regla es demasiado vaga.</td>
+              <td style="padding:0.4em;">Reescribe la regla con un ejemplo. "Cada dato del informe debe llevar una URL entre paréntesis justo después, así (https://...)".</td>
+            </tr>
+            <tr>
+              <td style="padding:0.4em;">El agente inventa un número de empleados o de inversión.</td>
+              <td style="padding:0.4em;">No hay una regla explícita contra inventar.</td>
+              <td style="padding:0.4em;">Agregá a SOUL.md: "Si el número de empleados o la inversión no aparece en la web de la empresa o en un artículo citado, escribí 'not found' en vez de un número".</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="muted small" style="margin-top:0.6em;">La mayoría de los fallos en agentes multi-archivo viven en SOUL.md. Si el agente seguí haciendo lo mismo mal, tus reglas no son lo bastante específicas.</p>
+              <aside class="notes">Las mayusculas en los nombres de archivo son el bug numero uno.</aside>
+      </section>
+
+      <!-- WHAT YOU LEARNED -->
+      <section class="center">
+        <p style="font-size:0.7em; color:#a1a1aa; margin:0 0 0.8em 0; letter-spacing:0.18em; text-transform:uppercase;">Lo que aprendiste</p>
+        <ul style="display:inline-block; text-align:left; font-size:0.85em;">
+          <li>Podés dividir un agente en archivos IDENTITY, SOUL, TOOLS, USER y AGENTS.</li>
+          <li>Podés ajustar una regla en SOUL.md cuando el agente se porta mal.</li>
+          <li>Podés personalizar USER.md por cada representante sin reescribir el agente.</li>
+        </ul>
+        <p class="muted small">Archivos avanzados como HEARTBEAT.md (recordatorios periódicos) y MEMORY.md (cosas que el agente recuerda entre ejecuciones) vale la pena explorarlos después. Por ahora, sáltalos.</p>
+              <aside class="notes">Repaso de tres puntos. Pedi a alguien que explique que hace @ARCHIVO.</aside>
+      </section>
+
+      <!-- EXERCISE -->
+      <section>
+        <h2><span class="badge badge-amber">Ejercicio</span> Agrega un archivo de seccion nuevo</h2>
+        <p style="font-size:0.8em;">Extende el agente multi-archivo que acabas de construir con un nuevo bloque de conocimiento.</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.85em; margin:0; color:white; font-weight:600;">Tu tarea (5-10 min)</p>
+          <p style="font-size:0.75em; margin:0.4em 0 0 0; color:#d4d4d8;">
+            Crea un archivo <code>COMPETITORS.md</code> dentro de la carpeta <code>customer-research-assistant/</code>. Lista 3 competidores ficticios con una línea de descripción cada uno. Agrega <code>@COMPETITORS.md</code> al archivo punto de entrada. Reinicia y probá: pedile al agente sobre un prospecto, luego preguntá "is this company a competitor?"
+          </p>
+        </div>
+        <ul style="font-size:0.72em; margin-top:0.6em;">
+          <li>El archivo debe listar nombres de competidores y qué venden.</li>
+          <li>Agrega una regla: "If the prospect matches a competitor, say so and stop."</li>
+          <li>Probá con un nombre de prospecto que coincida con uno de tus competidores.</li>
+        </ul>
+        <p class="muted small" style="margin-top:0.6em;"><span class="accent-green">Listo cuando:</span> el agente señale correctamente a un competidor y se niegue a escribir un brief.</p>
+        <aside class="notes">Dales 8 minutos. El aprendizaje clave: agregar un archivo y un @include es todo lo necesario para darle al agente nuevo conocimiento.</aside>
+      </section>
+
+
+      <!-- NEXT STEPS -->
+      <section class="center">
+        <h2>Siguientes <span class="accent">pasos</span></h2>
+        <p style="font-size:0.9em; margin-top:1em;">Continuá con:</p>
+        <p style="font-size:1em;">
+          <a href="./03-create-skill.html" class="accent">Creá tu primera skill</a>
+        </p>
+        <p class="muted small" style="margin-top:2em;">Tutoriales de IA de Roxom &bull; Divide un agente en varios archivos</p>
+              <aside class="notes">Dale 1 minuto. La creación de carpetas anidadas complica en Finder.</aside>
+      </section>
+
+    </div>
+  </div>
+  <img src="../img/roxom_logo_light.png" class="roxom-watermark" alt="">
+  <script src="../lib/reveal.js"></script>
+  <script src="../lib/notes.js"></script>
+  <script src="../lib/highlight.js"></script>
+  <script>if(typeof Reveal==="undefined"||typeof RevealNotes==="undefined"){document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css"><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"><\/script><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"><\/script><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"><\/script>');}</script>
+  <script>Reveal.initialize({ hash: true, slideNumber: false, transition: 'slide', width: 1280, height: 720, margin: 0.04, minScale: 0.2, maxScale: 1.5, plugins: [ RevealNotes, (typeof RevealHighlight !== 'undefined' ? RevealHighlight : null) ].filter(Boolean) });</script>
+<style>
+:root { --r-heading-text-transform: none; --r-main-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font-weight: 700; --r-main-font-size: 38px; }
+    .reveal { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 { text-transform: none !important; font-weight: 700 !important; }
+    .reveal h1 { font-size: 2em; }
+    .reveal h2 { font-size: 1.4em; }
+    .reveal .slides section { text-align: left; padding: 0 40px; overflow: hidden; box-sizing: border-box; }
+    .reveal .slides section.center { text-align: center; }
+    .accent { color: #818cf8; }
+    .accent-green { color: #6ee7b7; }
+    .accent-amber { color: #fcd34d; }
+    .muted { color: #a1a1aa; }
+    .small { font-size: 0.7em; }
+    .reveal ul { font-size: 0.75em; line-height: 1.6; }
+    .reveal li { margin-bottom: 0.3em; }
+    .card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 0.8em; overflow: hidden; }
+    .card h4 { margin: 0 0 0.3em 0; color: #818cf8; font-size: 0.8em; }
+    .card p { margin: 0; font-size: 0.6em; color: #a1a1aa; line-height: 1.4; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1em; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.6em; }
+    .badge { display: inline-block; padding: 0.2em 0.7em; border-radius: 999px; font-size: 0.55em; font-weight: 600; vertical-align: middle; margin-left: 0.3em; }
+    .badge-indigo { background: rgba(99,102,241,0.2); color: #a5b4fc; }
+    .badge-green { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .badge-amber { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .badge-red { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .highlight-box { background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1)); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 1.5em; margin: 0.8em 0; }
+    .big-number { font-size: 3.5em; font-weight: 800; color: #818cf8; line-height: 1; }
+    .stat-label { font-size: 0.65em; color: #a1a1aa; margin-top: 0.3em; }
+    .compare-good { border-left: 3px solid #10b981; padding-left: 1em; margin: 0.5em 0; }
+    .compare-bad { border-left: 3px solid #ef4444; padding-left: 1em; margin: 0.5em 0; }
+    blockquote { border-left: 3px solid #818cf8; padding-left: 1em; font-style: italic; color: #d4d4d8; }
+    .reveal pre { box-shadow: none; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; }
+    .reveal pre code { border-radius: 12px; padding: 1em 1.2em; max-height: 520px; font-family: 'SFMono-Regular', Menlo, Consolas, monospace; }
+    .reveal table { font-size: 0.7em; }
+    .reveal table th { color: #818cf8; font-weight: 600; }
+    .reveal code { background: rgba(255,255,255,0.08); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
+.roxom-watermark {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  height: 64px;
+  width: auto;
+  opacity: 1;
+  filter: invert(1);
+  pointer-events: none;
+  z-index: 10;
+}
+@media print { .roxom-watermark { opacity: 0.35; } }
+</style>
+</body>
+</html>

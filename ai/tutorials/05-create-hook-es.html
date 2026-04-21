@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cómo crear un Hook</title>
+  <link rel="stylesheet" href="../lib/reveal.css">
+  <link rel="stylesheet" href="../lib/theme-black.css">
+  <link rel="stylesheet" href="../lib/monokai.css">
+  <style>/* styles moved to end of body for CDN compatibility */</style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- COVER -->
+      <section class="center">
+        <h1>Cómo crear un <span class="accent">Hook</span></h1>
+        <p class="muted" style="font-size:1.1em;">Construí una red de seguridad que impida a Claude escribir nombres en clave internos en cualquier archivo.</p>
+        <p style="margin-top:1.6em;">
+          <span class="badge badge-indigo">~20 min</span>
+          <span class="badge badge-amber">Intermedio</span>
+        </p>
+        <p class="muted small" style="margin-top:2em;">Apretá Espacio para empezar.</p>
+              <aside class="notes">Tutorial de red de seguridad. Marca el tono: los hooks te protegen de errores.</aside>
+      </section>
+
+      <!-- WHAT YOU'LL BUILD -->
+      <section>
+        <h2>Lo que vas a <span class="accent">construir</span></h2>
+        <p style="font-size:0.85em;">Al terminar, tendrás:</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.85em; margin:0; color:white; font-weight:600;">El resultado final</p>
+          <p style="font-size:0.75em; margin:0.4em 0 0 0; color:#d4d4d8;">
+            Una pequeña comprobación que se ejecuta cada vez que Claude está a punto de guardar o editar un archivo. Si el archivo contiene un nombre en clave interno de tu lista, Claude es bloqueado y se le pide reescribirlo. Borradores, notas de prensa, respuestas de email, todo protegido.
+          </p>
+          <pre style="font-size:0.5em; margin-top:0.8em;"><code class="language-bash" data-trim>
+# You ask Claude to write a draft that mentions project-atlas.
+=> Blocked: file contains a protected codename.
+=> Claude rewrites the draft without the codename.
+          </code></pre>
+        </div>
+              <aside class="notes">Mostra la salida bloqueada en tu pantalla antes de que empiecen.</aside>
+      </section>
+
+      <!-- WHAT IS A HOOK -->
+      <section>
+        <h2>¿Qué es un <span class="accent">hook</span>?</h2>
+        <p style="font-size:0.8em;">Un hook es un pequeño script que Claude Code ejecutá automáticamente en un momento concreto. En este tutorial, el momento es "justo antes de que Claude escriba o edite un archivo".</p>
+        <div class="grid-2" style="margin-top:0.8em;">
+          <div class="card">
+            <h4>Claude decide</h4>
+            <p style="font-size:0.7em;">Voy a guardar este archivo ahora.</p>
+          </div>
+          <div class="card">
+            <h4>El hook intercepta</h4>
+            <p style="font-size:0.7em;">Espera. Déjame revisar el contenido primero. ¿Hay nombres en clave? Bloquear. ¿No hay? Continuar.</p>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top:0.8em;">El hook es tuyo. Vos escribís la regla. Claude obedece.</p>
+        <p class="muted small">Los hooks se ejecutan en tu máquina. No son un comportamiento de Claude, son un comportamiento del entorno.</p>
+              <aside class="notes">Concepto clave. 'Claude decide, el hook intercepta.' Repeti esa frase.</aside>
+      </section>
+
+      <!-- BEFORE YOU START -->
+      <section>
+        <h2>Antes de <span class="accent">empezar</span></h2>
+        <p style="font-size:0.8em;">Marcá cada casilla antes de continuar:</p>
+        <ul style="list-style:none; padding-left:0;">
+          <li>&#9744; Claude Code instalado y funcionando</li>
+          <li>&#9744; Una terminal abierta (Terminal en Mac, Terminal o PowerShell en Windows, cualquier terminal en Linux). El tutorial 04 tiene una diapositiva "qué es una terminal" si querés repasarlo.</li>
+          <li>&#9744; <code>jq</code> instalado (la siguiente diapositiva muestra cómo)</li>
+          <li>&#9744; Elementos ocultos activados en tu explorador de archivos (cubierto en el tutorial 01)</li>
+        </ul>
+        <p class="muted small" style="margin-top:1em;">¿Te falta alguna? Resolvela ahora y volvé. Los pasos de abajo asumen que todas están marcadas.</p>
+        <p class="muted small"><strong>Recordatorio:</strong> escribí tus hooks, prompts y configuraciones en inglés. El tutorial 01 explica por qué.</p>
+        <p class="muted small"><code>jq</code> es una herramienta pequeña que lee JSON. El hook la usa para extraer campos del mensaje que Claude envía.</p>
+        <p class="muted small">JSON (JavaScript Object Notation) es un formato de texto plano para datos estructurados. Tiene esta pinta: <code>{"name": "ana", "role": "lead"}</code>. Lo vas a ver de nuevo en el Paso 5.</p>
+              <aside class="notes">jq es el bloqueante. Comproba que todos lo tienen antes de avanzar.</aside>
+      </section>
+
+      <!-- INSTALAR JQ -->
+      <section>
+        <h2>Instala <span class="accent">jq</span></h2>
+        <p style="font-size:0.8em;">Primero comprobá si ya lo tenés. En tu terminal escribí:</p>
+        <pre style="font-size:0.55em;"><code class="language-bash" data-trim>
+jq --version
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.4em;">Si ves un número de versión, saltá a la siguiente diapositiva. Si ves <code>command not found</code>, instalalo:</p>
+        <div class="grid-2" style="margin-top:0.6em;">
+          <div class="card">
+            <h4>Mac</h4>
+            <p style="font-size:0.65em;">Usá Homebrew (una herramienta que instala otras herramientas). Si todavía no tenés Homebrew, copia el comando de instalación de <code>brew.sh</code> y pegalo en la terminal primero. Después ejecutá <code>brew install jq</code>.</p>
+          </div>
+          <div class="card">
+            <h4>Linux / WSL</h4>
+            <p style="font-size:0.65em;">Ubuntu o Debian: <code>sudo apt install jq</code>. Fedora: <code>sudo dnf install jq</code>. Ejecutá <code>jq --version</code> de nuevo para confirmar.</p>
+          </div>
+        </div>
+        <p style="font-size:0.7em; margin-top:0.6em;"><strong>Windows:</strong> instala con <code>winget install jqlang.jq</code> en PowerShell, o descarga el .exe de <code>jqlang.github.io/jq</code>. Reiniciá la terminal después de instalar para que detecte la nueva herramienta.</p>
+        <p class="muted small"><strong>Homebrew en una línea:</strong> <code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code>. Pegalo, seguí las indicaciones (te pedirá tu contraseña, es normal), después volvé a ejecutar <code>brew install jq</code>.</p>
+              <aside class="notes">Este paso lleva mas tiempo. Ayuda a los que se traban con Homebrew.</aside>
+      </section>
+
+      <!-- SAFETY CALLOUT -->
+      <section>
+        <h2>Una nota rápida de <span class="accent-amber">seguridad</span></h2>
+        <p style="font-size:0.8em;">Los hooks se ejecutan en cada acción que coincide. Un hook mal escrito puede bloquear trabajo que sí querés hacer.</p>
+        <div class="highlight-box" style="margin-top:0.8em; border-color:rgba(245,158,11,0.3); background:linear-gradient(135deg,rgba(245,158,11,0.08),rgba(239,68,68,0.08));">
+          <p style="font-size:0.8em; margin:0; color:#fcd34d; font-weight:600;">Probá primero en trabajo no crítico.</p>
+          <p style="font-size:0.75em; margin:0.4em 0 0 0; color:#d4d4d8;">Probá el hook en un borrador desechable en una carpeta de prueba antes de confiar en él durante una tarea real. Si se interpone, el último paso de este tutorial muestra cómo desactivarlo en cinco segundos.</p>
+        </div>
+        <p class="muted small">Nunca envíes cambios de hooks a la configuración de un compañero sin avisarle.</p>
+              <aside class="notes">Lee esta diapositiva en voz alta. Hooks que bloquean todo son un error comun.</aside>
+      </section>
+
+      <!-- STEP 1 -->
+      <section>
+        <h2>Paso 1: <span class="accent">lista tus nombres en clave</span></h2>
+        <p style="font-size:0.8em;">Crearás un archivo de texto plano en <code>~/.claude/codenames.txt</code> (el <code>~/</code> significa tu carpeta personal). Un nombre por línea. Dos opciones:</p>
+        <p style="font-size:0.72em; margin-top:0.4em;"><strong>Opción A (terminal, todo de una):</strong> pegá este bloque exacto. El patrón <code>cat &gt; ARCHIVO &lt;&lt;'EOF' ... EOF</code> significa "escribí todo lo que va entre las líneas EOF dentro del archivo":</p>
+        <pre data-id="step1" style="font-size:0.55em;"><code class="language-bash" data-trim data-line-numbers>
+mkdir -p ~/.claude
+cat &gt; ~/.claude/codenames.txt &lt;&lt;'EOF'
+project-atlas
+operation-polaris
+codename-venti
+EOF
+        </code></pre>
+        <p style="font-size:0.72em; margin-top:0.4em;"><strong>Opción B (editor):</strong> en tu editor, creá un archivo nuevo. Guardalo como <code>codenames.txt</code> dentro de la carpeta <code>.claude</code> en tu carpeta personal. Escribí los tres nombres, uno por línea. Si no ves <code>.claude</code> en el cuadro de guardar, escribí la ruta a mano: en Mac apretá <code>Cmd</code>+<code>Shift</code>+<code>G</code> en el cuadro de guardar, en Windows pegá la ruta completa en la barra de direcciones.</p>
+        <p style="font-size:0.72em; margin-top:0.4em;"><span class="accent-green">Deberías ver:</span> con la Opción A, una terminal en silencio (sin salida significa éxito). Con la Opción B, el archivo visible en tu editor.</p>
+        <p class="muted small" style="margin-top:0.4em;">¿Listo? Apretá Espacio para el Paso 2.</p>
+        <p class="muted small">Podés editar este archivo en cualquier momento. Agregá un nombre nuevo, guardá, y el hook lo recoge en la próxima ejecución. No hace falta reiniciar para este archivo.</p>
+        <p class="muted small"><strong>Confirmá que funcionó:</strong> en la terminal ejecutá <code>cat ~/.claude/codenames.txt</code>. Los tres nombres deberían imprimirse.</p>
+              <aside class="notes">Dos opciones. Los de terminal van rapido. Dale tiempo extra a los de GUI.</aside>
+      </section>
+
+      <!-- STEP 2 -->
+      <section>
+        <h2>Paso 2: <span class="accent">creá el script del hook</span></h2>
+        <p style="font-size:0.78em;">Creá <code>~/.claude/hooks/check-codenames.sh</code> con este contenido. Un archivo aparte es más limpio que pegar una línea larga en la configuración.</p>
+        <pre data-id="step2" style="font-size:0.48em;"><code class="language-bash" data-trim data-line-numbers>
+#!/usr/bin/env bash
+# Read the JSON Claude sends on stdin.
+payload=$(cat)
+
+# Extract the file path and proposed content.
+file=$(echo "$payload" | jq -r '.tool_input.file_path // empty')
+content=$(echo "$payload" | jq -r '.tool_input.content // .tool_input.new_string // empty')
+
+# If there is nothing to scan, allow it.
+[ -z "$content" ] &amp;&amp; exit 0
+
+# Grep the content against the codenames list.
+if echo "$content" | grep -i -F -f ~/.claude/codenames.txt &gt; /dev/null; then
+  echo "Blocked: $file contains a protected codename. Rewrite without it." &gt;&amp;2
+  exit 2
+fi
+exit 0
+        </code></pre>
+        <p class="muted small" style="margin-top:0.4em;">Guardá el archivo. ¿Listo? Apretá Espacio.</p>
+        <p class="muted small">El código de salida 2 es la señal que Claude Code lee como "bloquea esta acción y muestra el mensaje". Salida 0 significa "permitir".</p>
+              <aside class="notes">Bloque de codigo mas largo. Dale 2 minutos para tipear o pegar.</aside>
+      </section>
+
+      <!-- STEP 3 -->
+      <section>
+        <h2>Paso 3: <span class="accent">hacelo ejecutable</span></h2>
+        <p style="font-size:0.8em;">Un script recién creado no se puede ejecutar hasta que lo marcas como ejecutable. En tu terminal:</p>
+        <pre data-id="step3" style="font-size:0.55em;"><code class="language-bash" data-trim data-line-numbers>
+chmod +x ~/.claude/hooks/check-codenames.sh
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">En una línea:</span> <code>chmod</code> significa "change mode" (cambiar permisos). <code>+x</code> agrega el permiso de ejecución. Juntos: "tenés permiso para ejecutar este archivo como programa".</p>
+        <p class="muted small" style="margin-top:0.4em;">Sin salida significa que funcionó. ¿Listo? Apretá Espacio para el Paso 4.</p>
+        <p class="muted small">Sin esto, el hook fallará en silencio con "permission denied" cuando Claude intente ejecutarlo.</p>
+        <p class="muted small"><strong>Nota Windows:</strong> <code>chmod</code> solo importa en Mac, Linux y WSL. En PowerShell nativo de Windows el script se ejecuta sin él. Si usás WSL, ejecutá el comando dentro de la terminal de WSL, no en PowerShell.</p>
+              <aside class="notes">chmod es desconocido para no-desarrolladores. Explica simple: le das permiso para ejecutar este archivo.</aside>
+      </section>
+
+      <!-- STEP 4 -->
+      <section>
+        <h2>Paso 4: <span class="accent">abrí tu archivo de configuración</span></h2>
+        <p style="font-size:0.78em;">Claude Code lee un pequeño archivo de configuración en tu carpeta de Claude: <code>~/.claude/settings.json</code>. JSON (JavaScript Object Notation) significa "claves y valores envueltos en llaves, con comas entre entradas". Vas a ver cómo se ve en el siguiente paso.</p>
+        <pre data-id="step4" style="font-size:0.55em;"><code class="language-bash" data-trim data-line-numbers>
+# Creálo con un objeto vacío si no existe:
+[ -f ~/.claude/settings.json ] || echo '{}' &gt; ~/.claude/settings.json
+
+# Abrilo en tu editor (Mac):
+open -e ~/.claude/settings.json
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.4em;"><span class="accent-green">Antes:</span></p>
+        <pre style="font-size:0.5em;"><code class="language-json" data-trim>
+{}
+        </code></pre>
+        <p class="muted small" style="margin-top:0.3em;">¿Listo? Apretá Espacio para el Paso 5.</p>
+        <p class="muted small"><strong>Qué hace ese comando:</strong> la primera línea revisá si el archivo ya existe. Si no, escribí <code>{}</code> (un objeto JSON vacío) dentro. La segunda línea abrí el archivo en TextEdit en Mac.</p>
+        <p class="muted small"><strong>En Windows o Linux, o si <code>open -e</code> falla:</strong> usá cualquier editor de texto. En VS Code: <code>code ~/.claude/settings.json</code>. En Cursor: <code>cursor ~/.claude/settings.json</code>. O abrí el archivo desde el menú File del editor, navegando a tu carpeta personal y luego a <code>.claude/settings.json</code> (necesitás activar los elementos ocultos para ver <code>.claude</code> en el cuadro Abrir).</p>
+              <aside class="notes">Editar JSON asusta a algunos. Recorre las llaves despacio.</aside>
+      </section>
+
+      <!-- STEP 5 -->
+      <section>
+        <h2>Paso 5: <span class="accent">registra el hook</span></h2>
+        <p style="font-size:0.78em;">Reemplazá el contenido de <code>~/.claude/settings.json</code> con esto. El <code>matcher</code> le dice a Claude Code qué herramientas disparan el hook: <code>Write</code> o <code>Edit</code>.</p>
+        <pre data-id="step5" style="font-size:0.5em;"><code class="language-json" data-trim data-line-numbers>
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/check-codenames.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
+        </code></pre>
+        <p class="muted small" style="margin-top:0.4em;">Guardá el archivo. ¿Listo? Apretá Espacio.</p>
+        <p class="muted small">Las comas separan entradas. Ninguna coma al final, o el JSON se rompe.</p>
+              <aside class="notes">El matcher Write|Edit es la clave. Explica que la barra vertical significa o.</aside>
+      </section>
+
+      <!-- STEP 6 -->
+      <section>
+        <h2>Paso 6: <span class="accent">reiniciá Claude Code</span></h2>
+        <p style="font-size:0.8em;">La configuración se lee al arrancar Claude Code. Cerrá tu sesión actual y abrí una nueva:</p>
+        <pre data-id="step6" style="font-size:0.55em;"><code class="language-bash" data-trim data-line-numbers>
+# En tu sesión actual de Claude Code, escribí:
+/exit
+
+# Después inicia una sesión nueva:
+claude
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">Deberías ver:</span> la pantalla de bienvenida normal de Claude Code. Sin errores de configuración.</p>
+        <p class="muted small" style="margin-top:0.6em;">¿Listo? Apretá Espacio para el Paso 7.</p>
+        <p class="muted small">Si ves un error de JSON al arrancar, tu archivo de configuración tiene un typo. Abrilo y arreglá las llaves o las comas.</p>
+              <aside class="notes">Reiniciar es obligatorio. Recordaselos otra vez.</aside>
+      </section>
+
+      <!-- STEP 7 -->
+      <section>
+        <h2>Paso 7: <span class="accent">dispara el hook</span></h2>
+        <p style="font-size:0.8em;">Pedile a Claude que escriba un borrador que incluya dos de tus nombres en clave. Pegá esto en Claude Code:</p>
+        <pre data-id="step7" style="font-size:0.55em;"><code class="language-text" data-trim data-line-numbers>
+Write a short internal memo to draft.txt that mentions
+project-atlas and operation-polaris shipping next quarter.
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">Deberías ver:</span></p>
+        <pre style="font-size:0.5em;"><code class="language-text" data-trim>
+Blocked: draft.txt contains a protected codename. Rewrite without it.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.4em;">Claude reintentará con los nombres en clave eliminados. Apretá Espacio.</p>
+              <aside class="notes">El mensaje Blocked es el momento cumbre. Dejalos verlo en sus pantallas.</aside>
+      </section>
+
+      <!-- STEP 8 -->
+      <section>
+        <h2>Paso 8: <span class="accent">confirmá que los borradores limpios pasan</span></h2>
+        <p style="font-size:0.8em;">Pedile a Claude que escriba un borrador sin nombres en clave. Pegá esto:</p>
+        <pre data-id="step8" style="font-size:0.55em;"><code class="language-text" data-trim data-line-numbers>
+Write a short memo to draft2.txt about improving our
+onboarding experience for new employees.
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">Deberías ver:</span> el archivo se escribe. Sin bloqueo. Éxito silencioso.</p>
+        <p class="muted small" style="margin-top:0.6em;">¿Listo? Apretá Espacio.</p>
+              <aside class="notes">El borrador limpio debe pasar en silencio. Silencio = exito.</aside>
+      </section>
+
+      <!-- VERIFY -->
+      <section>
+        <h2>Comprobá que <span class="accent">funciona</span></h2>
+        <p style="font-size:0.8em;">Abrí ambos borradores y revisá:</p>
+        <pre style="font-size:0.55em;"><code class="language-bash" data-trim>
+cat draft.txt   # debería existir, sin nombres en clave
+cat draft2.txt  # debería existir, con contenido normal de memo
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.4em;"><span class="accent-green">Esperado:</span> ningún archivo contiene <code>project-atlas</code>, <code>operation-polaris</code>, ni <code>codename-venti</code>.</p>
+        <div class="highlight-box" style="margin-top:0.6em;">
+          <p style="font-size:0.8em; margin:0;">Si ambos borradores están limpios y antes apareció el mensaje de bloqueo, tu hook funciona. Si no, pasa a Solución de problemas.</p>
+        </div>
+        <p class="muted small" style="margin-top:0.4em;"><strong>Comprobación rápida desde la terminal:</strong> <code>grep -iF -f ~/.claude/codenames.txt draft.txt</code> no debería imprimir nada.</p>
+              <aside class="notes">Que ejecuten el grep de verificacion. La comprobacion automatica supera al ojimetro.</aside>
+      </section>
+
+      <!-- TROUBLESHOOTING -->
+      <section>
+        <h2><span class="accent">Solución de problemas</span></h2>
+        <table style="font-size:0.55em; width:100%; border-collapse:collapse;">
+          <thead>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.15);">
+              <th style="text-align:left; padding:0.4em;">Ves</th>
+              <th style="text-align:left; padding:0.4em;">Causa</th>
+              <th style="text-align:left; padding:0.4em;">Solución</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">El hook nunca se dispara, Claude escribe el nombre en clave igual</td>
+              <td style="padding:0.4em;">Matcher incorrecto o typo en el JSON</td>
+              <td style="padding:0.4em;">Comprobá que el matcher sea exactamente <code>Write|Edit</code>. Valida el JSON en jsonlint.com.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">El hook bloquea todo, incluso archivos limpios</td>
+              <td style="padding:0.4em;">La lista de nombres tiene una línea vacía o una palabra muy corta</td>
+              <td style="padding:0.4em;">Abrí <code>codenames.txt</code>, quita líneas vacías y palabras de menos de 4 letras.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;"><code>jq: command not found</code></td>
+              <td style="padding:0.4em;"><code>jq</code> no está instalado</td>
+              <td style="padding:0.4em;">Ejecutá <code>brew install jq</code> en Mac, o <code>apt install jq</code> en Linux.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">Error raro sobre el propio script</td>
+              <td style="padding:0.4em;">El script falla antes de poder comprobar</td>
+              <td style="padding:0.4em;">Ejecutá <code>~/.claude/hooks/check-codenames.sh &lt; /dev/null</code> para ver el error real.</td>
+            </tr>
+            <tr>
+              <td style="padding:0.4em;">El hook estorba, necesitás avanzar ya</td>
+              <td style="padding:0.4em;">Querés desactivarlo temporalmente</td>
+              <td style="padding:0.4em;">En la configuración, renombra <code>"hooks"</code> a <code>"_hooks"</code>. Reiniciá Claude. Volvé a renombrar cuando quieras.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="muted small" style="margin-top:0.4em;">Renombrar la clave es el equivalente en JSON a comentar una línea. JSON no tiene comentarios, así que esta es la forma limpia de desactivar sin perder la configuración.</p>
+              <aside class="notes">El truco de renombrar _hooks es lo mas util para el dia a dia.</aside>
+      </section>
+
+      <!-- WHAT YOU LEARNED -->
+      <section class="center">
+        <p style="font-size:0.7em; color:#a1a1aa; margin:0 0 0.8em 0; letter-spacing:0.18em; text-transform:uppercase;">Lo que aprendiste</p>
+        <ul style="display:inline-block; text-align:left; font-size:0.85em;">
+          <li>Podés impedir que Claude escriba palabras específicas en archivos.</li>
+          <li>Podés editar un pequeño archivo de configuración para cambiar cómo se comporta Claude Code.</li>
+          <li>Podés desactivar un hook en segundos cuando te estorbe.</li>
+        </ul>
+        <p class="muted small" style="margin-top:0.6em;">Este patrón sirve para más que nombres en clave. Nombres de clientes, patrones de datos personales, cifras financieras, cualquier cadena que quieras proteger.</p>
+              <aside class="notes">Tres puntos. Este patron se extiende a datos personales, nombres de clientes, cualquier dato sensible.</aside>
+      </section>
+
+      <!-- EXERCISE -->
+      <section>
+        <h2><span class="badge badge-amber">Ejercicio</span> Agrega un nombre en clave nuevo y probá</h2>
+        <p style="font-size:0.8em;">Modifica tu configuración de hook y verifica que detecte el nuevo término.</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.85em; margin:0; color:white; font-weight:600;">Tu tarea (5-10 min)</p>
+          <p style="font-size:0.75em; margin:0.4em 0 0 0; color:#d4d4d8;">
+            Agrega un cuarto nombre en clave a <code>~/.claude/codenames.txt</code> (por ejemplo, <code>initiative-mercury</code>). Después pedile a Claude que escriba un memo que lo mencione. Verificá que el hook lo bloquee. Luego pedile un memo que NO mencione ningún nombre en clave y verificá que pase.
+          </p>
+        </div>
+        <ul style="font-size:0.72em; margin-top:0.6em;">
+          <li>Edita codenames.txt (no hace falta reiniciar para este archivo).</li>
+          <li>Probá el bloqueo: pedí un borrador que mencione el nuevo nombre.</li>
+          <li>Probá el paso: pedí un borrador limpio y confirmá que no se bloquee.</li>
+        </ul>
+        <p class="muted small" style="margin-top:0.6em;"><span class="accent-green">Listo cuando:</span> el nuevo nombre en clave se bloquea y los borradores limpios siguen pasando.</p>
+        <aside class="notes">Dales 5 minutos. Ejercicio rápido. El punto: pueden actualizar la lista de protección sin tocar settings ni reiniciar. Útil en el mundo real.</aside>
+      </section>
+
+
+      <!-- NEXT STEPS -->
+      <section class="center">
+        <h2>Siguientes <span class="accent">pasos</span></h2>
+        <p style="font-size:0.9em; margin-top:1em;">Continuá con:</p>
+        <p style="font-size:1em;">
+          <a href="./06-create-mcp.html" class="accent">Cómo crear un servidor MCP</a>
+        </p>
+        <p class="muted small" style="margin-top:2em;">Tutoriales de IA de Roxom &bull; Cómo crear un Hook</p>
+              <aside class="notes">Dos opciones. Los de terminal van rápido. Dale tiempo extra a los de GUI.</aside>
+      </section>
+
+    </div>
+  </div>
+  <img src="../img/roxom_logo_light.png" class="roxom-watermark" alt="">
+  <script src="../lib/reveal.js"></script>
+  <script src="../lib/notes.js"></script>
+  <script src="../lib/highlight.js"></script>
+  <script>if(typeof Reveal==="undefined"||typeof RevealNotes==="undefined"){document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css"><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"><\/script><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"><\/script><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"><\/script>');}</script>
+  <script>Reveal.initialize({ hash: true, slideNumber: false, transition: 'slide', width: 1280, height: 720, margin: 0.04, minScale: 0.2, maxScale: 1.5, plugins: [ RevealNotes, (typeof RevealHighlight !== 'undefined' ? RevealHighlight : null) ].filter(Boolean) });</script>
+<style>
+:root { --r-heading-text-transform: none; --r-main-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font-weight: 700; --r-main-font-size: 38px; }
+    .reveal { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 { text-transform: none !important; font-weight: 700 !important; }
+    .reveal h1 { font-size: 2em; }
+    .reveal h2 { font-size: 1.4em; }
+    .reveal .slides section { text-align: left; padding: 0 40px; overflow: hidden; box-sizing: border-box; }
+    .reveal .slides section.center { text-align: center; }
+    .accent { color: #818cf8; }
+    .accent-green { color: #6ee7b7; }
+    .accent-amber { color: #fcd34d; }
+    .muted { color: #a1a1aa; }
+    .small { font-size: 0.7em; }
+    .reveal ul { font-size: 0.75em; line-height: 1.6; }
+    .reveal li { margin-bottom: 0.3em; }
+    .card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 0.8em; overflow: hidden; }
+    .card h4 { margin: 0 0 0.3em 0; color: #818cf8; font-size: 0.8em; }
+    .card p { margin: 0; font-size: 0.6em; color: #a1a1aa; line-height: 1.4; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1em; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.6em; }
+    .badge { display: inline-block; padding: 0.2em 0.7em; border-radius: 999px; font-size: 0.55em; font-weight: 600; vertical-align: middle; margin-left: 0.3em; }
+    .badge-indigo { background: rgba(99,102,241,0.2); color: #a5b4fc; }
+    .badge-green { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .badge-amber { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .badge-red { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .highlight-box { background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1)); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 1.5em; margin: 0.8em 0; }
+    .big-number { font-size: 3.5em; font-weight: 800; color: #818cf8; line-height: 1; }
+    .stat-label { font-size: 0.65em; color: #a1a1aa; margin-top: 0.3em; }
+    .compare-good { border-left: 3px solid #10b981; padding-left: 1em; margin: 0.5em 0; }
+    .compare-bad { border-left: 3px solid #ef4444; padding-left: 1em; margin: 0.5em 0; }
+    blockquote { border-left: 3px solid #818cf8; padding-left: 1em; font-style: italic; color: #d4d4d8; }
+    .reveal pre { box-shadow: none; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; }
+    .reveal pre code { border-radius: 12px; padding: 1em 1.2em; max-height: 520px; font-family: 'SFMono-Regular', Menlo, Consolas, monospace; }
+    .reveal table { font-size: 0.7em; }
+    .reveal table th { color: #818cf8; font-weight: 600; }
+    .reveal code { background: rgba(255,255,255,0.08); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
+.roxom-watermark {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  height: 64px;
+  width: auto;
+  opacity: 1;
+  filter: invert(1);
+  pointer-events: none;
+  z-index: 10;
+}
+@media print { .roxom-watermark { opacity: 0.35; } }
+</style>
+</body>
+</html>

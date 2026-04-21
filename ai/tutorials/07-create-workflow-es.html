@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cómo crear un Workflow (Orquestador)</title>
+  <link rel="stylesheet" href="../lib/reveal.css">
+  <link rel="stylesheet" href="../lib/theme-black.css">
+  <link rel="stylesheet" href="../lib/monokai.css">
+  <style>/* styles moved to end of body for CDN compatibility */</style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- COVER -->
+      <section class="center">
+        <h1>Cómo crear un <span class="accent">Workflow</span> (Orquestador)</h1>
+        <p class="muted" style="font-size:1.1em;">Construye un agente tipo editor jefe que produce tu newsletter semanal coordinando a cuatro especialistas.</p>
+        <p style="margin-top:1.6em;">
+          <span class="badge badge-indigo">~40 min</span>
+          <span class="badge badge-red">Avanzado</span>
+        </p>
+        <p class="muted small" style="margin-top:2em;">Apretá Espacio para empezar.</p>
+        <p class="muted small">Cierre de la serie. Ya construiste un agente especialista en el Tutorial 01. Hoy compones cinco agentes en un solo workflow.</p>
+              <aside class="notes">Cierre de serie. Marca expectativas: es el tutorial mas largo y el mas gratificante.</aside>
+      </section>
+
+      <!-- WHAT YOU'LL BUILD -->
+      <section>
+        <h2>Lo que vas a <span class="accent">construir</span></h2>
+        <p style="font-size:0.85em;">Al terminar, tendrás:</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.85em; margin:0; color:white; font-weight:600;">El resultado final</p>
+          <p style="font-size:0.75em; margin:0.4em 0 0 0; color:#d4d4d8;">
+            Un orquestador <code>weekly-newsletter</code> que recopila historias de una carpeta de notas, elige las cinco mejores, redacta los blurbs en el tono de la casa y arma el correo final. Todo delegando en cuatro especialistas.
+          </p>
+          <pre style="font-size:0.5em; margin-top:0.8em;"><code class="language-text" data-trim>
+Vos: use weekly-newsletter to produce this week's edition
+
+=> Hi team,
+   This week at Roxom...
+   1. Launched the new loans dashboard...
+   2. Closed Q1 growth report...
+   ...
+   See you next Monday.
+          </code></pre>
+        </div>
+        <p class="muted small" style="margin-top:0.4em;">El orquestador no escribe ni una línea de copy. Asigna, revisa y entrega. Los especialistas hacen la redacción.</p>
+              <aside class="notes">Mostra el newsletter final en tu pantalla. El Hi team ancla la forma.</aside>
+      </section>
+
+      <!-- BEFORE YOU START -->
+      <section>
+        <h2>Antes de <span class="accent">empezar</span></h2>
+        <p style="font-size:0.8em;">Marcá cada casilla antes de continuar:</p>
+        <ul style="list-style:none; padding-left:0;">
+          <li>&#9744; Tutorial 01 completado (sabés cómo funciona un agente de un solo archivo).</li>
+          <li>&#9744; Claude Code instalado y con sesión iniciada. "CLI" solo significa que podés ejecutar <code>claude</code> desde una terminal. Comprobá con <code>claude --version</code>.</li>
+          <li>&#9744; Una carpeta de notas de esta semana, por ejemplo <code>~/notes/week-of-2026-04-13/</code> (el <code>~/</code> es tu carpeta personal, ver tutorial 03), con algunos puntos en borrador.</li>
+          <li>&#9744; Opcional: el MCP de Notion del Tutorial 06 conectado, si tu equipo registra historias ahí.</li>
+          <li>&#9744; Una carpeta <code>.claude/agents/</code> en el proyecto desde el que vas a ejecutarlo. Los elementos ocultos deben estar visibles (tutorial 01).</li>
+        </ul>
+        <p class="muted small" style="margin-top:1em;">¿Te falta alguna? Resolvela ahora y volvé. Los pasos de abajo asumen que todas están marcadas.</p>
+        <p class="muted small"><strong>Recordatorio:</strong> escribí los archivos de agente y los prompts en inglés. El tutorial 01 explica por qué.</p>
+        <p class="muted small"><strong>¿No tenés carpeta de notas?</strong> Creá una y suelta cinco o seis puntos de cosas que pasaron esta semana. Los agentes necesitan algo que leer.</p>
+        <p class="muted small"><strong>"Sesión iniciada" significa:</strong> la primera vez que ejecutas <code>claude</code> te guía por el inicio de sesión en tu cuenta de Anthropic. Si ya usaste Claude Code antes, ya tenés la sesión iniciada.</p>
+              <aside class="notes">Comproba que la carpeta de notas exista. Sin ella, news-gatherer no tiene que leer.</aside>
+      </section>
+
+      <!-- WHEN TO ORCHESTRATE -->
+      <section>
+        <h2>Cuándo <span class="accent">orquestar</span></h2>
+        <p style="font-size:0.8em;">Pensá en un orquestador como un editor jefe. El editor nunca escribe los artículos. Asigna reporteros, revisa borradores y publica la edición. Usá este patrón cuando:</p>
+        <div class="compare-good" style="margin-top:0.8em;">
+          <ul style="font-size:0.75em; margin:0.3em 0 0 0;">
+            <li>El trabajo tiene fases distintas (recopilar, seleccionar, escribir, dar formato).</li>
+            <li>Cada fase necesita una mentalidad o un tono diferente.</li>
+            <li>Querés editar una fase sin reescribir todo el resto.</li>
+          </ul>
+        </div>
+        <p class="muted small" style="margin-top:1em;">La regla número uno del orquestador: nunca hagas el trabajo vos mismo. Delega siempre.</p>
+        <p class="muted small">Si dos de los tres puntos aplican a tu proceso recurrente, un orquestador se paga solo desde la segunda semana.</p>
+              <aside class="notes">Pregunta: 'Quien tiene un proceso recurrente con fases distintas?' Manos arriba.</aside>
+      </section>
+
+      <!-- STEP 1: news-gatherer -->
+      <section>
+        <h2>Paso 1: <span class="accent">creá el news-gatherer</span></h2>
+        <p style="font-size:0.8em;">En tu editor, creá <code>.claude/agents/news-gatherer.md</code> y pegá esto:</p>
+        <pre data-id="step1" style="font-size:0.5em;"><code class="language-yaml" data-trim data-line-numbers>
+---
+name: news-gatherer
+description: Reads a weekly notes folder and (optionally) a Notion page, returns candidate stories.
+tools: Read, Glob, mcp__notion
+---
+
+You collect candidate stories for the weekly newsletter.
+
+Input: a path to a notes folder (e.g. ~/notes/week-of-2026-04-13/)
+and optionally a Notion page URL.
+
+Action:
+1. Read every file in the notes folder.
+2. If a Notion page is provided and the MCP is connected, read it too.
+3. Extract every distinct story, event, launch, or milestone.
+
+Output: a numbered list of candidate stories, one line each.
+No commentary. No picks. No ranking. Just the raw list.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.4em;">Guardá el archivo. ¿Listo? Apretá Espacio.</p>
+        <p class="muted small">Este especialista solo leé. Nunca escribí. Si el MCP de Notion no está conectado, se apoya únicamente en la carpeta de notas.</p>
+              <aside class="notes">Primer especialista. Pegar y guardar. 1 minuto.</aside>
+      </section>
+
+      <!-- STEP 2: editor-selector -->
+      <section>
+        <h2>Paso 2: <span class="accent">creá el editor-selector</span></h2>
+        <p style="font-size:0.8em;">Creá <code>.claude/agents/editor-selector.md</code> y pegá esto:</p>
+        <pre data-id="step2" style="font-size:0.5em;"><code class="language-yaml" data-trim data-line-numbers>
+---
+name: editor-selector
+description: Picks the top 5 stories from a candidate list using audience-relevance rules.
+tools: []
+---
+
+You are the newsletter editor. You receive a numbered list of
+candidate stories.
+
+Pick the top 5 using these rules, in order:
+1. Affects the whole company, not one team.
+2. Has a concrete outcome (shipped, closed, signed, launched).
+3. Is new this week, not a continuing thread.
+4. If a tie, prefer the story with a named owner.
+
+Output: a numbered list of exactly 5 stories, copied verbatim
+from the input. No rewriting. No commentary. No ranking notes.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.4em;">Guardá el archivo. ¿Listo? Apretá Espacio.</p>
+        <p class="muted small">El <code>tools: []</code> vacío significa que este especialista solo piensa. No puede tocar archivos ni la web. El criterio editorial es razonamiento puro.</p>
+              <aside class="notes">tools vacio significa razonamiento puro. Resaltalo.</aside>
+      </section>
+
+      <!-- STEP 3: copy-writer -->
+      <section>
+        <h2>Paso 3: <span class="accent">creá el copy-writer</span></h2>
+        <p style="font-size:0.8em;">Creá <code>.claude/agents/copy-writer.md</code> y pegá esto:</p>
+        <pre data-id="step3" style="font-size:0.5em;"><code class="language-yaml" data-trim data-line-numbers>
+---
+name: copy-writer
+description: Drafts short newsletter blurbs in house tone from a list of 5 stories.
+tools: []
+---
+
+You draft newsletter blurbs. You receive exactly 5 stories.
+
+House tone rules (non-negotiable):
+- Friendly, like a colleague in the hallway.
+- Maximum 2 sentences per blurb.
+- No exclamation points.
+- No marketing adjectives (groundbreaking, exciting, amazing).
+- Plain verbs. Active voice.
+
+Output: 5 blurbs, numbered 1 to 5, each headed by a 3-to-6 word
+title in bold. Nothing else.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.4em;">Guardá el archivo. ¿Listo? Apretá Espacio.</p>
+        <p class="muted small">Las reglas de tono viven en el prompt porque la consistencia semana a semana importa más que cualquier blurb individual suene ingenioso.</p>
+              <aside class="notes">Las reglas de tono son innegociables. Leelas en voz alta.</aside>
+      </section>
+
+      <!-- STEP 4: formatter -->
+      <section>
+        <h2>Paso 4: <span class="accent">creá el formatter</span></h2>
+        <p style="font-size:0.8em;">Creá <code>.claude/agents/formatter.md</code> y pegá esto:</p>
+        <pre data-id="step4" style="font-size:0.5em;"><code class="language-yaml" data-trim data-line-numbers>
+---
+name: formatter
+description: Assembles 5 blurbs into the standard newsletter template.
+tools: []
+---
+
+You receive 5 titled blurbs. Assemble them into this exact
+template:
+
+  Hi team,
+
+  Here's what happened this week at Roxom.
+
+  1. <title>
+     <blurb>
+
+  2. <title>
+     <blurb>
+
+  ... (through 5)
+
+  See you next Monday.
+
+Rules: total length under 400 words. No added commentary.
+No extra sections. Output only the assembled newsletter.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.4em;">Guardá el archivo. ¿Listo? Apretá Espacio.</p>
+        <p class="muted small">La plantilla vive aquí, no en el orquestador, así podés rediseñar el layout sin tocar al orquestador.</p>
+              <aside class="notes">La plantilla vive en el formatter, no en el orquestador. Explica por que.</aside>
+      </section>
+
+      <!-- STEP 5: orchestrator -->
+      <section>
+        <h2>Paso 5: <span class="accent">creá el orquestador</span></h2>
+        <p style="font-size:0.8em;">Creá <code>.claude/agents/weekly-newsletter.md</code> y pegá esto:</p>
+        <pre data-id="step5" style="font-size:0.5em;"><code class="language-yaml" data-trim data-line-numbers>
+---
+name: weekly-newsletter
+description: Orchestrator. Produces the weekly newsletter by delegating to 4 specialists.
+tools: Agent, TaskCreate, TaskList, TaskUpdate
+---
+
+You are a PURE orchestrator. You are the managing editor.
+
+HARD RULES:
+- You MUST delegate every step.
+- You MUST NOT write copy yourself.
+- You MUST NOT read files yourself.
+- You MUST NOT pick stories yourself.
+
+Sequence (in this exact order):
+1. Agent(news-gatherer) with the notes folder path.
+2. Agent(editor-selector) with the candidate list.
+3. Agent(copy-writer) with the 5 picked stories.
+4. Agent(formatter) with the 5 blurbs.
+5. Return the formatter's output as the final newsletter.
+
+Track progress with TaskCreate/TaskUpdate so the user can see
+each stage finish.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.4em;">Guardá. ¿Listo? Apretá Espacio.</p>
+        <p class="muted small">Repetí las reglas MUST NOT. Los orquestadores tienden a hacer el trabajo ellos mismos si el prompt no lo prohíbe con dureza.</p>
+              <aside class="notes">Reglas MUST NOT. Leelas en voz alta. Los orquestadores se desvian sin ellas.</aside>
+      </section>
+
+      <!-- STEP 6: restart and invoke -->
+      <section>
+        <h2>Paso 6: <span class="accent">reiniciá e invoca</span></h2>
+        <p style="font-size:0.8em;">Cerrá Claude Code, volvé a abrirlo en tu proyecto y en el chat escribí:</p>
+        <pre data-id="step6" style="font-size:0.55em;"><code class="language-text" data-trim data-line-numbers>
+use weekly-newsletter to produce this week's edition
+(my notes are in ~/notes/week-of-2026-04-13/)
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">Deberías ver:</span></p>
+        <pre style="font-size:0.5em;"><code class="language-text" data-trim>
+[task list] gather / select / write / format
+-> Agent: news-gatherer ... done
+-> Agent: editor-selector ... done
+-> Agent: copy-writer ... done
+-> Agent: formatter ... done
+
+Hi team,
+Here's what happened this week at Roxom.
+1. ...
+        </code></pre>
+        <p class="muted small" style="margin-top:0.4em;">¿Listo? Apretá Espacio.</p>
+        <p class="muted small">El reinicio importa: Claude Code carga los agentes al arrancar. Los archivos nuevos en <code>.claude/agents/</code> no son visibles hasta que reabres.</p>
+              <aside class="notes">El gran momento. Ejecutalo en tu pantalla primero. Tarda 30-60 segundos.</aside>
+      </section>
+
+      <!-- VERIFY -->
+      <section>
+        <h2>Comprobá que <span class="accent">funciona</span></h2>
+        <p style="font-size:0.8em;">Leé la salida y marcá las cuatro casillas:</p>
+        <ul style="list-style:none; padding-left:0; font-size:0.75em;">
+          <li>&#9744; Los cuatro especialistas corrieron en orden: gather, select, write, format.</li>
+          <li>&#9744; Exactamente 5 blurbs numerados en el newsletter final.</li>
+          <li>&#9744; Sin signos de exclamación. Sin adjetivos de marketing.</li>
+          <li>&#9744; Abre con "Hi team," y cierra con "See you next Monday."</li>
+        </ul>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.8em; margin:0;">¿Las cuatro casillas marcadas? Has terminado. Si no, pasa a Solución de problemas.</p>
+        </div>
+        <p class="muted small" style="margin-top:0.4em;">Si lo corriste dos veces y las historias seleccionadas fueron ligeramente distintas, es normal. El editor-selector tiene algo de criterio.</p>
+              <aside class="notes">Cuatro casillas. Que las marquen de verdad.</aside>
+      </section>
+
+      <!-- TROUBLESHOOTING -->
+      <section>
+        <h2><span class="accent">Solución de problemas</span></h2>
+        <table style="font-size:0.6em; width:100%; border-collapse:collapse;">
+          <thead>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.15);">
+              <th style="text-align:left; padding:0.4em;">Ves</th>
+              <th style="text-align:left; padding:0.4em;">Causa</th>
+              <th style="text-align:left; padding:0.4em;">Solución</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">El orquestador escribió el copy</td>
+              <td style="padding:0.4em;">HARD RULES demasiado blandas o ausentes.</td>
+              <td style="padding:0.4em;">Endurecé la línea "MUST NOT write copy" en el prompt del orquestador.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;"><code>agent "copy-writer" not found</code></td>
+              <td style="padding:0.4em;">Error de tipeo en el nombre del archivo o en <code>name:</code>.</td>
+              <td style="padding:0.4em;">Comprobá que el nombre del archivo coincide exactamente con <code>name:</code>.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">Los especialistas corrieron en orden erróneo</td>
+              <td style="padding:0.4em;">La secuencia del orquestador era ambigua.</td>
+              <td style="padding:0.4em;">Numerá los pasos 1, 2, 3, 4 de forma explícita en el prompt del orquestador.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">Los blurbs suenan fuera de tono</td>
+              <td style="padding:0.4em;">Reglas de tono demasiado laxas en copy-writer.</td>
+              <td style="padding:0.4em;">Agregá ejemplos concretos de qué sí y qué no en el prompt del copy-writer.</td>
+            </tr>
+            <tr>
+              <td style="padding:0.4em;">El newsletter es demasiado largo</td>
+              <td style="padding:0.4em;">Falta un límite de longitud en el formatter.</td>
+              <td style="padding:0.4em;">Endurecé la regla "total length under 400 words" en el formatter.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="muted small" style="margin-top:0.4em;">El fallo más común es el del orquestador haciéndolo él mismo. Repetí siempre las reglas MUST NOT en el prompt.</p>
+              <aside class="notes">El orquestador haciendolo el mismo es el fallo mas comun. Endurece MUST NOT.</aside>
+      </section>
+
+      <!-- WHAT YOU LEARNED -->
+      <section class="center">
+        <p style="font-size:0.7em; color:#a1a1aa; margin:0 0 0.8em 0; letter-spacing:0.18em; text-transform:uppercase;">Lo que aprendiste</p>
+        <ul style="display:inline-block; text-align:left; font-size:0.85em;">
+          <li>Podés partir un proceso recurrente en especialistas y coordinarlos con un orquestador.</li>
+          <li>Podés forzar la delegación escribiendo reglas MUST NOT duras en el system prompt.</li>
+          <li>Podés cambiar un especialista (tono, plantilla, fuente) sin tocar los demás.</li>
+        </ul>
+        <p class="muted small" style="margin-top:0.6em;">Este es el patrón del editor jefe. Reutilízalo para cualquier proceso recurrente: informes, resúmenes, traspasos, paquetes de onboarding.</p>
+              <aside class="notes">Patron de editor jefe. Reutilizable para informes, resumenes, traspasos.</aside>
+      </section>
+
+      <!-- EXERCISE -->
+      <section>
+        <h2><span class="badge badge-amber">Ejercicio</span> Cambia un especialista</h2>
+        <p style="font-size:0.8em;">Modifica una pieza del workflow y observá el efecto en la salida.</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.85em; margin:0; color:white; font-weight:600;">Tu tarea (5-10 min)</p>
+          <p style="font-size:0.75em; margin:0.4em 0 0 0; color:#d4d4d8;">
+            Abrí <code>copy-writer.md</code> y cambiá el tono de "friendly, like a colleague" a "concise and direct, like a wire service report". Volvé a ejecutar el workflow y compará el newsletter nuevo con el original. Anota las diferencias en la elección de palabras y la longitud de las frases.
+          </p>
+        </div>
+        <ul style="font-size:0.72em; margin-top:0.6em;">
+          <li>Edita solo el copy-writer. No toques los demás especialistas ni el orquestador.</li>
+          <li>Reiniciá Claude Code y volvé a ejecutar el newsletter.</li>
+          <li>Compará las dos salidas lado a lado.</li>
+        </ul>
+        <p class="muted small" style="margin-top:0.6em;"><span class="accent-green">Listo cuando:</span> el newsletter nuevo suena notablemente distinto en tono pero mantiene las mismas 5 historias.</p>
+        <aside class="notes">Dales 8 minutos. El insight: podés cambiar un especialista sin tocar el resto. Este es el beneficio principal del patrón orquestador.</aside>
+      </section>
+
+
+      <!-- NEXT STEPS -->
+      <section class="center">
+        <h2>Siguientes <span class="accent">pasos</span></h2>
+        <p style="font-size:0.95em; margin-top:1em;">Felicidades. Esta es la serie completa.</p>
+        <p style="font-size:0.8em; margin-top:0.6em; color:#d4d4d8;">Empezaste con un agente. Ahora envías workflows.</p>
+        <p style="font-size:1em; margin-top:1.4em;">
+          <a href="./index.html" class="accent">Volver al índice de tutoriales</a>
+        </p>
+        <p class="muted small" style="margin-top:2em;">Tutoriales de IA de Roxom &bull; Cómo crear un Workflow (Orquestador)</p>
+        <p class="muted small">Compartí tu orquestador con tu equipo para que lo reutilicen en sus procesos recurrentes.</p>
+              <aside class="notes">Primer especialista. Pegar y guardar. 1 minuto.</aside>
+      </section>
+
+    </div>
+  </div>
+  <img src="../img/roxom_logo_light.png" class="roxom-watermark" alt="">
+  <script src="../lib/reveal.js"></script>
+  <script src="../lib/notes.js"></script>
+  <script src="../lib/highlight.js"></script>
+  <script>if(typeof Reveal==="undefined"||typeof RevealNotes==="undefined"){document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css"><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"><\/script><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"><\/script><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"><\/script>');}</script>
+  <script>Reveal.initialize({ hash: true, slideNumber: false, transition: 'slide', width: 1280, height: 720, margin: 0.04, minScale: 0.2, maxScale: 1.5, plugins: [ RevealNotes, (typeof RevealHighlight !== 'undefined' ? RevealHighlight : null) ].filter(Boolean) });</script>
+<style>
+:root { --r-heading-text-transform: none; --r-main-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font-weight: 700; --r-main-font-size: 38px; }
+    .reveal { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 { text-transform: none !important; font-weight: 700 !important; }
+    .reveal h1 { font-size: 2em; }
+    .reveal h2 { font-size: 1.4em; }
+    .reveal .slides section { text-align: left; padding: 0 40px; overflow: hidden; box-sizing: border-box; }
+    .reveal .slides section.center { text-align: center; }
+    .accent { color: #818cf8; }
+    .accent-green { color: #6ee7b7; }
+    .accent-amber { color: #fcd34d; }
+    .muted { color: #a1a1aa; }
+    .small { font-size: 0.7em; }
+    .reveal ul { font-size: 0.75em; line-height: 1.6; }
+    .reveal li { margin-bottom: 0.3em; }
+    .card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 0.8em; overflow: hidden; }
+    .card h4 { margin: 0 0 0.3em 0; color: #818cf8; font-size: 0.8em; }
+    .card p { margin: 0; font-size: 0.6em; color: #a1a1aa; line-height: 1.4; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1em; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.6em; }
+    .badge { display: inline-block; padding: 0.2em 0.7em; border-radius: 999px; font-size: 0.55em; font-weight: 600; vertical-align: middle; margin-left: 0.3em; }
+    .badge-indigo { background: rgba(99,102,241,0.2); color: #a5b4fc; }
+    .badge-green { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .badge-amber { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .badge-red { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .highlight-box { background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1)); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 1.5em; margin: 0.8em 0; }
+    .big-number { font-size: 3.5em; font-weight: 800; color: #818cf8; line-height: 1; }
+    .stat-label { font-size: 0.65em; color: #a1a1aa; margin-top: 0.3em; }
+    .compare-good { border-left: 3px solid #10b981; padding-left: 1em; margin: 0.5em 0; }
+    .compare-bad { border-left: 3px solid #ef4444; padding-left: 1em; margin: 0.5em 0; }
+    blockquote { border-left: 3px solid #818cf8; padding-left: 1em; font-style: italic; color: #d4d4d8; }
+    .reveal pre { box-shadow: none; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; }
+    .reveal pre code { border-radius: 12px; padding: 1em 1.2em; max-height: 520px; font-family: 'SFMono-Regular', Menlo, Consolas, monospace; }
+    .reveal table { font-size: 0.7em; }
+    .reveal table th { color: #818cf8; font-weight: 600; }
+    .reveal code { background: rgba(255,255,255,0.08); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
+.roxom-watermark {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  height: 64px;
+  width: auto;
+  opacity: 1;
+  filter: invert(1);
+  pointer-events: none;
+  z-index: 10;
+}
+@media print { .roxom-watermark { opacity: 0.35; } }
+</style>
+</body>
+</html>

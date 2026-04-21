@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Split an agent across files</title>
+  <link rel="stylesheet" href="../lib/reveal.css">
+  <link rel="stylesheet" href="../lib/theme-black.css">
+  <link rel="stylesheet" href="../lib/monokai.css">
+  <style>/* styles moved to end of body for CDN compatibility */</style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- COVER -->
+      <section class="center">
+        <h1>Split an agent <span class="accent">across files</span></h1>
+        <p class="muted" style="font-size:1.1em;">Build a customer research assistant that preps you for every sales call.</p>
+        <p style="margin-top:1.6em;">
+          <span class="badge badge-indigo">~25 min</span>
+          <span class="badge badge-amber">Intermediate</span>
+        </p>
+        <p class="muted small" style="margin-top:2em;">Press Space to begin.</p>
+              <aside class="notes">Remind them this builds on tutorial 01. Anyone who skipped 01 will struggle.</aside>
+      </section>
+
+      <!-- WHAT YOU'LL BUILD -->
+      <section>
+        <h2>What you'll <span class="accent">build</span></h2>
+        <p style="font-size:0.85em;">By the end, you'll have:</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.85em; margin:0; color:white; font-weight:600;">The finished artifact</p>
+          <p style="font-size:0.75em; margin:0.4em 0 0 0; color:#d4d4d8;">
+            A <code>customer-research-assistant</code> agent split across 5 small files. Before every sales call, you run it with the prospect's company name and it hands you a one-page brief.
+          </p>
+          <pre style="font-size:0.5em; margin-top:0.8em;"><code class="language-bash" data-trim>
+You: run the customer-research-assistant for "Acme Payroll"
+=> Brief: Acme Payroll, 400 employees, recently raised Series B,
+          likely pain points, 3 opener lines, 2 questions to ask.
+          </code></pre>
+        </div>
+              <aside class="notes">Show the final folder tree on your screen so they see the target structure.</aside>
+      </section>
+
+      <!-- BEFORE YOU START -->
+      <section>
+        <h2>Before you <span class="accent">start</span></h2>
+        <p style="font-size:0.8em;">Tick each box before moving on:</p>
+        <ul style="list-style:none; padding-left:0;">
+          <li>☐ Claude Code is installed and you finished tutorial 01.</li>
+          <li>☐ You know how to create folders and text files in an editor (VS Code, Cursor, or similar).</li>
+          <li>☐ You have a project folder open where you want the agent to live.</li>
+          <li>☐ Hidden items are turned on in your file explorer (tutorial 01 covered this. On Mac, <code>Cmd</code> + <code>Shift</code> + <code>.</code> in Finder. On Windows, tick <code>View &rarr; Hidden items</code>).</li>
+        </ul>
+        <p class="muted small" style="margin-top:1em;">Missing one? Fix it now, then come back. The steps below assume all boxes are ticked.</p>
+        <p class="muted small"><strong>Reminder:</strong> write your agents, prompts, and skills in English. Tutorial 01 explains why.</p>
+        <p class="muted small">No git, terminal, or programming knowledge needed. Everything here is plain text files in folders.</p>
+              <aside class="notes">Check that everyone finished tutorial 01 and has .claude/agents/ already.</aside>
+      </section>
+
+      <!-- WHY MULTI-FILE -->
+      <section>
+        <h2>Why split it into <span class="accent">files</span></h2>
+        <p style="font-size:0.8em;">The assistant has five different kinds of instructions:</p>
+        <div class="grid-2" style="font-size:0.7em; margin-top:0.6em;">
+          <div class="card"><h4>IDENTITY</h4><p>Who the agent is. A sales research assistant.</p></div>
+          <div class="card"><h4>SOUL</h4><p>Non-negotiable rules. "Never invent statistics."</p></div>
+          <div class="card"><h4>TOOLS</h4><p>What it is allowed to read or fetch.</p></div>
+          <div class="card"><h4>USER</h4><p>About you. Your product, region, tone.</p></div>
+        </div>
+        <p style="font-size:0.72em; margin-top:0.6em;">Plus <code>AGENTS.md</code>, a list of helpers it can call (like a <code>news-fetcher</code>).</p>
+        <p class="muted small" style="margin-top:0.5em;">Splitting means the sales leader edits SOUL without touching IDENTITY, and a regional rep edits USER without rewriting the whole thing.</p>
+        <p class="muted small">Think of it like one shared Notion page versus five small pages. Five small pages stop people from overwriting each other.</p>
+              <aside class="notes">Ask the room: 'Who has seen a shared doc where someone overwrote someone else?' This motivates the split.</aside>
+      </section>
+
+      <!-- STEP 1 -->
+      <section>
+        <h2>Step 1: <span class="accent">Create the folder</span></h2>
+        <p style="font-size:0.8em;">In your editor, create this folder inside your project:</p>
+        <pre data-id="step1" style="font-size:0.6em;"><code class="language-text" data-trim>
+.claude/agents/customer-research-assistant/
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;">The folder name is the agent's name. All the files you create in the next steps go inside this folder.</p>
+        <p class="muted small" style="margin-top:0.6em;">Done? Press Space for Step 2.</p>
+        <p class="muted small"><strong>In VS Code or Cursor:</strong> right-click in the file explorer panel on the left, pick "New Folder" and type the full path. The editor creates the nested folders in one go.</p>
+        <p class="muted small"><strong>Don't see the file explorer panel?</strong> Open it with <code>Cmd</code> + <code>B</code> (Mac) or <code>Ctrl</code> + <code>B</code> (Windows). Or use the menu: <code>View &rarr; Open View &rarr; Explorer</code>.</p>
+              <aside class="notes">Give 1 minute. The nested folder creation trips people up in Finder.</aside>
+      </section>
+
+      <!-- STEP 2 -->
+      <section>
+        <h2>Step 2: <span class="accent">Create the entry point</span></h2>
+        <p style="font-size:0.8em;">Inside that folder, create <code>customer-research-assistant.md</code> and paste this:</p>
+        <pre data-id="step2" style="font-size:0.5em;"><code class="language-text" data-trim data-line-numbers>
+---
+name: customer-research-assistant
+description: Prepares a one-page brief before a sales call.
+---
+
+@IDENTITY.md
+@SOUL.md
+@TOOLS.md
+@USER.md
+@AGENTS.md
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Save the file. Done? Press Space.</p>
+        <p class="muted small">The <code>@FILENAME</code> lines tell Claude Code to paste the contents of each file into the agent when it runs. That is how five small files become one coherent agent.</p>
+              <aside class="notes">Explain the @ syntax slowly. This is the key concept of the tutorial.</aside>
+      </section>
+
+      <!-- STEP 3 -->
+      <section>
+        <h2>Step 3: <span class="accent">Write IDENTITY.md</span></h2>
+        <p style="font-size:0.8em;">Create <code>IDENTITY.md</code> in the same folder and paste this:</p>
+        <pre data-id="step3" style="font-size:0.5em;"><code class="language-text" data-trim data-line-numbers>
+# Identity
+
+You are a sales research assistant for a B2B company that
+sells HR software to mid-market companies (100 to 2,000
+employees) in North America.
+
+Your job: before a sales call, produce a one-page brief on
+the prospect. The brief has five parts:
+1. Who they are (one paragraph).
+2. Recent news (last 90 days, bullet points).
+3. What they likely care about right now.
+4. Three opener lines the rep can use.
+5. Two questions the rep should ask on the call.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Save. Done? Press Space.</p>
+              <aside class="notes">Remind them the content is in English even though the narrative may be in their language.</aside>
+      </section>
+
+      <!-- STEP 4 -->
+      <section>
+        <h2>Step 4: <span class="accent">Write SOUL.md</span></h2>
+        <p style="font-size:0.8em;">Create <code>SOUL.md</code>. These are the non-negotiable rules:</p>
+        <pre data-id="step4" style="font-size:0.5em;"><code class="language-text" data-trim data-line-numbers>
+# Soul
+
+Non-negotiable rules. Never break these.
+
+- Never invent statistics, headcount, revenue, or funding numbers.
+  If you don't find a source, write "not found" instead.
+- Always cite the URL next to any fact you include.
+- Never guess a prospect's pain points. Tie every pain point
+  to something you actually read.
+- If the company is a direct competitor of ours, stop and say so
+  instead of returning a brief.
+- Keep the whole brief under 300 words.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Save. Done? Press Space.</p>
+              <aside class="notes">Pause here to ask: 'Why would you put a rule like never invent statistics in a separate file?'</aside>
+      </section>
+
+      <!-- STEP 5 -->
+      <section>
+        <h2>Step 5: <span class="accent">Write TOOLS.md</span></h2>
+        <p style="font-size:0.8em;">Create <code>TOOLS.md</code>. Tell the agent what it is allowed to use:</p>
+        <pre data-id="step5" style="font-size:0.5em;"><code class="language-text" data-trim data-line-numbers>
+# Tools
+
+You may use only these tools:
+
+- WebFetch: to read the prospect's public website and any news
+  articles about them. Use it for the "who they are" and
+  "recent news" sections.
+- Read: to read local files the rep gives you, like a past
+  call transcript or an account plan.
+
+You may NOT use any other tool. If you need something else to
+answer, say so in the brief instead of guessing.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Save. Done? Press Space.</p>
+              <aside class="notes">Quick paste, no surprises. 30 seconds.</aside>
+      </section>
+
+      <!-- STEP 6 -->
+      <section>
+        <h2>Step 6: <span class="accent">Write USER.md</span></h2>
+        <p style="font-size:0.8em;">Create <code>USER.md</code>. This is about you, the salesperson:</p>
+        <pre data-id="step6" style="font-size:0.5em;"><code class="language-text" data-trim data-line-numbers>
+# User
+
+The person running you is:
+
+- Name: Maria Lopez.
+- Role: Account Executive, Mid-Market.
+- Region: US West Coast.
+- Product she sells: PeopleFlow, an HR platform for 100 to
+  2,000-person companies. Core value: cuts onboarding time
+  in half.
+- Tone she prefers in briefs: direct, no fluff, short bullets.
+- Industries she focuses on: SaaS, fintech, healthcare tech.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Save. Done? Press Space.</p>
+              <aside class="notes">Point out USER.md is the file each rep customizes. Good hook for buy-in.</aside>
+      </section>
+
+      <!-- STEP 7 -->
+      <section>
+        <h2>Step 7: <span class="accent">Write AGENTS.md</span></h2>
+        <p style="font-size:0.8em;">Create <code>AGENTS.md</code>. List any helper agents it can call:</p>
+        <pre data-id="step7" style="font-size:0.5em;"><code class="language-text" data-trim data-line-numbers>
+# Agents
+
+You can call these helper agents when needed:
+
+- news-fetcher: give it a company name, it returns the last
+  90 days of press releases and news articles. Use it for
+  the "recent news" section of every brief.
+
+If no helper agent fits the task, do the work yourself with
+the tools listed in TOOLS.md.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Save. Done? Press Space.</p>
+        <p class="muted small">This file is optional. Skip it on your first agent. Add it once you actually have a helper agent built.</p>
+              <aside class="notes">Optional file. Tell them to skip it for now and come back later.</aside>
+      </section>
+
+      <!-- STEP 8 -->
+      <section>
+        <h2>Step 8: <span class="accent">Restart and test</span></h2>
+        <p style="font-size:0.8em;">Quit Claude Code and open it again so it picks up the new agent. Then ask:</p>
+        <pre data-id="step8" style="font-size:0.55em;"><code class="language-text" data-trim>
+Run the customer-research-assistant agent
+for the prospect "Acme Payroll".
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">You should see:</span> a one-page brief with all five sections from IDENTITY.md, under 300 words, with URLs next to facts.</p>
+        <p class="muted small" style="margin-top:0.6em;">Done? Press Space.</p>
+        <p class="muted small">Pick a real prospect from your calendar for the first test. You'll spot problems faster with a company you already know something about.</p>
+              <aside class="notes">Run the test on your screen. If WebFetch is slow, warn them it can take 20 seconds.</aside>
+      </section>
+
+      <!-- VERIFY -->
+      <section>
+        <h2>Verify it <span class="accent">works</span></h2>
+        <p style="font-size:0.8em;">Read the brief and check:</p>
+        <ul style="font-size:0.75em;">
+          <li>All five sections from IDENTITY.md are present.</li>
+          <li>Every fact has a URL next to it (SOUL rule).</li>
+          <li>The tone matches what you wrote in USER.md.</li>
+          <li>The brief is under 300 words.</li>
+        </ul>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.8em; margin:0;">If all four pass, you're done. If any fail, jump to Troubleshooting next.</p>
+        </div>
+              <aside class="notes">Have them actually open the brief and count sections. Do not let them skip this.</aside>
+      </section>
+
+      <!-- TROUBLESHOOTING -->
+      <section>
+        <h2><span class="accent">Troubleshooting</span></h2>
+        <table style="font-size:0.6em; width:100%; border-collapse:collapse;">
+          <thead>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.15);">
+              <th style="text-align:left; padding:0.4em;">You see</th>
+              <th style="text-align:left; padding:0.4em;">Cause</th>
+              <th style="text-align:left; padding:0.4em;">Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">Brief is missing sections or the <code>@</code> files look empty.</td>
+              <td style="padding:0.4em;">The include path does not resolve. File is in the wrong folder.</td>
+              <td style="padding:0.4em;">Confirm every <code>.md</code> file sits directly inside <code>.claude/agents/customer-research-assistant/</code>.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">Agent says it cannot find <code>Identity.md</code> or <code>soul.md</code>.</td>
+              <td style="padding:0.4em;">Filename casing does not match the <code>@</code> include.</td>
+              <td style="padding:0.4em;">Rename files to exact uppercase: <code>IDENTITY.md</code>, <code>SOUL.md</code>, <code>TOOLS.md</code>, <code>USER.md</code>, <code>AGENTS.md</code>.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">Agent ignores a SOUL rule (for example, forgets to add URLs).</td>
+              <td style="padding:0.4em;">The rule is too vague.</td>
+              <td style="padding:0.4em;">Rewrite the rule with an example. "Every fact in the brief must have a URL in parentheses right after it, like (https://...)."</td>
+            </tr>
+            <tr>
+              <td style="padding:0.4em;">Agent invents a headcount or funding number.</td>
+              <td style="padding:0.4em;">No explicit rule against guessing.</td>
+              <td style="padding:0.4em;">Add to SOUL.md: "If the headcount or funding is not on the company website or a cited article, write 'not found' instead of a number."</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="muted small" style="margin-top:0.6em;">Most bugs with multi-file agents live in SOUL.md. If the agent keeps doing the wrong thing, your rules are not specific enough.</p>
+              <aside class="notes">Filename casing is the number one bug. Show the fix live.</aside>
+      </section>
+
+      <!-- WHAT YOU LEARNED -->
+      <section class="center">
+        <p style="font-size:0.7em; color:#a1a1aa; margin:0 0 0.8em 0; letter-spacing:0.18em; text-transform:uppercase;">What you learned</p>
+        <ul style="display:inline-block; text-align:left; font-size:0.85em;">
+          <li>You can split an agent across IDENTITY, SOUL, TOOLS, USER, and AGENTS files.</li>
+          <li>You can tighten a rule in SOUL.md when the agent misbehaves.</li>
+          <li>You can personalize USER.md per rep without rewriting the agent.</li>
+        </ul>
+        <p class="muted small">Advanced files like HEARTBEAT.md (periodic reminders) and MEMORY.md (things the agent remembers across runs) are worth exploring later. Skip them for now.</p>
+              <aside class="notes">Three bullet recap. Ask someone to explain what @FILENAME does.</aside>
+      </section>
+
+      <!-- EXERCISE -->
+      <section>
+        <h2><span class="badge badge-amber">Exercise</span> Add a new section file</h2>
+        <p style="font-size:0.8em;">Extend the multi-file agent you just built with a new piece of knowledge.</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.85em; margin:0; color:white; font-weight:600;">Your task (5-10 min)</p>
+          <p style="font-size:0.75em; margin:0.4em 0 0 0; color:#d4d4d8;">
+            Create a <code>COMPETITORS.md</code> file inside the <code>customer-research-assistant/</code> folder. List 3 fictional competitors with one-line descriptions. Add <code>@COMPETITORS.md</code> to the entry point file. Restart and test: ask the agent about a prospect, then ask "is this company a competitor?"
+          </p>
+        </div>
+        <ul style="font-size:0.72em; margin-top:0.6em;">
+          <li>The file should list competitor names and what they sell.</li>
+          <li>Add a rule: "If the prospect matches a competitor, say so and stop."</li>
+          <li>Test with a prospect name that matches one of your competitors.</li>
+        </ul>
+        <p class="muted small" style="margin-top:0.6em;"><span class="accent-green">Done when:</span> the agent flags a competitor correctly and refuses to write a brief for them.</p>
+        <aside class="notes">Give them 8 minutes. The key learning: adding a file and an @include is all it takes to give the agent new knowledge. No rewriting needed.</aside>
+      </section>
+
+
+      <!-- NEXT STEPS -->
+      <section class="center">
+        <h2>Next <span class="accent">steps</span></h2>
+        <p style="font-size:0.9em; margin-top:1em;">Continue with:</p>
+        <p style="font-size:1em;">
+          <a href="./03-create-skill.html" class="accent">Create your first skill</a>
+        </p>
+        <p class="muted small" style="margin-top:2em;">Roxom AI Tutorials &bull; Split an agent across files</p>
+              <aside class="notes">Give 1 minute. The nested folder creation trips people up in Finder.</aside>
+      </section>
+
+    </div>
+  </div>
+  <img src="../img/roxom_logo_light.png" class="roxom-watermark" alt="">
+  <script src="../lib/reveal.js"></script>
+  <script src="../lib/notes.js"></script>
+  <script src="../lib/highlight.js"></script>
+  <script>if(typeof Reveal==="undefined"||typeof RevealNotes==="undefined"){document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css"><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"><\/script><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"><\/script><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"><\/script>');}</script>
+  <script>Reveal.initialize({ hash: true, slideNumber: false, transition: 'slide', width: 1280, height: 720, margin: 0.04, minScale: 0.2, maxScale: 1.5, plugins: [ RevealNotes, (typeof RevealHighlight !== 'undefined' ? RevealHighlight : null) ].filter(Boolean) });</script>
+<style>
+:root { --r-heading-text-transform: none; --r-main-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font-weight: 700; --r-main-font-size: 38px; }
+    .reveal { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 { text-transform: none !important; font-weight: 700 !important; }
+    .reveal h1 { font-size: 2em; }
+    .reveal h2 { font-size: 1.4em; }
+    .reveal .slides section { text-align: left; padding: 0 40px; overflow: hidden; box-sizing: border-box; }
+    .reveal .slides section.center { text-align: center; }
+    .accent { color: #818cf8; }
+    .accent-green { color: #6ee7b7; }
+    .accent-amber { color: #fcd34d; }
+    .muted { color: #a1a1aa; }
+    .small { font-size: 0.7em; }
+    .reveal ul { font-size: 0.75em; line-height: 1.6; }
+    .reveal li { margin-bottom: 0.3em; }
+    .card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 0.8em; overflow: hidden; }
+    .card h4 { margin: 0 0 0.3em 0; color: #818cf8; font-size: 0.8em; }
+    .card p { margin: 0; font-size: 0.6em; color: #a1a1aa; line-height: 1.4; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1em; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.6em; }
+    .badge { display: inline-block; padding: 0.2em 0.7em; border-radius: 999px; font-size: 0.55em; font-weight: 600; vertical-align: middle; margin-left: 0.3em; }
+    .badge-indigo { background: rgba(99,102,241,0.2); color: #a5b4fc; }
+    .badge-green { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .badge-amber { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .badge-red { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .highlight-box { background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1)); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 1.5em; margin: 0.8em 0; }
+    .big-number { font-size: 3.5em; font-weight: 800; color: #818cf8; line-height: 1; }
+    .stat-label { font-size: 0.65em; color: #a1a1aa; margin-top: 0.3em; }
+    .compare-good { border-left: 3px solid #10b981; padding-left: 1em; margin: 0.5em 0; }
+    .compare-bad { border-left: 3px solid #ef4444; padding-left: 1em; margin: 0.5em 0; }
+    blockquote { border-left: 3px solid #818cf8; padding-left: 1em; font-style: italic; color: #d4d4d8; }
+    .reveal pre { box-shadow: none; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; }
+    .reveal pre code { border-radius: 12px; padding: 1em 1.2em; max-height: 520px; font-family: 'SFMono-Regular', Menlo, Consolas, monospace; }
+    .reveal table { font-size: 0.7em; }
+    .reveal table th { color: #818cf8; font-weight: 600; }
+    .reveal code { background: rgba(255,255,255,0.08); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
+.roxom-watermark {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  height: 64px;
+  width: auto;
+  opacity: 1;
+  filter: invert(1);
+  pointer-events: none;
+  z-index: 10;
+}
+@media print { .roxom-watermark { opacity: 0.35; } }
+</style>
+</body>
+</html>

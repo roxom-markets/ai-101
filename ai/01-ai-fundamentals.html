@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI for Everyone - Understanding the Tools Shaping Our Work</title>
+  <link rel="stylesheet" href="lib/reveal.css">
+  <link rel="stylesheet" href="lib/theme-black.css">
+  <style>/* styles moved to end of body for CDN compatibility */</style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Slide 1: Title -->
+      <section class="center">
+        <h1>AI for <span class="accent">Everyone</span></h1>
+        <p class="muted" style="font-size:1.1em;">Understanding the tools shaping our work</p>
+        <p class="muted small" style="margin-top:2em;">Roxom 2026</p>
+        <aside class="notes">
+          <strong>Open warmly. Set expectations.</strong>
+          <ul>
+            <li>1 hour, questions welcome throughout.</li>
+            <li>No jargon you can't ask about mid-session.</li>
+            <li>By the end: you'll know what AI is, how to use it, and where to start.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 2: Why this matters (reworked: single-message hook) -->
+      <section class="center">
+        <h2>Why does this <span class="accent">matter</span>?</h2>
+        <div class="highlight-box" style="margin-top:1.8em;">
+          <p style="font-size:1.05em; margin:0; color:white; font-weight:600;">AI has moved from research labs into everyday work.</p>
+          <p style="font-size:0.9em; margin:0.8em 0 0 0;">Every role in the company can use it to work faster and spend more time on what only humans can do.</p>
+        </div>
+        <p class="muted small" style="margin-top:2em;">The question is no longer "will I use AI?" It is "how well will I use it?"</p>
+        <aside class="notes">
+          <strong>Land the framing: this is unavoidable, so get ahead of it.</strong>
+          <ul>
+            <li>Read the closing line slowly.</li>
+            <li>Optional: mention one concrete thing a colleague did with AI recently.</li>
+            <li>Skip quickly if you're running long; the next slide carries the message.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 3: AI across departments -->
+      <section>
+        <h2>AI across <span class="accent">departments</span></h2>
+        <svg viewBox="0 0 900 430" style="width:100%;max-width:800px;display:block;margin:0.4em auto;">
+          <rect x="30" y="10" width="260" height="85" rx="12" fill="rgba(99,102,241,0.12)" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="160" y="42" text-anchor="middle" fill="white" font-size="15" font-weight="600">Growth</text>
+          <text x="160" y="65" text-anchor="middle" fill="#a1a1aa" font-size="11">Content creation, audience analysis,</text>
+          <text x="160" y="81" text-anchor="middle" fill="#a1a1aa" font-size="11">campaign optimization</text>
+
+          <rect x="320" y="10" width="260" height="85" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="450" y="42" text-anchor="middle" fill="white" font-size="15" font-weight="600">Markets</text>
+          <text x="450" y="65" text-anchor="middle" fill="#a1a1aa" font-size="11">Trading analysis, market reports,</text>
+          <text x="450" y="81" text-anchor="middle" fill="#a1a1aa" font-size="11">exchange data insights</text>
+
+          <rect x="610" y="10" width="260" height="85" rx="12" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1.5"/>
+          <text x="740" y="42" text-anchor="middle" fill="white" font-size="15" font-weight="600">Operations</text>
+          <text x="740" y="65" text-anchor="middle" fill="#a1a1aa" font-size="11">Process documentation, reporting,</text>
+          <text x="740" y="81" text-anchor="middle" fill="#a1a1aa" font-size="11">workflow automation</text>
+
+          <rect x="30" y="105" width="260" height="85" rx="12" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="160" y="137" text-anchor="middle" fill="white" font-size="15" font-weight="600">Finance</text>
+          <text x="160" y="160" text-anchor="middle" fill="#a1a1aa" font-size="11">Data analysis, report generation,</text>
+          <text x="160" y="176" text-anchor="middle" fill="#a1a1aa" font-size="11">trend identification</text>
+
+          <rect x="320" y="105" width="260" height="85" rx="12" fill="rgba(236,72,153,0.12)" stroke="#ec4899" stroke-width="1.5"/>
+          <text x="450" y="137" text-anchor="middle" fill="white" font-size="15" font-weight="600">HR</text>
+          <text x="450" y="160" text-anchor="middle" fill="#a1a1aa" font-size="11">Job descriptions, onboarding docs,</text>
+          <text x="450" y="176" text-anchor="middle" fill="#a1a1aa" font-size="11">policy drafting</text>
+
+          <rect x="610" y="105" width="260" height="85" rx="12" fill="rgba(99,102,241,0.12)" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="740" y="137" text-anchor="middle" fill="white" font-size="15" font-weight="600">Engineering</text>
+          <text x="740" y="160" text-anchor="middle" fill="#a1a1aa" font-size="11">Code generation, reviews, testing,</text>
+          <text x="740" y="176" text-anchor="middle" fill="#a1a1aa" font-size="11">documentation, debugging</text>
+
+          <rect x="30" y="200" width="260" height="85" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="160" y="232" text-anchor="middle" fill="white" font-size="15" font-weight="600">Product</text>
+          <text x="160" y="255" text-anchor="middle" fill="#a1a1aa" font-size="11">Spec drafting, user research,</text>
+          <text x="160" y="271" text-anchor="middle" fill="#a1a1aa" font-size="11">competitive analysis</text>
+
+          <rect x="320" y="200" width="260" height="85" rx="12" fill="rgba(236,72,153,0.12)" stroke="#ec4899" stroke-width="1.5"/>
+          <text x="450" y="232" text-anchor="middle" fill="white" font-size="15" font-weight="600">Design</text>
+          <text x="450" y="255" text-anchor="middle" fill="#a1a1aa" font-size="11">Moodboards, copy variations,</text>
+          <text x="450" y="271" text-anchor="middle" fill="#a1a1aa" font-size="11">layout exploration</text>
+
+          <rect x="610" y="200" width="260" height="85" rx="12" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1.5"/>
+          <text x="740" y="232" text-anchor="middle" fill="white" font-size="15" font-weight="600">Comms</text>
+          <text x="740" y="255" text-anchor="middle" fill="#a1a1aa" font-size="11">Announcements, press releases,</text>
+          <text x="740" y="271" text-anchor="middle" fill="#a1a1aa" font-size="11">social posts</text>
+
+          <rect x="175" y="305" width="550" height="105" rx="12" fill="rgba(99,102,241,0.08)" stroke="#818cf8" stroke-width="1" stroke-dasharray="4"/>
+          <text x="450" y="333" text-anchor="middle" fill="#a1a1aa" font-size="12" font-style="italic">Don't see your role here? AI helps there too.</text>
+          <text x="450" y="365" text-anchor="middle" fill="white" font-size="14" font-weight="600">Everyone benefits from the same core skill:</text>
+          <text x="450" y="390" text-anchor="middle" fill="#818cf8" font-size="14" font-weight="600">Learning to communicate clearly with AI</text>
+        </svg>
+        <aside class="notes">
+          <strong>Point at the room: every function here is on this grid.</strong>
+          <ul>
+            <li>Quick pass, do not linger on each box.</li>
+            <li>Ask: "Which of these do you recognize in your own work?"</li>
+            <li>Land the banner: communication is the skill, not any one tool.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 4: What is AI, really? -->
+      <section>
+        <h2>What is AI, <span class="accent">really</span>?</h2>
+        <p style="font-size:0.9em; margin-top:0.8em;">Forget the sci-fi robots. Today's AI is <strong>pattern recognition at massive scale</strong>.</p>
+        <div class="highlight-box" style="margin-top:1em;">
+          <p style="font-size:0.85em; margin:0;">Think of it like a <span class="accent">very well-read assistant</span> who has studied billions of documents, conversations, and examples. You ask a question, it draws on all that knowledge to give you a useful answer.</p>
+        </div>
+        <p style="font-size:0.8em; margin-top:1em;" class="muted">It cannot think or feel. It finds patterns in data and uses them to generate helpful responses.</p>
+        <aside class="notes">
+          <strong>Kill the Terminator image. Replace with "well-read assistant."</strong>
+          <ul>
+            <li>Emphasize: pattern recognition, not thinking or feeling.</li>
+            <li>This is the mental model we'll use for the rest of the hour.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 5: The analogy -->
+      <section class="center">
+        <h2>A helpful way to think about it</h2>
+        <p style="font-size:0.95em; margin-top:1.2em; color:#d4d4d8;">You ask a new hire to draft a product launch email. <span class="muted">What do you do?</span></p>
+
+        <div style="margin:1.4em auto 0; max-width:620px; text-align:left;">
+          <p style="font-size:0.85em; margin:0 0 0.6em 0;"><span class="accent" style="font-weight:700; margin-right:0.7em;">1.</span>Give them the product details.</p>
+          <p style="font-size:0.85em; margin:0 0 0.6em 0;"><span class="accent" style="font-weight:700; margin-right:0.7em;">2.</span>Tell them who it's for.</p>
+          <p style="font-size:0.85em; margin:0 0 0.6em 0;"><span class="accent" style="font-weight:700; margin-right:0.7em;">3.</span>Share a past example you liked.</p>
+          <p style="font-size:0.85em; margin:0 0 0.6em 0;"><span class="accent" style="font-weight:700; margin-right:0.7em;">4.</span>Review their draft before it goes out.</p>
+        </div>
+
+        <div class="highlight-box" style="margin:1.6em auto 0; max-width:620px;">
+          <p style="font-size:1.05em; margin:0; color:white; font-weight:600;">That is exactly how you prompt AI.</p>
+        </div>
+        <aside class="notes">
+          <strong>Tell the scenario as a story, not a list. Pause on the punchline.</strong>
+          <ul>
+            <li>Walk through the four steps with hand gestures; they're small actions everyone knows.</li>
+            <li>Eye contact on "That is exactly how you prompt AI."</li>
+            <li>Reference this slide whenever someone gets stuck later in the deck.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 6: How do AI models work? -->
+      <section class="center">
+        <h2>How does it <span class="accent">work</span>?</h2>
+        <svg viewBox="0 0 900 220" style="width:100%;max-width:800px;display:block;margin:1.2em auto;">
+          <defs>
+            <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#818cf8"/>
+            </marker>
+          </defs>
+          <rect x="30" y="50" width="200" height="120" rx="12" fill="rgba(99,102,241,0.12)" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="130" y="100" text-anchor="middle" fill="white" font-size="16" font-weight="600">You write</text>
+          <text x="130" y="125" text-anchor="middle" fill="#a1a1aa" font-size="13">a message (prompt)</text>
+
+          <line x1="230" y1="110" x2="320" y2="110" stroke="#818cf8" stroke-width="2" marker-end="url(#arr1)"/>
+
+          <rect x="330" y="50" width="240" height="120" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="450" y="95" text-anchor="middle" fill="white" font-size="16" font-weight="600">AI processes it</text>
+          <text x="450" y="120" text-anchor="middle" fill="#a1a1aa" font-size="13">using patterns from training</text>
+          <text x="450" y="142" text-anchor="middle" fill="#a1a1aa" font-size="11">billions of books, articles, code...</text>
+
+          <line x1="570" y1="110" x2="660" y2="110" stroke="#818cf8" stroke-width="2" marker-end="url(#arr1)"/>
+
+          <rect x="670" y="50" width="200" height="120" rx="12" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1.5"/>
+          <text x="770" y="100" text-anchor="middle" fill="white" font-size="16" font-weight="600">You get a reply</text>
+          <text x="770" y="125" text-anchor="middle" fill="#a1a1aa" font-size="13">text, code, analysis...</text>
+        </svg>
+        <p class="muted" style="font-size:0.85em;">Like texting a very knowledgeable colleague who never sleeps.</p>
+        <aside class="notes">
+          <strong>One flow: you write, AI processes, you get a reply.</strong>
+          <ul>
+            <li>Do not go into transformers, tokens, or training math.</li>
+            <li>Anchor on the texting metaphor.</li>
+            <li>Bridge slide, move quickly.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 7: Meet the AI providers -->
+      <section>
+        <h2>Meet the <span class="accent">AI providers</span></h2>
+        <div class="grid-4" style="margin-top:1em;">
+          <div class="card">
+            <h4>Anthropic</h4>
+            <p>Makes <strong style="color:white;">Claude</strong>. Known for safety, reasoning, and long-form work. Our primary tool.</p>
+          </div>
+          <div class="card">
+            <h4>OpenAI</h4>
+            <p>Makes <strong style="color:white;">ChatGPT</strong> and GPT models. The most widely known AI. Good all-rounder.</p>
+          </div>
+          <div class="card">
+            <h4>Google</h4>
+            <p>Makes <strong style="color:white;">Gemini</strong>. Strong at search, summarization, and working with Google tools.</p>
+          </div>
+          <div class="card">
+            <h4>Meta</h4>
+            <p>Makes <strong style="color:white;">Llama</strong>. Open-source models that anyone can run and customize.</p>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top:1em;">Each has different strengths. We chose Claude as our primary AI, but our setup supports all of them.</p>
+        <aside class="notes">
+          <strong>Four big names. We use Claude, but the ideas work for all.</strong>
+          <ul>
+            <li>Most people already know ChatGPT; some know Gemini from Gmail.</li>
+            <li>Mention why we picked Claude (safety, reasoning, long-form).</li>
+            <li>Don't compare models in depth; not this audience.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 8: What is a prompt? -->
+      <section>
+        <h2>What is a <span class="accent">prompt</span>?</h2>
+        <p style="font-size:0.85em;">The message you send to AI. Better prompts lead to better results.</p>
+        <div class="grid-2" style="margin-top:1em;">
+          <div class="compare-bad">
+            <p style="font-size:0.8em; color:#fca5a5; margin:0 0 0.3em 0; font-weight:600;">Vague prompt</p>
+            <p style="font-size:0.8em; margin:0;">"Write something about our product"</p>
+            <p class="muted small" style="margin-top:0.5em;">The AI has to guess what you want. Results will be generic.</p>
+          </div>
+          <div class="compare-good">
+            <p style="font-size:0.8em; color:#6ee7b7; margin:0 0 0.3em 0; font-weight:600;">Specific prompt</p>
+            <p style="font-size:0.8em; margin:0;">"Write a 200-word product description for our crypto trading platform, targeting first-time investors. Tone: friendly and reassuring."</p>
+            <p class="muted small" style="margin-top:0.5em;">Clear goal, audience, tone, and length. Much better results.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          <strong>Prompt = the message. Quality of prompt drives quality of output.</strong>
+          <ul>
+            <li>Read both examples aloud. Pause between them.</li>
+            <li>Invite one person to suggest an improvement to the vague one.</li>
+            <li>Preview: context is next.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 9: What is context? -->
+      <section>
+        <h2>What is <span class="accent">context</span>?</h2>
+        <p style="font-size:0.85em;">Background information the AI needs to do its job well.</p>
+        <svg viewBox="0 0 900 250" style="width:100%;max-width:800px;display:block;margin:1em auto;">
+          <rect x="30" y="20" width="400" height="200" rx="12" fill="rgba(239,68,68,0.08)" stroke="#ef4444" stroke-width="1.5"/>
+          <text x="230" y="55" text-anchor="middle" fill="#fca5a5" font-size="14" font-weight="600">Without context</text>
+          <text x="230" y="90" text-anchor="middle" fill="white" font-size="14">"Write an email to my team."</text>
+          <text x="230" y="130" text-anchor="middle" fill="#a1a1aa" font-size="12">AI has no idea who your team is,</text>
+          <text x="230" y="152" text-anchor="middle" fill="#a1a1aa" font-size="12">what the email is about, or the tone.</text>
+          <text x="230" y="190" text-anchor="middle" fill="#ef4444" font-size="13" font-weight="600">Result: Generic, unhelpful</text>
+
+          <rect x="470" y="20" width="400" height="200" rx="12" fill="rgba(16,185,129,0.08)" stroke="#10b981" stroke-width="1.5"/>
+          <text x="670" y="55" text-anchor="middle" fill="#6ee7b7" font-size="14" font-weight="600">With context</text>
+          <text x="670" y="90" text-anchor="middle" fill="white" font-size="13">"Write a short email telling my team</text>
+          <text x="670" y="112" text-anchor="middle" fill="white" font-size="13">the Friday meeting moved to Monday.</text>
+          <text x="670" y="134" text-anchor="middle" fill="white" font-size="13">Friendly tone, under 80 words."</text>
+          <text x="670" y="190" text-anchor="middle" fill="#10b981" font-size="13" font-weight="600">Result: Specific, actionable</text>
+        </svg>
+        <p class="muted small">Like briefing a new team member before they start a task.</p>
+        <aside class="notes">
+          <strong>Context = background. Tie back to the new-hire analogy.</strong>
+          <ul>
+            <li>AI does not know your company, your quarter, or your team.</li>
+            <li>Habit to build: always share the relevant docs and constraints.</li>
+            <li>The good example is what a useful prompt actually looks like.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 10: Privacy and security -->
+      <section>
+        <h2>Privacy and <span class="accent">security</span></h2>
+        <p style="font-size:0.85em; margin-top:0.6em;">Anything you send to AI leaves our systems. Once it's out, you cannot take it back.</p>
+        <div class="grid-2" style="margin-top:1em;">
+          <div class="compare-good">
+            <p style="font-size:0.85em; color:#6ee7b7; margin:0 0 0.5em 0; font-weight:600;">Safe to share</p>
+            <ul style="font-size:0.75em;">
+              <li>General questions and learning</li>
+              <li>Public information</li>
+              <li>Code from your own projects</li>
+              <li>Writing drafts and brainstorming</li>
+              <li>Process improvement ideas</li>
+            </ul>
+          </div>
+          <div class="compare-bad">
+            <p style="font-size:0.85em; color:#fca5a5; margin:0 0 0.5em 0; font-weight:600;">Never share</p>
+            <ul style="font-size:0.75em;">
+              <li>Passwords, API keys, or secrets</li>
+              <li>Customer personal data</li>
+              <li>Financial credentials</li>
+              <li>Private keys or wallet seeds</li>
+              <li>Confidential business deals</li>
+            </ul>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top:1em;">When in doubt, ask. Better safe than sorry.</p>
+        <aside class="notes">
+          <strong>Safety anchor. Set the rules before going deeper.</strong>
+          <ul>
+            <li>Spend extra time on the "Never share" column.</li>
+            <li>Name the internal contact for "when in doubt."</li>
+            <li>This slide earns trust with legal, compliance, and security folks.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 11: Pitfalls (merged: common mistakes + what AI is not good at) -->
+      <section>
+        <h2>Common <span class="accent-amber">pitfalls</span></h2>
+        <div class="grid-2" style="margin-top:1em;">
+          <div class="card" style="border-color: rgba(245,158,11,0.3);">
+            <h4 style="color:#fcd34d;">Mistakes people make</h4>
+            <ul style="font-size:0.7em; margin:0.5em 0 0 1em;">
+              <li>Being too vague. AI cannot read your mind.</li>
+              <li>Skipping context. AI does not know your project or audience.</li>
+              <li>Trusting output blindly. AI sounds confident even when wrong.</li>
+              <li>Asking for too many things at once. Break it down.</li>
+              <li>Giving up after one try. Refine instead of restarting.</li>
+            </ul>
+          </div>
+          <div class="card" style="border-color: rgba(245,158,11,0.3);">
+            <h4 style="color:#fcd34d;">What AI is not good at</h4>
+            <ul style="font-size:0.7em; margin:0.5em 0 0 1em;">
+              <li>Creative judgment. It generates options; you decide.</li>
+              <li>Ethical decisions. Responsibility stays with you.</li>
+              <li>Your specific context. It only knows what you share.</li>
+              <li>Real-time information. It has a knowledge cutoff.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top:1em;">You are the expert. AI is the assistant.</p>
+        <aside class="notes">
+          <strong>Two failure modes: user mistakes and AI limitations.</strong>
+          <ul>
+            <li>Tell one quick story about "confidently wrong." It's the most surprising one.</li>
+            <li>Land: AI will not warn you when it's wrong. You have to check.</li>
+            <li>Tie back: you are the expert.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 12: Best practices -->
+      <section>
+        <h2>Best <span class="accent">practices</span></h2>
+        <div style="margin-top:1em;">
+          <ul>
+            <li><strong class="accent-green">Be specific.</strong> Tell the AI exactly what you need: format, length, audience, tone.</li>
+            <li><strong class="accent-green">Give examples.</strong> Show the AI what good output looks like.</li>
+            <li><strong class="accent-green">Iterate.</strong> Your first prompt is a starting point. Refine based on the response.</li>
+            <li><strong class="accent-green">Check the output.</strong> AI is confident even when wrong. Always review.</li>
+            <li><strong class="accent-green">Break big requests into smaller ones.</strong> Simpler tasks get better results.</li>
+            <li><strong class="accent-green">Provide context.</strong> The more relevant background you give, the better the result.</li>
+          </ul>
+        </div>
+        <aside class="notes">
+          <strong>Six habits. "Iterate" is the one most people skip.</strong>
+          <ul>
+            <li>Do not read all six; pick the 2-3 most relevant for this audience.</li>
+            <li>Drill iteration: first response is a draft, not an answer.</li>
+            <li>If time is short, skip and jump to Agents.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 13: Bridge - From prompts to systems -->
+      <section class="center">
+        <h2>From prompts to <span class="accent">systems</span></h2>
+        <p style="font-size:0.95em; margin-top:1.4em; color:#d4d4d8;">So far: one AI, one conversation. Enough for most of what you'll do day-to-day.</p>
+        <p style="font-size:0.95em; margin-top:0.8em; color:#d4d4d8;">But sometimes the task is bigger. Multiple steps, multiple skills, multiple tools.</p>
+        <div class="highlight-box" style="margin:1.6em auto 0; max-width:660px;">
+          <p style="font-size:1.05em; margin:0; color:white; font-weight:600;">The next section shows what AI looks like when you scale it up.</p>
+        </div>
+        <p class="muted small" style="margin-top:1.6em;">Agents, orchestrators, skills, commands, hooks, MCP, workflows. Alfie's upcoming presentation on swarms goes deeper on how these work together.</p>
+        <aside class="notes">
+          <strong>Act break. Signal: this is optional depth, not a whiplash turn.</strong>
+          <ul>
+            <li>Reassure: if you only remember prompts and context, you're already ahead of most people.</li>
+            <li>Preview the vocabulary on screen; audience will see them over the next slides.</li>
+            <li>Point forward: Alfie's swarms presentation is where this gets covered in depth.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 14: What is an agent? (softened examples) -->
+      <section>
+        <h2>What is an <span class="accent">agent</span>?</h2>
+        <p style="font-size:0.85em;">A specialized AI that knows about <strong>one thing</strong> really well.</p>
+        <svg viewBox="0 0 900 270" style="width:100%;max-width:800px;display:block;margin:0.8em auto;">
+          <rect x="30" y="30" width="330" height="210" rx="12" fill="rgba(161,161,170,0.05)" stroke="#52525b" stroke-width="1.5" stroke-dasharray="5"/>
+          <text x="195" y="115" text-anchor="middle" fill="#a1a1aa" font-size="17" font-weight="600">One generalist AI</text>
+          <text x="195" y="150" text-anchor="middle" fill="#71717a" font-size="13">OK at everything,</text>
+          <text x="195" y="172" text-anchor="middle" fill="#71717a" font-size="13">great at nothing.</text>
+
+          <text x="420" y="142" text-anchor="middle" fill="#a1a1aa" font-size="22" font-weight="700">vs</text>
+
+          <rect x="480" y="30" width="390" height="60" rx="12" fill="rgba(99,102,241,0.12)" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="675" y="55" text-anchor="middle" fill="white" font-size="14" font-weight="600">The Research Assistant</text>
+          <text x="675" y="75" text-anchor="middle" fill="#a1a1aa" font-size="11">Finds and summarizes information</text>
+
+          <rect x="480" y="105" width="390" height="60" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="675" y="130" text-anchor="middle" fill="white" font-size="14" font-weight="600">The Data Analyst</text>
+          <text x="675" y="150" text-anchor="middle" fill="#a1a1aa" font-size="11">Turns numbers into insights</text>
+
+          <rect x="480" y="180" width="390" height="60" rx="12" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1.5"/>
+          <text x="675" y="205" text-anchor="middle" fill="white" font-size="14" font-weight="600">The Content Writer</text>
+          <text x="675" y="225" text-anchor="middle" fill="#a1a1aa" font-size="11">Drafts emails, posts, and docs</text>
+        </svg>
+        <p style="font-size:0.78em; margin-top:0.6em;">Same underlying AI. The difference: each specialist runs with a <strong class="accent">defined role</strong>, <strong class="accent">curated context</strong>, and <strong class="accent">access to specific tools</strong> for its job. A generalist has none of that. Just your prompt against its training data.</p>
+        <aside class="notes">
+          <strong>Specialists beat generalists. Let the visual make the point.</strong>
+          <ul>
+            <li>Start by pointing at the dim generalist box. Say: "this is a raw AI out of the box."</li>
+            <li>Sweep right. Say: "this is what happens when you give AI a role to play."</li>
+            <li>Preview: next slide, how specialists coordinate on bigger tasks.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 15: What's inside an agent? -->
+      <section>
+        <h2>What's <span class="accent">inside</span> an agent?</h2>
+        <p style="font-size:0.8em; margin-top:0.4em;" class="muted">An agent is just a text file. Here is what goes in one.</p>
+        <div class="grid-2" style="margin-top:0.8em; gap:1.4em;">
+          <div style="background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:0.9em 1em; font-family:'SFMono-Regular', Menlo, Consolas, monospace; font-size:0.5em; line-height:1.5; color:#d4d4d8; text-align:left;">
+            <div style="color:#71717a;">---</div>
+            <div><span style="color:#818cf8;">name:</span> data-analyst</div>
+            <div><span style="color:#818cf8;">description:</span> Turns numbers into insights</div>
+            <div><span style="color:#818cf8;">tools:</span></div>
+            <div>&nbsp;&nbsp;- bigquery</div>
+            <div>&nbsp;&nbsp;- python</div>
+            <div><span style="color:#818cf8;">model:</span> sonnet</div>
+            <div style="color:#71717a;">---</div>
+            <div>&nbsp;</div>
+            <div>You are a data analyst.</div>
+            <div>&nbsp;</div>
+            <div style="color:#6ee7b7;">How to work:</div>
+            <div>1. Read the question carefully.</div>
+            <div>2. Pull the relevant data.</div>
+            <div>3. Summarize what's interesting.</div>
+            <div>&nbsp;</div>
+            <div style="color:#fcd34d;">Rules:</div>
+            <div>- Always cite the source table.</div>
+            <div>- Never invent numbers you cannot back up.</div>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:0.7em; border-left:3px solid #818cf8;">
+              <h4 style="color:#818cf8;">Identity</h4>
+              <p style="font-size:0.7em;"><strong style="color:white;">name</strong> and <strong style="color:white;">description</strong>. One line on who this agent is and what it does.</p>
+            </div>
+            <div class="card" style="margin-bottom:0.7em; border-left:3px solid #6ee7b7;">
+              <h4 style="color:#6ee7b7;">Capabilities</h4>
+              <p style="font-size:0.7em;"><strong style="color:white;">tools</strong> and <strong style="color:white;">model</strong>. What the agent can access, and which AI brain runs the job.</p>
+            </div>
+            <div class="card" style="border-left:3px solid #fcd34d;">
+              <h4 style="color:#fcd34d;">Instructions</h4>
+              <p style="font-size:0.7em;">Everything below the <code style="color:#71717a; font-size:1em;">---</code>. How to think, how to work, what to avoid.</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          <strong>Demystify: agents are just text. No magic, no code required.</strong>
+          <ul>
+            <li>Point at the top block. Say: "this is the label and the powers."</li>
+            <li>Point at the bottom block. Say: "this is the playbook it follows."</li>
+            <li>Land: "You could write one of these in a text editor right now."</li>
+            <li>Tie forward: the same pattern applies to skills and workflows.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 16: Some frameworks go further -->
+      <section>
+        <h2>Some frameworks go <span class="accent">further</span></h2>
+        <p style="font-size:0.8em; margin-top:0.4em;" class="muted">The basic agent.md stays minimal. More elaborate frameworks break an agent into multiple files, each with a focused job. Example: openclaw.</p>
+        <div class="grid-2" style="margin-top:0.9em; gap:1.4em; align-items:start;">
+          <div style="background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:1em 1.2em; font-family:'SFMono-Regular', Menlo, Consolas, monospace; font-size:0.6em; line-height:1.7; color:#d4d4d8; text-align:left;">
+            <div style="color:#71717a;">agent/</div>
+            <div>├── <span style="color:#818cf8;">SOUL.md</span></div>
+            <div>├── <span style="color:#818cf8;">IDENTITY.md</span></div>
+            <div>├── <span style="color:#818cf8;">AGENTS.md</span></div>
+            <div>├── <span style="color:#818cf8;">USER.md</span></div>
+            <div>├── <span style="color:#818cf8;">TOOLS.md</span></div>
+            <div>├── <span style="color:#818cf8;">HEARTBEAT.md</span></div>
+            <div>└── <span style="color:#818cf8;">MEMORY.md</span></div>
+          </div>
+          <div style="font-size:0.7em; line-height:1.5;">
+            <p style="margin:0 0 0.35em 0;"><strong class="accent">SOUL.md</strong>: values, voice, how to handle ambiguous calls</p>
+            <p style="margin:0 0 0.35em 0;"><strong class="accent">IDENTITY.md</strong>: name, role, one-line purpose</p>
+            <p style="margin:0 0 0.35em 0;"><strong class="accent">AGENTS.md</strong>: other specialists this agent can call on</p>
+            <p style="margin:0 0 0.35em 0;"><strong class="accent">USER.md</strong>: context about who it serves</p>
+            <p style="margin:0 0 0.35em 0;"><strong class="accent">TOOLS.md</strong>: available tools and when to use each</p>
+            <p style="margin:0 0 0.35em 0;"><strong class="accent">HEARTBEAT.md</strong>: scheduled routines it runs on its own</p>
+            <p style="margin:0 0 0.35em 0;"><strong class="accent">MEMORY.md</strong>: persistent notes across sessions</p>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top:1em;">There is no right approach. Just remember that AI are machines. Things like a SOUL.md burn more tokens in exchange for personality, not intelligence.</p>
+        <aside class="notes">
+          <strong>Show the spectrum: from one file to many.</strong>
+          <ul>
+            <li>Anchor back to the previous slide: one agent.md is enough for most cases.</li>
+            <li>Point at the tree: frameworks like openclaw split the concerns out for clarity and reuse.</li>
+            <li>Emphasize: the concepts are the same, just organized differently.</li>
+            <li>Do not dwell on each file; a quick sweep is enough.</li>
+            <li>Land the footer: AI are machines. More files mean more tokens, not more intelligence.</li>
+            <li>If anyone asks what a token is: a small unit of text the AI processes. More text in = more tokens = more cost.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 17: What is an orchestrator? -->
+      <section>
+        <h2>What is an <span class="accent">orchestrator</span>?</h2>
+        <p style="font-size:0.85em;">An agent whose specialty is coordination. It breaks down your request, assigns the right specialist, and makes sure the work gets done. Think of it as the project manager of AI.</p>
+        <svg viewBox="0 0 900 290" style="width:100%;max-width:800px;display:block;margin:0.8em auto;">
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#818cf8"/>
+            </marker>
+          </defs>
+          <rect x="300" y="10" width="300" height="80" rx="12" fill="rgba(99,102,241,0.15)" stroke="#818cf8" stroke-width="2"/>
+          <text x="450" y="45" text-anchor="middle" fill="white" font-size="18" font-weight="700">Orchestrator</text>
+          <text x="450" y="68" text-anchor="middle" fill="#a1a1aa" font-size="12">"The project manager"</text>
+
+          <line x1="350" y1="90" x2="150" y2="160" stroke="#818cf8" stroke-width="2" marker-end="url(#arr2)"/>
+          <line x1="450" y1="90" x2="450" y2="160" stroke="#818cf8" stroke-width="2" marker-end="url(#arr2)"/>
+          <line x1="550" y1="90" x2="750" y2="160" stroke="#818cf8" stroke-width="2" marker-end="url(#arr2)"/>
+
+          <rect x="50" y="170" width="200" height="70" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="150" y="200" text-anchor="middle" fill="white" font-size="14" font-weight="600">Agent A</text>
+          <text x="150" y="222" text-anchor="middle" fill="#a1a1aa" font-size="11">Handles part 1</text>
+
+          <rect x="350" y="170" width="200" height="70" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="450" y="200" text-anchor="middle" fill="white" font-size="14" font-weight="600">Agent B</text>
+          <text x="450" y="222" text-anchor="middle" fill="#a1a1aa" font-size="11">Handles part 2</text>
+
+          <rect x="650" y="170" width="200" height="70" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="750" y="200" text-anchor="middle" fill="white" font-size="14" font-weight="600">Agent C</text>
+          <text x="750" y="222" text-anchor="middle" fill="#a1a1aa" font-size="11">Handles part 3</text>
+        </svg>
+        <p class="muted small">You make one request. The orchestrator splits it into tasks and assigns each one to the best specialist.</p>
+        <aside class="notes">
+          <strong>An orchestrator is itself an agent. Its specialty is coordination.</strong>
+          <ul>
+            <li>Reinforce: same concept as the previous slides, just a role focused on assigning work.</li>
+            <li>PM analogy is universal; everyone has worked with or been one.</li>
+            <li>Example: "launch this product" becomes plan, assign, review.</li>
+            <li>Land: you make one request, not five.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 18: What is a skill? -->
+      <section>
+        <h2>What is a <span class="accent">skill</span>?</h2>
+        <p style="font-size:0.85em;">A shortcut that triggers automatically. Like training an assistant to handle recurring requests.</p>
+        <div class="grid-2" style="margin-top:1em;">
+          <div class="highlight-box">
+            <p style="font-size:0.85em; margin:0 0 0.5em 0; font-weight:600; color:white;">How it works</p>
+            <p style="font-size:0.8em; margin:0; color:#a1a1aa;">You define a trigger: "When someone asks about X, follow these steps." From then on, the AI automatically recognizes the pattern and applies the right process.</p>
+          </div>
+          <div class="highlight-box">
+            <p style="font-size:0.85em; margin:0 0 0.5em 0; font-weight:600; color:white;">Example</p>
+            <p style="font-size:0.8em; margin:0; color:#a1a1aa;">"When someone asks for the weekly report, pull the latest numbers, highlight what changed, then format it as a short email." Every time, the same reliable process.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          <strong>Auto-triggered shortcut. AI recognizes a pattern and runs the process.</strong>
+          <ul>
+            <li>Walk through the weekly-report example; ask who already does something like this.</li>
+            <li>Point out: once set up, the process runs the same way every time.</li>
+            <li>Contrast with commands is on the next slide.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 19: What is a command? (softened examples) -->
+      <section>
+        <h2>What is a <span class="accent">command</span>?</h2>
+        <p style="font-size:0.85em;">An action you explicitly ask for. Like pressing a button.</p>
+        <div class="grid-3" style="margin-top:1em;">
+          <div class="card">
+            <h4>/summarize</h4>
+            <p>Condense a long document into key points</p>
+          </div>
+          <div class="card">
+            <h4>/draft-email</h4>
+            <p>Turn a few notes into a polished email</p>
+          </div>
+          <div class="card">
+            <h4>/translate</h4>
+            <p>Convert text into another language while preserving tone</p>
+          </div>
+        </div>
+        <div class="highlight-box" style="margin-top:1em;">
+          <p style="font-size:0.8em; margin:0; color:#a1a1aa;"><strong style="color:white;">Skill vs Command:</strong> A skill triggers automatically when the AI recognizes a pattern. A command only runs when you explicitly type it. Skills are like auto-correct; commands are like toolbar buttons.</p>
+        </div>
+        <aside class="notes">
+          <strong>Explicit action. Like pressing a button.</strong>
+          <ul>
+            <li>Skill vs Command: auto-correct vs toolbar button is the anchor analogy.</li>
+            <li>Ask: "Which of these three would you use tomorrow?"</li>
+            <li>Keep conceptual. Don't explain the slash syntax.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 20: What is a hook? -->
+      <section>
+        <h2>What is a <span class="accent">hook</span>?</h2>
+        <p style="font-size:0.85em;">An automatic safety check that runs behind the scenes.</p>
+        <svg viewBox="0 0 900 220" style="width:100%;max-width:800px;display:block;margin:1em auto;">
+          <defs>
+            <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#818cf8"/>
+            </marker>
+          </defs>
+          <rect x="30" y="60" width="180" height="100" rx="12" fill="rgba(99,102,241,0.12)" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="120" y="100" text-anchor="middle" fill="white" font-size="14" font-weight="600">You do work</text>
+          <text x="120" y="125" text-anchor="middle" fill="#a1a1aa" font-size="11">Write, edit, create...</text>
+
+          <line x1="210" y1="110" x2="290" y2="110" stroke="#818cf8" stroke-width="2" marker-end="url(#arr3)"/>
+
+          <rect x="300" y="60" width="300" height="100" rx="12" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="450" y="95" text-anchor="middle" fill="white" font-size="14" font-weight="600">Hook runs automatically</text>
+          <text x="450" y="120" text-anchor="middle" fill="#fcd34d" font-size="12">Checks for issues, enforces rules</text>
+          <text x="450" y="140" text-anchor="middle" fill="#a1a1aa" font-size="11">You do not have to remember to run it</text>
+
+          <line x1="600" y1="110" x2="680" y2="110" stroke="#818cf8" stroke-width="2" marker-end="url(#arr3)"/>
+
+          <rect x="690" y="60" width="180" height="100" rx="12" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1.5"/>
+          <text x="780" y="100" text-anchor="middle" fill="white" font-size="14" font-weight="600">Safe output</text>
+          <text x="780" y="125" text-anchor="middle" fill="#a1a1aa" font-size="11">Issues caught early</text>
+        </svg>
+        <p class="muted small">Like a spell-checker that runs before you send an email. You never have to think about it.</p>
+        <aside class="notes">
+          <strong>Automatic safety check. Runs without you remembering.</strong>
+          <ul>
+            <li>Spell-checker-before-sending is the anchor analogy.</li>
+            <li>Tie to privacy: hooks can block sharing sensitive data.</li>
+            <li>Reassurance: guardrails run in the background.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 21: What is MCP? -->
+      <section>
+        <h2>What is <span class="accent">MCP</span>?</h2>
+        <p style="font-size:0.85em;">Model Context Protocol. A way for AI to <strong>use other tools</strong>.</p>
+        <p style="font-size:0.8em; margin-top:0.5em;">Instead of just chatting, AI can connect to the software you already use.</p>
+        <svg viewBox="0 0 900 240" style="width:100%;max-width:800px;display:block;margin:0.8em auto;">
+          <defs>
+            <marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#818cf8"/>
+            </marker>
+          </defs>
+          <rect x="330" y="10" width="240" height="70" rx="12" fill="rgba(99,102,241,0.15)" stroke="#818cf8" stroke-width="2"/>
+          <text x="450" y="52" text-anchor="middle" fill="white" font-size="16" font-weight="700">AI + MCP</text>
+
+          <line x1="350" y1="80" x2="130" y2="130" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arr4)"/>
+          <line x1="410" y1="80" x2="330" y2="130" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arr4)"/>
+          <line x1="490" y1="80" x2="530" y2="130" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arr4)"/>
+          <line x1="550" y1="80" x2="730" y2="130" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arr4)"/>
+
+          <rect x="40" y="140" width="180" height="70" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="130" y="172" text-anchor="middle" fill="white" font-size="13" font-weight="600">Linear</text>
+          <text x="130" y="192" text-anchor="middle" fill="#a1a1aa" font-size="11">Project management</text>
+
+          <rect x="240" y="140" width="180" height="70" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="330" y="172" text-anchor="middle" fill="white" font-size="13" font-weight="600">Figma</text>
+          <text x="330" y="192" text-anchor="middle" fill="#a1a1aa" font-size="11">Design files</text>
+
+          <rect x="440" y="140" width="180" height="70" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="530" y="172" text-anchor="middle" fill="white" font-size="13" font-weight="600">Notion</text>
+          <text x="530" y="192" text-anchor="middle" fill="#a1a1aa" font-size="11">Documentation</text>
+
+          <rect x="640" y="140" width="180" height="70" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="730" y="172" text-anchor="middle" fill="white" font-size="13" font-weight="600">GitHub</text>
+          <text x="730" y="192" text-anchor="middle" fill="#a1a1aa" font-size="11">Code repositories</text>
+        </svg>
+        <p class="muted small">Think of it as giving your assistant access to the company's tools beyond the chat window.</p>
+        <aside class="notes">
+          <strong>AI using your actual tools, not just chatting.</strong>
+          <ul>
+            <li>Name the tools on-screen; most people recognize Linear, Figma, Notion, GitHub.</li>
+            <li>Example: "ask AI to summarize this week's Linear issues for my team."</li>
+            <li>The acronym does not matter; focus on what it unlocks.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 22: What is a workflow? (softened caption) -->
+      <section>
+        <h2>What is a <span class="accent">workflow</span>?</h2>
+        <p style="font-size:0.85em;">A multi-step process that combines agents, skills, and commands. Like a recipe.</p>
+        <svg viewBox="0 0 900 200" style="width:100%;max-width:800px;display:block;margin:1em auto;">
+          <defs>
+            <marker id="arr5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#818cf8"/>
+            </marker>
+          </defs>
+          <rect x="30" y="50" width="170" height="100" rx="12" fill="rgba(99,102,241,0.12)" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="115" y="85" text-anchor="middle" fill="white" font-size="13" font-weight="600">Step 1</text>
+          <text x="115" y="108" text-anchor="middle" fill="#a1a1aa" font-size="11">Analyze the problem</text>
+          <text x="115" y="128" text-anchor="middle" fill="#818cf8" font-size="10">Analyzer Agent</text>
+
+          <line x1="200" y1="100" x2="250" y2="100" stroke="#818cf8" stroke-width="2" marker-end="url(#arr5)"/>
+
+          <rect x="260" y="50" width="170" height="100" rx="12" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="345" y="85" text-anchor="middle" fill="white" font-size="13" font-weight="600">Step 2</text>
+          <text x="345" y="108" text-anchor="middle" fill="#a1a1aa" font-size="11">Create a plan</text>
+          <text x="345" y="128" text-anchor="middle" fill="#8b5cf6" font-size="10">Planner Agent</text>
+
+          <line x1="430" y1="100" x2="480" y2="100" stroke="#818cf8" stroke-width="2" marker-end="url(#arr5)"/>
+
+          <rect x="490" y="50" width="170" height="100" rx="12" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="575" y="85" text-anchor="middle" fill="white" font-size="13" font-weight="600">Step 3</text>
+          <text x="575" y="108" text-anchor="middle" fill="#a1a1aa" font-size="11">Do the work</text>
+          <text x="575" y="128" text-anchor="middle" fill="#f59e0b" font-size="10">Specialist Agent</text>
+
+          <line x1="660" y1="100" x2="710" y2="100" stroke="#818cf8" stroke-width="2" marker-end="url(#arr5)"/>
+
+          <rect x="720" y="50" width="170" height="100" rx="12" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1.5"/>
+          <text x="805" y="85" text-anchor="middle" fill="white" font-size="13" font-weight="600">Step 4</text>
+          <text x="805" y="108" text-anchor="middle" fill="#a1a1aa" font-size="11">Verify the result</text>
+          <text x="805" y="128" text-anchor="middle" fill="#10b981" font-size="10">Verifier Agent</text>
+        </svg>
+        <p class="muted small">Example: drafting a quarterly report. One step analyzes the data, the next drafts the sections, the third proofreads. The whole thing runs automatically once you start it.</p>
+        <aside class="notes">
+          <strong>Multi-step recipe. Combines everything we've seen.</strong>
+          <ul>
+            <li>Walk through the quarterly-report example in the caption.</li>
+            <li>Tie back: agents = specialists, orchestrator = coordinator, workflow = recipe.</li>
+            <li>Land: once set up, it runs itself.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 23: The AI Toolbox -->
+      <section class="center">
+        <h2>The AI <span class="accent">toolbox</span></h2>
+        <p class="muted" style="font-size:0.85em;">How all the pieces fit together</p>
+        <svg viewBox="0 0 900 400" style="width:100%;max-width:800px;display:block;margin:0.8em auto;">
+          <defs>
+            <marker id="arr6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#818cf8"/>
+            </marker>
+          </defs>
+
+          <rect x="350" y="10" width="200" height="60" rx="12" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="2"/>
+          <text x="450" y="48" text-anchor="middle" fill="white" font-size="16" font-weight="700">You</text>
+
+          <line x1="450" y1="70" x2="450" y2="100" stroke="#818cf8" stroke-width="2" marker-end="url(#arr6)"/>
+
+          <rect x="300" y="110" width="300" height="50" rx="12" fill="rgba(99,102,241,0.12)" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="450" y="142" text-anchor="middle" fill="white" font-size="14" font-weight="600">Commands &amp; Prompts</text>
+
+          <line x1="450" y1="160" x2="450" y2="185" stroke="#818cf8" stroke-width="2" marker-end="url(#arr6)"/>
+
+          <rect x="280" y="195" width="340" height="55" rx="12" fill="rgba(139,92,246,0.15)" stroke="#8b5cf6" stroke-width="2"/>
+          <text x="450" y="228" text-anchor="middle" fill="white" font-size="15" font-weight="700">Orchestrator</text>
+
+          <line x1="340" y1="250" x2="130" y2="290" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arr6)"/>
+          <line x1="420" y1="250" x2="340" y2="290" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arr6)"/>
+          <line x1="480" y1="250" x2="540" y2="290" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arr6)"/>
+          <line x1="560" y1="250" x2="740" y2="290" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arr6)"/>
+
+          <rect x="40" y="300" width="170" height="45" rx="12" fill="rgba(99,102,241,0.1)" stroke="#818cf8" stroke-width="1"/>
+          <text x="125" y="328" text-anchor="middle" fill="white" font-size="12" font-weight="600">Agent + Skills</text>
+
+          <rect x="250" y="300" width="170" height="45" rx="12" fill="rgba(99,102,241,0.1)" stroke="#818cf8" stroke-width="1"/>
+          <text x="335" y="328" text-anchor="middle" fill="white" font-size="12" font-weight="600">Agent + Skills</text>
+
+          <rect x="460" y="300" width="170" height="45" rx="12" fill="rgba(99,102,241,0.1)" stroke="#818cf8" stroke-width="1"/>
+          <text x="545" y="328" text-anchor="middle" fill="white" font-size="12" font-weight="600">Agent + Skills</text>
+
+          <rect x="670" y="300" width="170" height="45" rx="12" fill="rgba(99,102,241,0.1)" stroke="#818cf8" stroke-width="1"/>
+          <text x="755" y="328" text-anchor="middle" fill="white" font-size="12" font-weight="600">Agent + Skills</text>
+
+          <rect x="40" y="365" width="800" height="30" rx="8" fill="rgba(245,158,11,0.1)" stroke="#f59e0b" stroke-width="1"/>
+          <text x="450" y="385" text-anchor="middle" fill="#fcd34d" font-size="11" font-weight="600">Hooks (automatic safety checks run at every step)</text>
+
+          <rect x="780" y="110" width="100" height="140" rx="12" fill="rgba(236,72,153,0.1)" stroke="#ec4899" stroke-width="1"/>
+          <text x="830" y="165" text-anchor="middle" fill="white" font-size="11" font-weight="600">MCP</text>
+          <text x="830" y="185" text-anchor="middle" fill="#a1a1aa" font-size="9">External</text>
+          <text x="830" y="200" text-anchor="middle" fill="#a1a1aa" font-size="9">tools</text>
+          <line x1="620" y1="222" x2="780" y2="180" stroke="#ec4899" stroke-width="1" stroke-dasharray="4"/>
+        </svg>
+        <aside class="notes">
+          <strong>Recap visual. Everything we just learned, in one picture.</strong>
+          <ul>
+            <li>Walk top to bottom: you, prompt, orchestrator, agents + skills.</li>
+            <li>Call out hooks at the bottom (every step) and MCP on the side (external tools).</li>
+            <li>Do not over-explain. Let the picture do the work.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 24: Vocabulary recap (grouped into 3 clusters) -->
+      <section>
+        <h2><span class="accent">Vocabulary</span> recap</h2>
+        <div class="grid-3" style="margin-top:0.9em; gap:1em;">
+          <div class="card" style="border-left:3px solid #818cf8;">
+            <h4 style="color:#818cf8; font-size:0.7em; margin:0 0 0.7em 0; text-transform:uppercase; letter-spacing:0.08em;">Talking to AI</h4>
+            <p style="margin:0 0 0.55em 0; font-size:0.65em; line-height:1.5;"><strong class="accent">Prompt</strong><br><span class="muted">The message you send to AI</span></p>
+            <p style="margin:0 0 0.55em 0; font-size:0.65em; line-height:1.5;"><strong class="accent">Context</strong><br><span class="muted">Background info AI needs</span></p>
+            <p style="margin:0; font-size:0.65em; line-height:1.5;"><strong class="accent">Model</strong><br><span class="muted">The AI brain (Opus, Sonnet, Haiku)</span></p>
+          </div>
+          <div class="card" style="border-left:3px solid #6ee7b7;">
+            <h4 style="color:#6ee7b7; font-size:0.7em; margin:0 0 0.7em 0; text-transform:uppercase; letter-spacing:0.08em;">The pieces</h4>
+            <p style="margin:0 0 0.55em 0; font-size:0.65em; line-height:1.5;"><strong class="accent">Agent</strong><br><span class="muted">Specialist AI for one domain</span></p>
+            <p style="margin:0 0 0.55em 0; font-size:0.65em; line-height:1.5;"><strong class="accent">Orchestrator</strong><br><span class="muted">AI project manager</span></p>
+            <p style="margin:0 0 0.55em 0; font-size:0.65em; line-height:1.5;"><strong class="accent">Skill</strong><br><span class="muted">Auto-triggered shortcut</span></p>
+            <p style="margin:0; font-size:0.65em; line-height:1.5;"><strong class="accent">Command</strong><br><span class="muted">Explicit action you request</span></p>
+          </div>
+          <div class="card" style="border-left:3px solid #fcd34d;">
+            <h4 style="color:#fcd34d; font-size:0.7em; margin:0 0 0.7em 0; text-transform:uppercase; letter-spacing:0.08em;">Connecting &amp; automating</h4>
+            <p style="margin:0 0 0.55em 0; font-size:0.65em; line-height:1.5;"><strong class="accent">Hook</strong><br><span class="muted">Automatic safety check</span></p>
+            <p style="margin:0 0 0.55em 0; font-size:0.65em; line-height:1.5;"><strong class="accent">MCP</strong><br><span class="muted">AI connecting to other tools</span></p>
+            <p style="margin:0; font-size:0.65em; line-height:1.5;"><strong class="accent">Workflow</strong><br><span class="muted">Multi-step automated process</span></p>
+          </div>
+        </div>
+        <aside class="notes">
+          <strong>Ten words, three clusters. Show the map of the deck.</strong>
+          <ul>
+            <li>Name each cluster header: "how you talk to AI," "the pieces," "the connective layer."</li>
+            <li>Do not re-teach the definitions. Let the audience scan.</li>
+            <li>Tell them: "take a photo if it helps."</li>
+            <li>Segue to takeaways.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 25: Key takeaways (hero line + supporting beats) -->
+      <section class="center">
+        <p style="font-size:0.7em; color:#a1a1aa; margin:0 0 0.8em 0; letter-spacing:0.18em; text-transform:uppercase;">Key takeaways</p>
+        <h1 style="font-size:1.6em; line-height:1.25; margin:0;">The skill is <span class="accent">communication</span>.<br>The rest is just tools.</h1>
+        <p class="muted" style="font-size:0.65em; line-height:1.9; margin-top:2.4em;">
+          AI is an assistant, not a replacement &nbsp;·&nbsp; Better input = better output &nbsp;·&nbsp; Works for every role<br>
+          Start small &nbsp;·&nbsp; Always verify &nbsp;·&nbsp; The landscape is moving fast
+        </p>
+        <aside class="notes">
+          <strong>Land the hero line. Everything else is footnotes.</strong>
+          <ul>
+            <li>Pause between "communication" and "the rest is just tools."</li>
+            <li>The ribbon below is a recap. Sweep it, do not read each word.</li>
+            <li>Hold the silence for a beat, then transition to questions.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- Slide 26: Questions -->
+      <section class="center">
+        <h1>Questions?</h1>
+        <p class="muted" style="font-size:1em; margin-top:1em;">The best way to learn is to try it yourself.</p>
+        <p class="muted small" style="margin-top:2em;">Up next: Nick on our current infrastructure and uses</p>
+        <aside class="notes">
+          <strong>Open the floor. Preview what's next.</strong>
+          <ul>
+            <li>Thank the audience.</li>
+            <li>Mention the next session: Nick on current infrastructure and uses.</li>
+            <li>Offer follow-up: Slack channel, 1:1s, whatever fits.</li>
+          </ul>
+        </aside>
+      </section>
+
+    </div>
+  </div>
+  <img src="img/roxom_logo_light.png" class="roxom-watermark" alt="">
+  <script src="lib/reveal.js"></script>
+  <script src="lib/notes.js"></script>
+  <script>if(typeof Reveal==="undefined"||typeof RevealNotes==="undefined"){document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css"><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"><\/script><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"><\/script>');}</script>
+  <script>Reveal.initialize({ hash: true, slideNumber: false, transition: 'slide', width: 1280, height: 720, margin: 0.04, minScale: 0.2, maxScale: 1.5, plugins: [ RevealNotes ] });</script>
+<style>
+:root { --r-heading-text-transform: none; --r-main-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font-weight: 700; --r-main-font-size: 38px; }
+    .reveal { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 { text-transform: none !important; font-weight: 700 !important; }
+    .reveal h1 { font-size: 2em; }
+    .reveal h2 { font-size: 1.4em; }
+    .reveal .slides section { text-align: left; padding: 0 40px; overflow: hidden; box-sizing: border-box; }
+    .reveal .slides section.center { text-align: center; }
+    .accent { color: #818cf8; }
+    .accent-green { color: #6ee7b7; }
+    .accent-amber { color: #fcd34d; }
+    .muted { color: #a1a1aa; }
+    .small { font-size: 0.7em; }
+    .reveal ul { font-size: 0.75em; line-height: 1.6; }
+    .reveal li { margin-bottom: 0.3em; }
+    .card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 0.8em; overflow: hidden; }
+    .card h4 { margin: 0 0 0.3em 0; color: #818cf8; font-size: 0.8em; }
+    .card p { margin: 0; font-size: 0.6em; color: #a1a1aa; line-height: 1.4; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1em; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.6em; }
+    .badge { display: inline-block; padding: 0.2em 0.7em; border-radius: 999px; font-size: 0.55em; font-weight: 600; vertical-align: middle; margin-left: 0.3em; }
+    .badge-indigo { background: rgba(99,102,241,0.2); color: #a5b4fc; }
+    .badge-green { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .badge-amber { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .badge-red { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .highlight-box { background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1)); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 1.5em; margin: 0.8em 0; }
+    .big-number { font-size: 3.5em; font-weight: 800; color: #818cf8; line-height: 1; }
+    .stat-label { font-size: 0.65em; color: #a1a1aa; margin-top: 0.3em; }
+    .compare-good { border-left: 3px solid #10b981; padding-left: 1em; margin: 0.5em 0; }
+    .compare-bad { border-left: 3px solid #ef4444; padding-left: 1em; margin: 0.5em 0; }
+    blockquote { border-left: 3px solid #818cf8; padding-left: 1em; font-style: italic; color: #d4d4d8; }
+.roxom-watermark {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  height: 64px;
+  width: auto;
+  opacity: 1;
+  filter: invert(1);
+  pointer-events: none;
+  z-index: 10;
+}
+@media print { .roxom-watermark { opacity: 0.35; } }
+</style>
+</body>
+</html>

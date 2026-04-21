@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to create a Skill</title>
+  <link rel="stylesheet" href="../lib/reveal.css">
+  <link rel="stylesheet" href="../lib/theme-black.css">
+  <link rel="stylesheet" href="../lib/monokai.css">
+  <style>/* styles moved to end of body for CDN compatibility */</style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- COVER -->
+      <section class="center">
+        <h1>How to create a <span class="accent">Skill</span></h1>
+        <p class="muted" style="font-size:1.1em;">Build a weekly-status-update skill that reads your notes folder and writes the status update for your manager.</p>
+        <p style="margin-top:1.6em;">
+          <span class="badge badge-indigo">~20 min</span>
+          <span class="badge badge-green">Beginner</span>
+        </p>
+        <p class="muted small" style="margin-top:2em;">Press Space to begin.</p>
+              <aside class="notes">Skills auto-trigger. Commands are explicit. Plant that distinction now.</aside>
+      </section>
+
+      <!-- WHAT YOU'LL BUILD -->
+      <section>
+        <h2>What you'll <span class="accent">build</span></h2>
+        <p style="font-size:0.85em;">By the end, you'll have:</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.85em; margin:0; color:white; font-weight:600;">The finished artifact</p>
+          <p style="font-size:0.75em; margin:0.4em 0 0 0; color:#d4d4d8;">
+            A <code>weekly-status-update</code> skill that reads your weekly notes folder and produces a one-page status update with four sections: Wins, In Progress, Blocked, Ask.
+          </p>
+          <pre style="font-size:0.5em; margin-top:0.8em;"><code class="language-text" data-trim>
+&gt; write my weekly status
+
+# Weekly status - week of 2026-04-13
+
+## Wins
+- Shipped the new pricing page.
+- Closed three support tickets from last Friday.
+
+## In Progress
+- Drafting Q2 roadmap with design.
+
+## Blocked
+- Waiting on legal review for the partner contract.
+
+## Ask
+- 30 min from Ana to align on Q2 priorities.
+          </code></pre>
+        </div>
+              <aside class="notes">Show the expected output. The four-section shape is what they should look for.</aside>
+      </section>
+
+      <!-- BEFORE YOU START -->
+      <section>
+        <h2>Before you <span class="accent">start</span></h2>
+        <p style="font-size:0.8em;">Tick each box before moving on:</p>
+        <ul style="list-style:none; padding-left:0;">
+          <li>☐ Claude Code installed and working (you finished tutorial 01).</li>
+          <li>☐ A text editor open (VS Code, Cursor, whatever you use).</li>
+          <li>☐ About 5 minutes of notes from this week you can paste into a file.</li>
+          <li>☐ Hidden items turned on in your file explorer (covered in tutorial 01).</li>
+        </ul>
+        <p class="muted small" style="margin-top:1em;">Missing one? Fix it now, then come back. The steps below assume all boxes are ticked.</p>
+        <p class="muted small"><strong>Reminder:</strong> write your agents, prompts, and skills in English. Tutorial 01 explains why.</p>
+        <p class="muted small"><strong>No notes yet?</strong> The sample content in Step 1 is enough to test the skill. Replace it with your real notes later.</p>
+              <aside class="notes">Check everyone has a text editor and Claude Code open.</aside>
+      </section>
+
+      <!-- ABOUT ~ AND HOME FOLDER -->
+      <section>
+        <h2>One symbol to <span class="accent">know</span></h2>
+        <p style="font-size:0.8em;">Paths in this tutorial use <code>~</code> (the tilde). This is a shortcut for <strong>your home folder</strong>:</p>
+        <div class="grid-2" style="margin-top:0.6em;">
+          <div class="card">
+            <h4>Mac</h4>
+            <p style="font-size:0.7em;"><code>~</code> means <code>/Users/yourname</code>. Open Finder, click your name in the left sidebar (the house icon) to land there.</p>
+          </div>
+          <div class="card">
+            <h4>Windows</h4>
+            <p style="font-size:0.7em;"><code>~</code> means <code>C:\Users\yourname</code>. Open File Explorer and click your name under <code>This PC &rarr; Users</code>.</p>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top:0.8em;">When you see <code>~/notes/...</code>, read it as "the <code>notes</code> folder inside my home folder". Same for <code>~/.claude/...</code>.</p>
+        <p class="muted small"><strong>Why this matters:</strong> if you put <code>~/notes</code> inside a project folder by mistake, the skill in Step 5 won't find it. Always create these folders at the top level of your home folder.</p>
+              <aside class="notes">If anyone looks confused by ~, stop and explain. This blocks everything that follows.</aside>
+      </section>
+
+      <!-- STEP 1: create notes folder with sample content -->
+      <section>
+        <h2>Step 1: <span class="accent">create your notes folder</span></h2>
+        <p style="font-size:0.8em;">In your file explorer, navigate to your home folder (see previous slide), then create a folder called <code>notes</code> and inside it another called <code>week-of-2026-04-13</code>. The full path will be <code>~/notes/week-of-2026-04-13/</code>. Inside the second folder, create two files and paste these exact contents:</p>
+        <pre data-id="step1a" style="font-size:0.5em;"><code class="language-text" data-trim data-line-numbers>
+# monday-standup.md
+- Shipped the new pricing page to production.
+- Design review with Ana went well.
+- Legal still has not signed off on the partner contract.
+        </code></pre>
+        <pre data-id="step1b" style="font-size:0.5em; margin-top:0.4em;"><code class="language-text" data-trim data-line-numbers>
+# tuesday-notes.md
+- Closed three tickets from last Friday's backlog.
+- Started Q2 roadmap draft. Need 30 min from Ana this week.
+- Carlos mentioned he can help with onboarding docs next week.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Save both files. Done? Press Space.</p>
+              <aside class="notes">Give 2 minutes for folder and file creation. Walk the room.</aside>
+      </section>
+
+      <!-- STEP 2: create the skill folder -->
+      <section>
+        <h2>Step 2: <span class="accent">create the skill folder</span></h2>
+        <p style="font-size:0.8em;">In your editor, open the project where you want the skill to live. Create a new folder at:</p>
+        <pre data-id="step2" style="font-size:0.55em;"><code class="language-text" data-trim data-line-numbers>
+.claude/skills/weekly-status-update/
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">You should see:</span> an empty folder with that name in your editor's file tree.</p>
+        <p class="muted small" style="margin-top:0.6em;">Done? Press Space for Step 3.</p>
+        <p class="muted small">Put it in <code>~/.claude/skills/...</code> instead (in your home folder) if you want the skill available in every project, not just this one. Remember <code>~/.claude</code> is hidden by default; turn on hidden items if you can't see it.</p>
+              <aside class="notes">Short step. 30 seconds.</aside>
+      </section>
+
+      <!-- STEP 3: create SKILL.md with frontmatter -->
+      <section>
+        <h2>Step 3: <span class="accent">write the frontmatter</span></h2>
+        <p style="font-size:0.8em;">Inside that folder, create a file called <code>SKILL.md</code> and paste this at the top. <strong>Frontmatter</strong> is the small settings panel between two lines of three dashes (you saw it in tutorial 01). Claude reads it to know how the skill should behave:</p>
+        <pre data-id="step3" style="font-size:0.55em;"><code class="language-yaml" data-trim data-line-numbers>
+---
+name: weekly-status-update
+description: reads the user's weekly notes folder and produces a Wins / In Progress / Blocked / Ask status update for their manager, triggered when the user asks for a weekly status, standup, or /status
+---
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Save the file. Done? Press Space.</p>
+              <aside class="notes">The description is the most important line. Spend a moment on it.</aside>
+      </section>
+
+      <!-- STEP 4: good vs bad description -->
+      <section>
+        <h2>Step 4: <span class="accent">good vs bad description</span></h2>
+        <p style="font-size:0.8em;">The description is a search query. Compare:</p>
+        <div class="compare-bad" style="font-size:0.7em;">
+          <p style="margin:0;"><strong>Bad:</strong></p>
+          <pre style="font-size:0.7em; margin:0.3em 0;"><code class="language-yaml" data-trim>
+description: writes a weekly report
+          </code></pre>
+          <p style="margin:0; color:#a1a1aa;">Too generic. It will not fire when you ask for "standup" or "/status".</p>
+        </div>
+        <div class="compare-good" style="font-size:0.7em; margin-top:0.6em;">
+          <p style="margin:0;"><strong>Good:</strong></p>
+          <pre style="font-size:0.7em; margin:0.3em 0;"><code class="language-yaml" data-trim>
+description: reads the user's weekly notes folder and produces a Wins / In Progress / Blocked / Ask status update for their manager, triggered when the user asks for a weekly status, standup, or /status
+          </code></pre>
+          <p style="margin:0; color:#a1a1aa;">Names the source, the output shape, and the phrases that should trigger it.</p>
+        </div>
+        <p class="muted small" style="margin-top:0.6em;">Keep the good version. Press Space.</p>
+              <aside class="notes">Show both examples side by side. Ask: 'Which one would you search for?'</aside>
+      </section>
+
+      <!-- STEP 5: write the body -->
+      <section>
+        <h2>Step 5: <span class="accent">write the instructions</span></h2>
+        <p style="font-size:0.8em;">Below the frontmatter, paste the body. This is what Claude follows when the skill runs:</p>
+        <pre data-id="step5" style="font-size:0.48em;"><code class="language-markdown" data-trim data-line-numbers>
+# Weekly status update
+
+When invoked, do this:
+
+1. Read every file in `~/notes/week-of-YYYY-MM-DD/` for the current week.
+   The folder name uses the Monday of this week as the date.
+2. Sort the content into four buckets: Wins, In Progress, Blocked, Ask.
+3. Print a one-page report with this exact shape:
+
+   # Weekly status - week of &lt;Monday-date&gt;
+   ## Wins
+   ## In Progress
+   ## Blocked
+   ## Ask
+
+4. One sentence per bullet. Short and skimmable.
+5. Keep the whole report under 200 words. If a section is empty, write "None this week."
+6. Print to chat. Do not save a file unless the user asks.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Save. Done? Press Space.</p>
+              <aside class="notes">Longest paste. Give 90 seconds.</aside>
+      </section>
+
+      <!-- STEP 6: restart claude -->
+      <section>
+        <h2>Step 6: <span class="accent">restart Claude Code</span></h2>
+        <p style="font-size:0.8em;">Claude loads skills when a session starts. Close your current Claude Code window and open a new one in the same project.</p>
+        <pre data-id="step6" style="font-size:0.55em;"><code class="language-text" data-trim data-line-numbers>
+# If you are in a Claude Code session, type:
+/exit
+
+# Then open Claude Code again from your editor.
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">You should see:</span> a fresh welcome banner and an empty chat.</p>
+        <p class="muted small" style="margin-top:0.6em;">Done? Press Space.</p>
+        <p class="muted small">Changes to an existing skill also need a restart, not just brand-new skills.</p>
+              <aside class="notes">Restart is mandatory. Remind them skills load at startup, not on the fly.</aside>
+      </section>
+
+      <!-- STEP 7: invoke -->
+      <section>
+        <h2>Step 7: <span class="accent">ask for your status</span></h2>
+        <p style="font-size:0.8em;">In the chat, type a phrase that matches your description:</p>
+        <pre data-id="step7" style="font-size:0.55em;"><code class="language-text" data-trim data-line-numbers>
+&gt; give me my weekly status
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">You should see:</span></p>
+        <pre style="font-size:0.48em;"><code class="language-text" data-trim>
+Using skill: weekly-status-update
+Reading ~/notes/week-of-2026-04-13/ ...
+
+# Weekly status - week of 2026-04-13
+## Wins
+- Shipped the new pricing page.
+- Closed three tickets from last Friday.
+## In Progress
+- Drafting Q2 roadmap.
+## Blocked
+- Waiting on legal for the partner contract.
+## Ask
+- 30 min from Ana to align on Q2 priorities.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Done? Press Space.</p>
+        <p class="muted small"><strong>If nothing happens,</strong> ask Claude directly to "use the weekly-status-update skill". That forces it on and tells you the description needs tightening.</p>
+              <aside class="notes">If the skill does not trigger, tell them to force it with 'use the weekly-status-update skill'.</aside>
+      </section>
+
+      <!-- VERIFY -->
+      <section>
+        <h2>Verify it <span class="accent">works</span></h2>
+        <p style="font-size:0.8em;">Check four things on the output:</p>
+        <pre style="font-size:0.55em;"><code class="language-text" data-trim>
+1. The title reads `# Weekly status - week of ...`.
+2. All four sections appear: Wins, In Progress, Blocked, Ask.
+3. Each bullet is one sentence.
+4. The whole thing fits on one page.
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">Expected:</span> a short, skimmable status update you could paste straight into Slack or send to your manager.</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.8em; margin:0;">If the shape matches, you're done. Otherwise, check Troubleshooting next.</p>
+        </div>
+              <aside class="notes">Have them count the four sections. Shape matters more than wording.</aside>
+      </section>
+
+      <!-- TROUBLESHOOTING -->
+      <section>
+        <h2><span class="accent">Troubleshooting</span></h2>
+        <table style="font-size:0.6em; width:100%; border-collapse:collapse;">
+          <thead>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.15);">
+              <th style="text-align:left; padding:0.4em;">You see</th>
+              <th style="text-align:left; padding:0.4em;">Cause</th>
+              <th style="text-align:left; padding:0.4em;">Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">Skill never triggers, Claude just chats.</td>
+              <td style="padding:0.4em;">Description too vague, or you forgot to restart.</td>
+              <td style="padding:0.4em;">Rewrite the description with trigger phrases ("weekly status", "standup", "/status"). Restart.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">Claude reads the wrong folder.</td>
+              <td style="padding:0.4em;">Folder path is missing from the instructions.</td>
+              <td style="padding:0.4em;">Add the full path <code>~/notes/week-of-YYYY-MM-DD/</code> to the instructions in Step 5.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">Wrong week's notes show up.</td>
+              <td style="padding:0.4em;">Instructions don't say which Monday.</td>
+              <td style="padding:0.4em;">Spell it out: "use the Monday of this week as the date in the folder name".</td>
+            </tr>
+            <tr>
+              <td style="padding:0.4em;">Output is a long essay, not a summary.</td>
+              <td style="padding:0.4em;">No length rule in the instructions.</td>
+              <td style="padding:0.4em;">Add "keep the whole report under 200 words" and "one sentence per bullet".</td>
+            </tr>
+          </tbody>
+        </table>
+              <aside class="notes">Most common issue: skill never triggers because description is too generic.</aside>
+      </section>
+
+      <!-- WHAT YOU LEARNED -->
+      <section class="center">
+        <p style="font-size:0.7em; color:#a1a1aa; margin:0 0 0.8em 0; letter-spacing:0.18em; text-transform:uppercase;">What you learned</p>
+        <ul style="display:inline-block; text-align:left; font-size:0.85em;">
+          <li>You can create a skill as a folder with a <code>SKILL.md</code>.</li>
+          <li>You can write a description that triggers on the phrases you actually use.</li>
+          <li>You can point a skill at your own notes folder and get a clean weekly update.</li>
+        </ul>
+              <aside class="notes">Quick recap. Bridge to next tutorial: skills auto-trigger, commands are explicit.</aside>
+      </section>
+
+      <!-- EXERCISE -->
+      <section>
+        <h2><span class="badge badge-amber">Exercise</span> Build a daily standup skill</h2>
+        <p style="font-size:0.8em;">Apply what you learned to a different use case.</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.85em; margin:0; color:white; font-weight:600;">Your task (5-10 min)</p>
+          <p style="font-size:0.75em; margin:0.4em 0 0 0; color:#d4d4d8;">
+            Create a <code>daily-standup</code> skill in <code>.claude/skills/daily-standup/</code>. It should read yesterday's notes file (e.g. <code>~/notes/week-of-.../tuesday-notes.md</code>) and produce a 3-line standup: Yesterday, Today, Blockers.
+          </p>
+        </div>
+        <ul style="font-size:0.72em; margin-top:0.6em;">
+          <li>Write a description that triggers on "standup", "daily update", or "/standup".</li>
+          <li>Keep output to exactly 3 lines, one per section.</li>
+          <li>Test by asking "give me my daily standup".</li>
+        </ul>
+        <p class="muted small" style="margin-top:0.6em;"><span class="accent-green">Done when:</span> you get a 3-line standup that reflects your actual notes.</p>
+        <aside class="notes">Give them 8 minutes. If they finished the weekly-status skill, this is the same pattern with a different shape. Watch for overly generic descriptions.</aside>
+      </section>
+
+
+      <!-- NEXT STEPS -->
+      <section class="center">
+        <h2>Next <span class="accent">steps</span></h2>
+        <p style="font-size:0.9em; margin-top:1em;">Continue with:</p>
+        <p style="font-size:1em;">
+          <a href="./04-create-command.html" class="accent">04 - How to create a Command</a>
+        </p>
+        <p class="muted small" style="margin-top:2em;">Roxom AI Tutorials &bull; How to create a Skill</p>
+        <p class="muted small">Skills auto-trigger from how you ask. Commands are explicit slash shortcuts you type yourself. Tutorial 04 covers the difference.</p>
+              <aside class="notes">Give 2 minutes for folder + file creation. Walk the room.</aside>
+      </section>
+
+    </div>
+  </div>
+  <img src="../img/roxom_logo_light.png" class="roxom-watermark" alt="">
+  <script src="../lib/reveal.js"></script>
+  <script src="../lib/notes.js"></script>
+  <script src="../lib/highlight.js"></script>
+  <script>if(typeof Reveal==="undefined"||typeof RevealNotes==="undefined"){document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css"><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"><\/script><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"><\/script><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"><\/script>');}</script>
+  <script>Reveal.initialize({ hash: true, slideNumber: false, transition: 'slide', width: 1280, height: 720, margin: 0.04, minScale: 0.2, maxScale: 1.5, plugins: [ RevealNotes, (typeof RevealHighlight !== 'undefined' ? RevealHighlight : null) ].filter(Boolean) });</script>
+<style>
+:root { --r-heading-text-transform: none; --r-main-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font-weight: 700; --r-main-font-size: 38px; }
+    .reveal { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 { text-transform: none !important; font-weight: 700 !important; }
+    .reveal h1 { font-size: 2em; }
+    .reveal h2 { font-size: 1.4em; }
+    .reveal .slides section { text-align: left; padding: 0 40px; overflow: hidden; box-sizing: border-box; }
+    .reveal .slides section.center { text-align: center; }
+    .accent { color: #818cf8; }
+    .accent-green { color: #6ee7b7; }
+    .accent-amber { color: #fcd34d; }
+    .muted { color: #a1a1aa; }
+    .small { font-size: 0.7em; }
+    .reveal ul { font-size: 0.75em; line-height: 1.6; }
+    .reveal li { margin-bottom: 0.3em; }
+    .card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 0.8em; overflow: hidden; }
+    .card h4 { margin: 0 0 0.3em 0; color: #818cf8; font-size: 0.8em; }
+    .card p { margin: 0; font-size: 0.6em; color: #a1a1aa; line-height: 1.4; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1em; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.6em; }
+    .badge { display: inline-block; padding: 0.2em 0.7em; border-radius: 999px; font-size: 0.55em; font-weight: 600; vertical-align: middle; margin-left: 0.3em; }
+    .badge-indigo { background: rgba(99,102,241,0.2); color: #a5b4fc; }
+    .badge-green { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .badge-amber { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .badge-red { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .highlight-box { background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1)); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 1.5em; margin: 0.8em 0; }
+    .big-number { font-size: 3.5em; font-weight: 800; color: #818cf8; line-height: 1; }
+    .stat-label { font-size: 0.65em; color: #a1a1aa; margin-top: 0.3em; }
+    .compare-good { border-left: 3px solid #10b981; padding-left: 1em; margin: 0.5em 0; }
+    .compare-bad { border-left: 3px solid #ef4444; padding-left: 1em; margin: 0.5em 0; }
+    blockquote { border-left: 3px solid #818cf8; padding-left: 1em; font-style: italic; color: #d4d4d8; }
+    .reveal pre { box-shadow: none; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; }
+    .reveal pre code { border-radius: 12px; padding: 1em 1.2em; max-height: 520px; font-family: 'SFMono-Regular', Menlo, Consolas, monospace; }
+    .reveal table { font-size: 0.7em; }
+    .reveal table th { color: #818cf8; font-weight: 600; }
+    .reveal code { background: rgba(255,255,255,0.08); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
+.roxom-watermark {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  height: 64px;
+  width: auto;
+  opacity: 1;
+  filter: invert(1);
+  pointer-events: none;
+  z-index: 10;
+}
+@media print { .roxom-watermark { opacity: 0.35; } }
+</style>
+</body>
+</html>

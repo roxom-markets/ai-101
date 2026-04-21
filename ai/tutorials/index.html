@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Roxom AI Tutorials</title>
+        <style>
+            :root {
+                --bg: #191919;
+                --bg-alt: #222;
+                --text: #fff;
+                --muted: #a1a1aa;
+                --soft: #d4d4d8;
+                --accent: #818cf8;
+                --accent-2: #8b5cf6;
+                --border: rgba(255, 255, 255, 0.08);
+                --row-hover: rgba(255, 255, 255, 0.03);
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            html,
+            body {
+                margin: 0;
+                padding: 0;
+                background: var(--bg);
+                color: var(--text);
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+                font-weight: 400;
+                line-height: 1.5;
+            }
+
+            .wrap {
+                max-width: 1080px;
+                margin: 0 auto;
+                padding: 4em 2em 3em;
+            }
+
+            header {
+                margin-bottom: 2.4em;
+            }
+
+            h1 {
+                font-size: 2.4em;
+                font-weight: 700;
+                margin: 0 0 0.25em 0;
+                letter-spacing: -0.01em;
+            }
+
+            .accent {
+                color: var(--accent);
+            }
+            .muted {
+                color: var(--muted);
+            }
+
+            header p.subtitle {
+                color: var(--muted);
+                font-size: 1.1em;
+                margin: 0;
+            }
+
+            .intro {
+                background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+                border: 1px solid rgba(99, 102, 241, 0.2);
+                border-radius: 16px;
+                padding: 1.2em 1.4em;
+                margin: 2em 0 2.4em;
+                font-size: 0.95em;
+                color: var(--soft);
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 0.95em;
+            }
+
+            thead th {
+                text-align: left;
+                padding: 0.9em 0.8em;
+                font-weight: 600;
+                font-size: 0.8em;
+                color: var(--muted);
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                border-bottom: 1px solid var(--border);
+            }
+
+            tbody td {
+                padding: 1em 0.8em;
+                border-bottom: 1px solid var(--border);
+                vertical-align: middle;
+            }
+
+            tbody tr:hover {
+                background: var(--row-hover);
+            }
+
+            td.num {
+                color: var(--muted);
+                font-variant-numeric: tabular-nums;
+                width: 3em;
+                font-weight: 600;
+            }
+
+            td.title {
+                font-weight: 600;
+                color: var(--text);
+            }
+
+            td.title .es-title {
+                display: block;
+                color: var(--muted);
+                font-weight: 400;
+                font-size: 0.85em;
+                margin-top: 0.2em;
+            }
+
+            td.time {
+                color: var(--muted);
+                font-size: 0.9em;
+                white-space: nowrap;
+            }
+
+            td.links {
+                white-space: nowrap;
+                text-align: right;
+            }
+
+            .link-btn {
+                display: inline-block;
+                padding: 0.35em 0.9em;
+                border-radius: 999px;
+                font-size: 0.75em;
+                font-weight: 600;
+                text-decoration: none;
+                border: 1px solid rgba(129, 140, 248, 0.35);
+                color: #a5b4fc;
+                background: rgba(99, 102, 241, 0.12);
+                margin-left: 0.4em;
+                transition:
+                    background 0.15s ease,
+                    color 0.15s ease;
+            }
+
+            .link-btn:hover {
+                background: rgba(99, 102, 241, 0.25);
+                color: #fff;
+            }
+
+            .badge {
+                display: inline-block;
+                padding: 0.25em 0.75em;
+                border-radius: 999px;
+                font-size: 0.72em;
+                font-weight: 600;
+                white-space: nowrap;
+            }
+
+            .badge-green {
+                background: rgba(16, 185, 129, 0.2);
+                color: #6ee7b7;
+            }
+            .badge-amber {
+                background: rgba(245, 158, 11, 0.2);
+                color: #fcd34d;
+            }
+            .badge-red {
+                background: rgba(239, 68, 68, 0.2);
+                color: #fca5a5;
+            }
+
+            footer {
+                margin-top: 3em;
+                padding-top: 1.4em;
+                border-top: 1px solid var(--border);
+                color: var(--muted);
+                font-size: 0.85em;
+            }
+
+            @media (max-width: 680px) {
+                .wrap {
+                    padding: 2em 1.2em;
+                }
+                h1 {
+                    font-size: 1.8em;
+                }
+                thead th.col-time,
+                tbody td.time {
+                    display: none;
+                }
+                td.links {
+                    text-align: left;
+                    padding-left: 0;
+                }
+                .link-btn {
+                    margin-left: 0;
+                    margin-right: 0.4em;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="wrap">
+            <header>
+                <h1>Roxom <span class="accent">AI</span> Tutorials</h1>
+                <p class="subtitle">Hands-on, self-paced tutorials for anyone at the company. No coding background required. Work through them in order.</p>
+            </header>
+
+            <div class="intro">
+                Seven short tutorials that turn the ideas from the AI Fundamentals presentation into things you actually build: agents, skills, commands, hooks, an MCP server, and a full workflow.
+                Each tutorial has an English and Spanish version.
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Tutorial</th>
+                        <th>Level</th>
+                        <th class="col-time">Time</th>
+                        <th style="text-align: right">Open</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="num">01</td>
+                        <td class="title">
+                            Summarize meeting notes with an Agent
+                            <span class="es-title">Resume notas de reunión con un Agent</span>
+                        </td>
+                        <td><span class="badge badge-green">Beginner</span></td>
+                        <td class="time">15 min</td>
+                        <td class="links">
+                            <a class="link-btn" href="./01-create-agent.html">EN</a>
+                            <a class="link-btn" href="./01-create-agent-es.html">ES</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="num">02</td>
+                        <td class="title">
+                            A multi-file sales research assistant
+                            <span class="es-title">Un asistente de investigación de ventas multiarchivo</span>
+                        </td>
+                        <td><span class="badge badge-amber">Intermediate</span></td>
+                        <td class="time">25 min</td>
+                        <td class="links">
+                            <a class="link-btn" href="./02-multifile-framework.html">EN</a>
+                            <a class="link-btn" href="./02-multifile-framework-es.html">ES</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="num">03</td>
+                        <td class="title">
+                            Weekly status update Skill
+                            <span class="es-title">Skill de reporte semanal</span>
+                        </td>
+                        <td><span class="badge badge-green">Beginner</span></td>
+                        <td class="time">20 min</td>
+                        <td class="links">
+                            <a class="link-btn" href="./03-create-skill.html">EN</a>
+                            <a class="link-btn" href="./03-create-skill-es.html">ES</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="num">04</td>
+                        <td class="title">
+                            Translate for any market with a slash command
+                            <span class="es-title">Traduce para cualquier mercado con un slash command</span>
+                        </td>
+                        <td><span class="badge badge-green">Beginner</span></td>
+                        <td class="time">10 min</td>
+                        <td class="links">
+                            <a class="link-btn" href="./04-create-command.html">EN</a>
+                            <a class="link-btn" href="./04-create-command-es.html">ES</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="num">05</td>
+                        <td class="title">
+                            Block internal codename leaks with a Hook
+                            <span class="es-title">Bloquea fugas de codenames internos con un Hook</span>
+                        </td>
+                        <td><span class="badge badge-amber">Intermediate</span></td>
+                        <td class="time">20 min</td>
+                        <td class="links">
+                            <a class="link-btn" href="./05-create-hook.html">EN</a>
+                            <a class="link-btn" href="./05-create-hook-es.html">ES</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="num">06</td>
+                        <td class="title">
+                            Connect Claude to your Notion workspace
+                            <span class="es-title">Conecta Claude a tu workspace de Notion</span>
+                        </td>
+                        <td><span class="badge badge-amber">Intermediate</span></td>
+                        <td class="time">25 min</td>
+                        <td class="links">
+                            <a class="link-btn" href="./06-create-mcp.html">EN</a>
+                            <a class="link-btn" href="./06-create-mcp-es.html">ES</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="num">07</td>
+                        <td class="title">
+                            Run a weekly newsletter with an Orchestrator
+                            <span class="es-title">Ejecuta una newsletter semanal con un Orchestrator</span>
+                        </td>
+                        <td><span class="badge badge-red">Advanced</span></td>
+                        <td class="time">40 min</td>
+                        <td class="links">
+                            <a class="link-btn" href="./07-create-workflow.html">EN</a>
+                            <a class="link-btn" href="./07-create-workflow-es.html">ES</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <footer>Based on the "AI Fundamentals" presentation.</footer>
+        </div>
+    </body>
+</html>

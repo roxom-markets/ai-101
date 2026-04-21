@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to create a Workflow (Orchestrator)</title>
+  <link rel="stylesheet" href="../lib/reveal.css">
+  <link rel="stylesheet" href="../lib/theme-black.css">
+  <link rel="stylesheet" href="../lib/monokai.css">
+  <style>/* styles moved to end of body for CDN compatibility */</style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- COVER -->
+      <section class="center">
+        <h1>How to create a <span class="accent">Workflow</span> (Orchestrator)</h1>
+        <p class="muted" style="font-size:1.1em;">Build a managing-editor agent that produces your weekly newsletter by coordinating four specialists.</p>
+        <p style="margin-top:1.6em;">
+          <span class="badge badge-indigo">~40 min</span>
+          <span class="badge badge-red">Advanced</span>
+        </p>
+        <p class="muted small" style="margin-top:2em;">Press Space to begin.</p>
+        <p class="muted small">Capstone of the series. You already built a single specialist agent in Tutorial 01. Today you compose five agents into one workflow.</p>
+              <aside class="notes">Capstone. Set expectations: this is the longest tutorial and the most rewarding.</aside>
+      </section>
+
+      <!-- WHAT YOU'LL BUILD -->
+      <section>
+        <h2>What you'll <span class="accent">build</span></h2>
+        <p style="font-size:0.85em;">By the end, you'll have:</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.85em; margin:0; color:white; font-weight:600;">The finished artifact</p>
+          <p style="font-size:0.75em; margin:0.4em 0 0 0; color:#d4d4d8;">
+            A <code>weekly-newsletter</code> orchestrator that gathers stories from a notes folder, picks the top five, drafts blurbs in house tone, and assembles the final email. All by delegating to four specialists.
+          </p>
+          <pre style="font-size:0.5em; margin-top:0.8em;"><code class="language-text" data-trim>
+You: use weekly-newsletter to produce this week's edition
+
+=> Hi team,
+   This week at Roxom...
+   1. Launched the new loans dashboard...
+   2. Closed Q1 growth report...
+   ...
+   See you next Monday.
+          </code></pre>
+        </div>
+        <p class="muted small" style="margin-top:0.4em;">The orchestrator writes zero copy. It assigns, reviews, and returns. Specialists do the writing.</p>
+              <aside class="notes">Show the final newsletter on your screen. The Hi team opener anchors the shape.</aside>
+      </section>
+
+      <!-- BEFORE YOU START -->
+      <section>
+        <h2>Before you <span class="accent">start</span></h2>
+        <p style="font-size:0.8em;">Tick each box before moving on:</p>
+        <ul style="list-style:none; padding-left:0;">
+          <li>&#9744; Completed Tutorial 01 (you know how a single-file agent works).</li>
+          <li>&#9744; Claude Code installed and signed in. The "CLI" just means you can run <code>claude</code> from a terminal. Test with <code>claude --version</code>.</li>
+          <li>&#9744; A notes folder for this week, e.g. <code>~/notes/week-of-2026-04-13/</code> (the <code>~/</code> means your home folder, see tutorial 03), with a few rough bullet points inside.</li>
+          <li>&#9744; Optional: the Notion MCP from Tutorial 06 connected, if your team tracks stories there.</li>
+          <li>&#9744; A <code>.claude/agents/</code> folder in the project you'll run this from. Hidden items must be visible (tutorial 01).</li>
+        </ul>
+        <p class="muted small" style="margin-top:1em;">Missing one? Fix it now, then come back. The steps below assume all boxes are ticked.</p>
+        <p class="muted small"><strong>Reminder:</strong> write your agent files and prompts in English. Tutorial 01 explains why.</p>
+        <p class="muted small"><strong>No notes folder?</strong> Make one and drop in five or six bullets of things that happened this week. The agents need something to read.</p>
+        <p class="muted small"><strong>"Signed in" means:</strong> the first time you run <code>claude</code> it walks you through logging in to your Anthropic account. If you've already used Claude Code before, you're signed in.</p>
+              <aside class="notes">Check notes folder exists. Without it, news-gatherer has nothing to read.</aside>
+      </section>
+
+      <!-- WHEN TO ORCHESTRATE -->
+      <section>
+        <h2>When to <span class="accent">orchestrate</span></h2>
+        <p style="font-size:0.8em;">Think of an orchestrator as a managing editor. The editor never writes the articles. They assign reporters, review drafts, and ship the final issue. Reach for this pattern when:</p>
+        <div class="compare-good" style="margin-top:0.8em;">
+          <ul style="font-size:0.75em; margin:0.3em 0 0 0;">
+            <li>The job has distinct phases (gather, pick, write, format).</li>
+            <li>Each phase needs a different mindset or tone.</li>
+            <li>You want to edit one phase without rewriting the whole thing.</li>
+          </ul>
+        </div>
+        <p class="muted small" style="margin-top:1em;">The orchestrator's single most important rule: never do the work yourself. Always delegate.</p>
+        <p class="muted small">If two of the three bullets are true for your recurring process, an orchestrator pays for itself the second week.</p>
+              <aside class="notes">Ask: 'Who has a recurring process with distinct phases?' Hands up. That is the use case.</aside>
+      </section>
+
+      <!-- STEP 1: news-gatherer -->
+      <section>
+        <h2>Step 1: <span class="accent">create the news-gatherer</span></h2>
+        <p style="font-size:0.8em;">In your editor, create <code>.claude/agents/news-gatherer.md</code> and paste this in:</p>
+        <pre data-id="step1" style="font-size:0.5em;"><code class="language-yaml" data-trim data-line-numbers>
+---
+name: news-gatherer
+description: Reads a weekly notes folder and (optionally) a Notion page, returns candidate stories.
+tools: Read, Glob, mcp__notion
+---
+
+You collect candidate stories for the weekly newsletter.
+
+Input: a path to a notes folder (e.g. ~/notes/week-of-2026-04-13/)
+and optionally a Notion page URL.
+
+Action:
+1. Read every file in the notes folder.
+2. If a Notion page is provided and the MCP is connected, read it too.
+3. Extract every distinct story, event, launch, or milestone.
+
+Output: a numbered list of candidate stories, one line each.
+No commentary. No picks. No ranking. Just the raw list.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.4em;">Save the file. Done? Press Space.</p>
+        <p class="muted small">This specialist reads only. It never writes. If the Notion MCP isn't connected, it falls back to the notes folder alone.</p>
+              <aside class="notes">First specialist. Paste and save. 1 minute.</aside>
+      </section>
+
+      <!-- STEP 2: editor-selector -->
+      <section>
+        <h2>Step 2: <span class="accent">create the editor-selector</span></h2>
+        <p style="font-size:0.8em;">Create <code>.claude/agents/editor-selector.md</code> and paste this in:</p>
+        <pre data-id="step2" style="font-size:0.5em;"><code class="language-yaml" data-trim data-line-numbers>
+---
+name: editor-selector
+description: Picks the top 5 stories from a candidate list using audience-relevance rules.
+tools: []
+---
+
+You are the newsletter editor. You receive a numbered list of
+candidate stories.
+
+Pick the top 5 using these rules, in order:
+1. Affects the whole company, not one team.
+2. Has a concrete outcome (shipped, closed, signed, launched).
+3. Is new this week, not a continuing thread.
+4. If a tie, prefer the story with a named owner.
+
+Output: a numbered list of exactly 5 stories, copied verbatim
+from the input. No rewriting. No commentary. No ranking notes.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.4em;">Save the file. Done? Press Space.</p>
+        <p class="muted small">Empty <code>tools: []</code> means this specialist only thinks. It can't touch files or the web. Editorial judgment is pure reasoning.</p>
+              <aside class="notes">Empty tools means pure reasoning. Highlight this.</aside>
+      </section>
+
+      <!-- STEP 3: copy-writer -->
+      <section>
+        <h2>Step 3: <span class="accent">create the copy-writer</span></h2>
+        <p style="font-size:0.8em;">Create <code>.claude/agents/copy-writer.md</code> and paste this in:</p>
+        <pre data-id="step3" style="font-size:0.5em;"><code class="language-yaml" data-trim data-line-numbers>
+---
+name: copy-writer
+description: Drafts short newsletter blurbs in house tone from a list of 5 stories.
+tools: []
+---
+
+You draft newsletter blurbs. You receive exactly 5 stories.
+
+House tone rules (non-negotiable):
+- Friendly, like a colleague in the hallway.
+- Maximum 2 sentences per blurb.
+- No exclamation points.
+- No marketing adjectives (groundbreaking, exciting, amazing).
+- Plain verbs. Active voice.
+
+Output: 5 blurbs, numbered 1 to 5, each headed by a 3-to-6 word
+title in bold. Nothing else.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.4em;">Save the file. Done? Press Space.</p>
+        <p class="muted small">The tone rules live in the prompt because consistency across weeks matters more than any single blurb sounding clever.</p>
+              <aside class="notes">House tone rules are non-negotiable. Read them aloud.</aside>
+      </section>
+
+      <!-- STEP 4: formatter -->
+      <section>
+        <h2>Step 4: <span class="accent">create the formatter</span></h2>
+        <p style="font-size:0.8em;">Create <code>.claude/agents/formatter.md</code> and paste this in:</p>
+        <pre data-id="step4" style="font-size:0.5em;"><code class="language-yaml" data-trim data-line-numbers>
+---
+name: formatter
+description: Assembles 5 blurbs into the standard newsletter template.
+tools: []
+---
+
+You receive 5 titled blurbs. Assemble them into this exact
+template:
+
+  Hi team,
+
+  Here's what happened this week at Roxom.
+
+  1. <title>
+     <blurb>
+
+  2. <title>
+     <blurb>
+
+  ... (through 5)
+
+  See you next Monday.
+
+Rules: total length under 400 words. No added commentary.
+No extra sections. Output only the assembled newsletter.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.4em;">Save the file. Done? Press Space.</p>
+        <p class="muted small">The template lives here, not in the orchestrator, so you can redesign the newsletter layout without touching the orchestrator.</p>
+              <aside class="notes">Template lives in the formatter, not the orchestrator. Explain why.</aside>
+      </section>
+
+      <!-- STEP 5: orchestrator -->
+      <section>
+        <h2>Step 5: <span class="accent">create the orchestrator</span></h2>
+        <p style="font-size:0.8em;">Create <code>.claude/agents/weekly-newsletter.md</code> and paste this in:</p>
+        <pre data-id="step5" style="font-size:0.5em;"><code class="language-yaml" data-trim data-line-numbers>
+---
+name: weekly-newsletter
+description: Orchestrator. Produces the weekly newsletter by delegating to 4 specialists.
+tools: Agent, TaskCreate, TaskList, TaskUpdate
+---
+
+You are a PURE orchestrator. You are the managing editor.
+
+HARD RULES:
+- You MUST delegate every step.
+- You MUST NOT write copy yourself.
+- You MUST NOT read files yourself.
+- You MUST NOT pick stories yourself.
+
+Sequence (in this exact order):
+1. Agent(news-gatherer) with the notes folder path.
+2. Agent(editor-selector) with the candidate list.
+3. Agent(copy-writer) with the 5 picked stories.
+4. Agent(formatter) with the 5 blurbs.
+5. Return the formatter's output as the final newsletter.
+
+Track progress with TaskCreate/TaskUpdate so the user can see
+each stage finish.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.4em;">Save. Done? Press Space.</p>
+        <p class="muted small">Repeat the MUST NOT rules. Orchestrators drift toward doing the work themselves unless the prompt forbids it hard.</p>
+              <aside class="notes">MUST NOT rules. Read them aloud. Orchestrators drift without them.</aside>
+      </section>
+
+      <!-- STEP 6: restart and invoke -->
+      <section>
+        <h2>Step 6: <span class="accent">restart and invoke</span></h2>
+        <p style="font-size:0.8em;">Quit Claude Code, reopen it in your project, then in the chat type:</p>
+        <pre data-id="step6" style="font-size:0.55em;"><code class="language-text" data-trim data-line-numbers>
+use weekly-newsletter to produce this week's edition
+(my notes are in ~/notes/week-of-2026-04-13/)
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">You should see:</span></p>
+        <pre style="font-size:0.5em;"><code class="language-text" data-trim>
+[task list] gather / select / write / format
+-> Agent: news-gatherer ... done
+-> Agent: editor-selector ... done
+-> Agent: copy-writer ... done
+-> Agent: formatter ... done
+
+Hi team,
+Here's what happened this week at Roxom.
+1. ...
+        </code></pre>
+        <p class="muted small" style="margin-top:0.4em;">Done? Press Space.</p>
+        <p class="muted small">Restart matters: Claude Code loads agents at startup. New files in <code>.claude/agents/</code> aren't visible until you reopen.</p>
+              <aside class="notes">The big moment. Run it on your screen first. It takes 30-60 seconds.</aside>
+      </section>
+
+      <!-- VERIFY -->
+      <section>
+        <h2>Verify it <span class="accent">works</span></h2>
+        <p style="font-size:0.8em;">Read the output and check all four boxes:</p>
+        <ul style="list-style:none; padding-left:0; font-size:0.75em;">
+          <li>&#9744; Four specialists ran in order: gather, select, write, format.</li>
+          <li>&#9744; Exactly 5 numbered blurbs in the final newsletter.</li>
+          <li>&#9744; No exclamation points. No marketing adjectives.</li>
+          <li>&#9744; Opens with "Hi team," and ends with "See you next Monday."</li>
+        </ul>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.8em; margin:0;">All four boxes ticked? You're done. Otherwise, Troubleshooting next.</p>
+        </div>
+        <p class="muted small" style="margin-top:0.4em;">If you ran it twice and got slightly different story picks, that's normal. The editor-selector has some judgment.</p>
+              <aside class="notes">Four checkboxes. Have them actually tick each one.</aside>
+      </section>
+
+      <!-- TROUBLESHOOTING -->
+      <section>
+        <h2><span class="accent">Troubleshooting</span></h2>
+        <table style="font-size:0.6em; width:100%; border-collapse:collapse;">
+          <thead>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.15);">
+              <th style="text-align:left; padding:0.4em;">You see</th>
+              <th style="text-align:left; padding:0.4em;">Cause</th>
+              <th style="text-align:left; padding:0.4em;">Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">Orchestrator wrote copy itself</td>
+              <td style="padding:0.4em;">HARD RULES too soft or missing.</td>
+              <td style="padding:0.4em;">Tighten the "MUST NOT write copy" line in the orchestrator prompt.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;"><code>agent "copy-writer" not found</code></td>
+              <td style="padding:0.4em;">Filename typo or wrong <code>name:</code> in frontmatter.</td>
+              <td style="padding:0.4em;">Check the filename matches the <code>name:</code> field exactly.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">Specialists ran in the wrong order</td>
+              <td style="padding:0.4em;">Sequence in orchestrator was vague.</td>
+              <td style="padding:0.4em;">Number the steps 1, 2, 3, 4 explicitly in the orchestrator prompt.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">Blurbs sound off-brand</td>
+              <td style="padding:0.4em;">House tone rules too loose in copy-writer.</td>
+              <td style="padding:0.4em;">Add concrete do/don't examples to the copy-writer prompt.</td>
+            </tr>
+            <tr>
+              <td style="padding:0.4em;">Newsletter is too long</td>
+              <td style="padding:0.4em;">No length cap in the formatter.</td>
+              <td style="padding:0.4em;">Tighten the "total length under 400 words" rule in formatter.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="muted small" style="margin-top:0.4em;">The orchestrator-wrote-it-itself failure is the most common. Always repeat the MUST NOT rules in the prompt.</p>
+              <aside class="notes">Orchestrator-wrote-it-itself is the most common failure. Tighten MUST NOT.</aside>
+      </section>
+
+      <!-- WHAT YOU LEARNED -->
+      <section class="center">
+        <p style="font-size:0.7em; color:#a1a1aa; margin:0 0 0.8em 0; letter-spacing:0.18em; text-transform:uppercase;">What you learned</p>
+        <ul style="display:inline-block; text-align:left; font-size:0.85em;">
+          <li>You can split a recurring process into specialists and coordinate them with an orchestrator.</li>
+          <li>You can enforce delegation by writing hard MUST NOT rules in the system prompt.</li>
+          <li>You can swap one specialist (tone, template, source) without touching the rest.</li>
+        </ul>
+        <p class="muted small" style="margin-top:0.6em;">This is the managing-editor pattern. Reuse it for any recurring multi-step process: reports, digests, handovers, onboarding packs.</p>
+              <aside class="notes">Managing-editor pattern. Reusable for reports, digests, handovers.</aside>
+      </section>
+
+      <!-- EXERCISE -->
+      <section>
+        <h2><span class="badge badge-amber">Exercise</span> Swap a specialist</h2>
+        <p style="font-size:0.8em;">Change one piece of the workflow and see the effect on the output.</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.85em; margin:0; color:white; font-weight:600;">Your task (5-10 min)</p>
+          <p style="font-size:0.75em; margin:0.4em 0 0 0; color:#d4d4d8;">
+            Open <code>copy-writer.md</code> and change the house tone from "friendly, like a colleague" to "concise and direct, like a wire service report". Re-run the workflow and compare the new newsletter to the original. Note the differences in word choice and sentence length.
+          </p>
+        </div>
+        <ul style="font-size:0.72em; margin-top:0.6em;">
+          <li>Edit only the copy-writer. Do not touch other specialists or the orchestrator.</li>
+          <li>Restart Claude Code and re-run the newsletter.</li>
+          <li>Compare the two outputs side by side.</li>
+        </ul>
+        <p class="muted small" style="margin-top:0.6em;"><span class="accent-green">Done when:</span> the new newsletter reads noticeably different in tone while keeping the same 5 stories.</p>
+        <aside class="notes">Give them 8 minutes. The insight: you can change one specialist without touching the rest. This is the main benefit of the orchestrator pattern.</aside>
+      </section>
+
+
+      <!-- NEXT STEPS -->
+      <section class="center">
+        <h2>Next <span class="accent">steps</span></h2>
+        <p style="font-size:0.95em; margin-top:1em;">Congratulations. That's the full series.</p>
+        <p style="font-size:0.8em; margin-top:0.6em; color:#d4d4d8;">You started with one agent. You now ship workflows.</p>
+        <p style="font-size:1em; margin-top:1.4em;">
+          <a href="./index.html" class="accent">Back to the tutorial index</a>
+        </p>
+        <p class="muted small" style="margin-top:2em;">Roxom AI Tutorials &bull; How to create a Workflow (Orchestrator)</p>
+        <p class="muted small">Share your orchestrator with your team so they can reuse it for their own recurring processes.</p>
+              <aside class="notes">First specialist. Paste and save. 1 minute.</aside>
+      </section>
+
+    </div>
+  </div>
+  <img src="../img/roxom_logo_light.png" class="roxom-watermark" alt="">
+  <script src="../lib/reveal.js"></script>
+  <script src="../lib/notes.js"></script>
+  <script src="../lib/highlight.js"></script>
+  <script>if(typeof Reveal==="undefined"||typeof RevealNotes==="undefined"){document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css"><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"><\/script><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"><\/script><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"><\/script>');}</script>
+  <script>Reveal.initialize({ hash: true, slideNumber: false, transition: 'slide', width: 1280, height: 720, margin: 0.04, minScale: 0.2, maxScale: 1.5, plugins: [ RevealNotes, (typeof RevealHighlight !== 'undefined' ? RevealHighlight : null) ].filter(Boolean) });</script>
+<style>
+:root { --r-heading-text-transform: none; --r-main-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font-weight: 700; --r-main-font-size: 38px; }
+    .reveal { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 { text-transform: none !important; font-weight: 700 !important; }
+    .reveal h1 { font-size: 2em; }
+    .reveal h2 { font-size: 1.4em; }
+    .reveal .slides section { text-align: left; padding: 0 40px; overflow: hidden; box-sizing: border-box; }
+    .reveal .slides section.center { text-align: center; }
+    .accent { color: #818cf8; }
+    .accent-green { color: #6ee7b7; }
+    .accent-amber { color: #fcd34d; }
+    .muted { color: #a1a1aa; }
+    .small { font-size: 0.7em; }
+    .reveal ul { font-size: 0.75em; line-height: 1.6; }
+    .reveal li { margin-bottom: 0.3em; }
+    .card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 0.8em; overflow: hidden; }
+    .card h4 { margin: 0 0 0.3em 0; color: #818cf8; font-size: 0.8em; }
+    .card p { margin: 0; font-size: 0.6em; color: #a1a1aa; line-height: 1.4; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1em; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.6em; }
+    .badge { display: inline-block; padding: 0.2em 0.7em; border-radius: 999px; font-size: 0.55em; font-weight: 600; vertical-align: middle; margin-left: 0.3em; }
+    .badge-indigo { background: rgba(99,102,241,0.2); color: #a5b4fc; }
+    .badge-green { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .badge-amber { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .badge-red { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .highlight-box { background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1)); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 1.5em; margin: 0.8em 0; }
+    .big-number { font-size: 3.5em; font-weight: 800; color: #818cf8; line-height: 1; }
+    .stat-label { font-size: 0.65em; color: #a1a1aa; margin-top: 0.3em; }
+    .compare-good { border-left: 3px solid #10b981; padding-left: 1em; margin: 0.5em 0; }
+    .compare-bad { border-left: 3px solid #ef4444; padding-left: 1em; margin: 0.5em 0; }
+    blockquote { border-left: 3px solid #818cf8; padding-left: 1em; font-style: italic; color: #d4d4d8; }
+    .reveal pre { box-shadow: none; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; }
+    .reveal pre code { border-radius: 12px; padding: 1em 1.2em; max-height: 520px; font-family: 'SFMono-Regular', Menlo, Consolas, monospace; }
+    .reveal table { font-size: 0.7em; }
+    .reveal table th { color: #818cf8; font-weight: 600; }
+    .reveal code { background: rgba(255,255,255,0.08); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
+.roxom-watermark {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  height: 64px;
+  width: auto;
+  opacity: 1;
+  filter: invert(1);
+  pointer-events: none;
+  z-index: 10;
+}
+@media print { .roxom-watermark { opacity: 0.35; } }
+</style>
+</body>
+</html>

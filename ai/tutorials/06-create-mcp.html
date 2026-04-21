@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connect Claude to your Notion workspace</title>
+  <link rel="stylesheet" href="../lib/reveal.css">
+  <link rel="stylesheet" href="../lib/theme-black.css">
+  <link rel="stylesheet" href="../lib/monokai.css">
+  <style>/* styles moved to end of body for CDN compatibility */</style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- COVER -->
+      <section class="center">
+        <h1>Connect Claude to your <span class="accent">Notion workspace</span></h1>
+        <p class="muted" style="font-size:1.1em;">Let Claude Code search and read your company Notion pages, so you can ask questions in plain language.</p>
+        <p style="margin-top:1.6em;">
+          <span class="badge badge-indigo">~25 min</span>
+          <span class="badge badge-amber">Intermediate</span>
+        </p>
+        <p class="muted small" style="margin-top:2em;">Tutorial 06 of 7. Press Space to begin.</p>
+        <p class="muted small">No coding here. Two terminal commands and one browser login. That is it.</p>
+              <aside class="notes">No coding. Two commands and a browser login. Set expectations low.</aside>
+      </section>
+
+      <!-- WHAT IS MCP -->
+      <section>
+        <h2>What is <span class="accent">MCP</span>?</h2>
+        <p style="font-size:0.85em;">MCP is how Claude talks to an outside tool like Notion or Google Drive.</p>
+        <ul style="font-size:0.8em;">
+          <li>Notion already wrote the server that connects their product to Claude.</li>
+          <li>You install it (one command) and log in (one click).</li>
+          <li>From then on, Claude can read your Notion workspace when you ask it to.</li>
+        </ul>
+        <p class="muted small" style="margin-top:0.8em;">You are not building anything. You are plugging in something someone else already built.</p>
+        <p class="muted small"><strong>Think of MCP as a power adapter.</strong> The Notion team shipped the plug. Claude Code has the socket. You connect the two.</p>
+              <aside class="notes">Power adapter analogy. Notion built the plug, Claude has the socket.</aside>
+      </section>
+
+      <!-- WHAT YOU'LL BUILD -->
+      <section>
+        <h2>What you'll <span class="accent">have</span></h2>
+        <p style="font-size:0.85em;">By the end, you'll have:</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.85em; margin:0; color:white; font-weight:600;">The finished setup</p>
+          <p style="font-size:0.75em; margin:0.4em 0 0 0; color:#d4d4d8;">
+            A working Notion connection inside Claude Code. You can ask questions in plain English and Claude finds the answer in your Notion pages.
+          </p>
+          <pre style="font-size:0.5em; margin-top:0.8em;"><code class="language-bash" data-trim>
+# In Claude Code
+&gt; find our Q2 marketing plan in Notion
+
+=&gt; Claude searches Notion, returns the page title, link, and a short summary.
+          </code></pre>
+        </div>
+              <aside class="notes">Show the expected search result on your screen.</aside>
+      </section>
+
+      <!-- BEFORE YOU START -->
+      <section>
+        <h2>Before you <span class="accent">start</span></h2>
+        <p style="font-size:0.8em;">Tick each box before moving on:</p>
+        <ul style="list-style:none; padding-left:0;">
+          <li>☐ Claude Code installed and working (tutorial 01).</li>
+          <li>☐ The <code>claude</code> command runs from any terminal (to test: open a terminal, type <code>claude --version</code>, press Enter. If you see a version, you're good).</li>
+          <li>☐ A Notion account with access to your company workspace.</li>
+          <li>☐ Permission to log into Notion from a browser on this laptop.</li>
+          <li>☐ At least one Notion page you want Claude to read.</li>
+        </ul>
+        <p class="muted small" style="margin-top:1em;">Missing one? Fix it now, then come back. The steps below assume all boxes are ticked.</p>
+        <p class="muted small"><strong>Reminder:</strong> write your prompts and configs in English. Tutorial 01 explains why.</p>
+        <p class="muted small"><strong>Why a page?</strong> Step 2 asks you to pick a page so you have something concrete to test against in Step 7.</p>
+        <p class="muted small"><strong>If <code>claude --version</code> says "command not found":</strong> reinstall Claude Code from the official instructions, then close and reopen your terminal. Tutorial 04 has a "what is a terminal" slide if that is unfamiliar.</p>
+              <aside class="notes">The Notion account is the blocker. If someone lacks access, pair them with a neighbor.</aside>
+      </section>
+
+      <!-- STEP 1 -->
+      <section>
+        <h2>Step 1: <span class="accent">pick a test page</span></h2>
+        <p style="font-size:0.8em;">Open Notion in your browser. Find a page you're happy for Claude to read first. A meeting note, a project brief, a Q2 plan, anything you know well.</p>
+        <p style="font-size:0.8em; margin-top:0.6em;">Copy its title somewhere. You will look for that exact phrase in Step 7.</p>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">You should have:</span></p>
+        <pre style="font-size:0.55em;"><code class="language-text" data-trim>
+Page title written down, for example:
+  "Q2 2026 Marketing Plan"
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Done? Press Space for Step 2.</p>
+        <p class="muted small"><strong>Pick something you can verify.</strong> If Claude says "I found a Q2 plan from 2023", you want to recognise that as the wrong page.</p>
+              <aside class="notes">Pick a page they know well. Verification only works if they can cross-check.</aside>
+      </section>
+
+      <!-- STEP 2 -->
+      <section>
+        <h2>Step 2: <span class="accent">confirm you can open the page</span></h2>
+        <p style="font-size:0.8em;">In the Notion browser tab, click the page you picked. If it opens and you can read it, Claude will be able to read it too once connected.</p>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">You should see:</span></p>
+        <pre style="font-size:0.55em;"><code class="language-text" data-trim>
+The full page, no "Request access" banner, no "Locked" message.
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Done? Press Space for Step 3.</p>
+        <p class="muted small"><strong>Why this matters.</strong> The Notion connection uses your identity. Claude can only see what you can see. Pages you don't have access to stay invisible.</p>
+              <aside class="notes">Quick confirmation step. 30 seconds.</aside>
+      </section>
+
+      <!-- STEP 3 -->
+      <section>
+        <h2>Step 3: <span class="accent">add the Notion connection</span></h2>
+        <p style="font-size:0.8em;">Open a terminal window (Mac: <code>Cmd</code>+<code>Space</code>, type Terminal, press Enter. Windows: press the Windows key, type Terminal, press Enter. Tutorial 04 has a longer refresher). Make sure you are NOT inside a Claude Code chat. Paste this one line. It tells Claude Code about Notion's hosted MCP server.</p>
+        <pre data-id="step3" style="font-size:0.55em;"><code class="language-bash" data-trim data-line-numbers>
+claude mcp add --transport http --scope user notion https://mcp.notion.com/mcp
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">You should see:</span></p>
+        <pre style="font-size:0.5em;"><code class="language-text" data-trim>
+Added HTTP MCP server notion with URL https://mcp.notion.com/mcp to user config
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Done? Press Space for Step 4.</p>
+        <p class="muted small"><strong>What the flags mean.</strong> <code>--transport http</code> tells Claude the server is on the web, not on your laptop. <code>--scope user</code> makes the connection available in every project on this machine. <code>notion</code> is the short name you'll see later. The URL is Notion's official MCP endpoint.</p>
+              <aside class="notes">One command. Paste it exactly. Typos in the URL are common.</aside>
+      </section>
+
+      <!-- STEP 4 -->
+      <section>
+        <h2>Step 4: <span class="accent">check it registered</span></h2>
+        <p style="font-size:0.8em;">Still in the terminal, list the MCP servers Claude Code knows about:</p>
+        <pre data-id="step4" style="font-size:0.55em;"><code class="language-bash" data-trim data-line-numbers>
+claude mcp list
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">You should see:</span></p>
+        <pre style="font-size:0.5em;"><code class="language-text" data-trim>
+notion: https://mcp.notion.com/mcp (HTTP)
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">A line with <code>notion</code> on it. Done? Press Space for Step 5.</p>
+        <p class="muted small"><strong>No notion line?</strong> Step 3 did not write the config. Re-run the command exactly as shown. Watch for typos in the URL.</p>
+              <aside class="notes">Quick check. If notion is not listed, re-run Step 3.</aside>
+      </section>
+
+      <!-- STEP 5 -->
+      <section>
+        <h2>Step 5: <span class="accent">log in from inside Claude</span></h2>
+        <p style="font-size:0.8em;">Start Claude Code, then open the MCP menu:</p>
+        <pre data-id="step5" style="font-size:0.55em;"><code class="language-bash" data-trim data-line-numbers>
+# terminal
+claude
+
+# inside Claude Code
+/mcp
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">You should see:</span> a list of servers. Next to <code>notion</code> there's an option to authenticate. Select it. Your browser opens a Notion login page. Approve access. The browser tab closes itself.</p>
+        <p class="muted small" style="margin-top:0.6em;">Done? Press Space for Step 6.</p>
+        <p class="muted small"><strong>Why a browser login?</strong> Notion needs you to confirm it's really you. This is the same screen you see when any new app asks for Notion access. No token to copy, no key to paste.</p>
+              <aside class="notes">The browser login is the slowest part. Some Notion workspaces need admin approval.</aside>
+      </section>
+
+      <!-- STEP 6 -->
+      <section>
+        <h2>Step 6: <span class="accent">confirm the tool is ready</span></h2>
+        <p style="font-size:0.8em;">Back inside Claude Code, run <code>/mcp</code> again. The status next to <code>notion</code> should now read connected.</p>
+        <pre data-id="step6" style="font-size:0.55em;"><code class="language-text" data-trim data-line-numbers>
+/mcp
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">You should see:</span></p>
+        <pre style="font-size:0.5em;"><code class="language-text" data-trim>
+notion    connected    N tools available
+        </code></pre>
+        <p class="muted small" style="margin-top:0.6em;">Done? Press Space for Step 7.</p>
+        <p class="muted small"><strong>Still pending?</strong> The OAuth window may be waiting for you. Switch back to your browser, complete the approval, then re-run <code>/mcp</code>.</p>
+              <aside class="notes">If still pending, the OAuth window is waiting in the browser. Switch tabs.</aside>
+      </section>
+
+      <!-- STEP 7 -->
+      <section>
+        <h2>Step 7: <span class="accent">ask Claude to find something</span></h2>
+        <p style="font-size:0.8em;">In Claude Code, type a direct request using the page title you noted in Step 1:</p>
+        <pre data-id="step7" style="font-size:0.55em;"><code class="language-text" data-trim data-line-numbers>
+Search my Notion for "Q2 2026 Marketing Plan" and tell me the page link.
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">You should see:</span> Claude uses the Notion tool (watch for a line that mentions the Notion server), then returns the page title and a Notion URL that opens your page.</p>
+        <p class="muted small" style="margin-top:0.6em;">Done? Press Space for Step 8.</p>
+        <p class="muted small"><strong>If Claude answers without using Notion</strong>, it guessed from memory. Add "use the Notion tool" to your prompt and try again.</p>
+              <aside class="notes">Run this on your screen first. If Claude answers without using Notion, add 'use the Notion tool'.</aside>
+      </section>
+
+      <!-- STEP 8 -->
+      <section>
+        <h2>Step 8: <span class="accent">read and summarise</span></h2>
+        <p style="font-size:0.8em;">Now ask a follow-up that needs Claude to actually read the page:</p>
+        <pre data-id="step8" style="font-size:0.55em;"><code class="language-text" data-trim data-line-numbers>
+Open that page and give me the top 3 takeaways in bullet points.
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">You should see:</span> three bullets that match what the page actually says. Skim the page yourself to cross-check.</p>
+        <p class="muted small" style="margin-top:0.6em;">If the bullets match, the full flow works. Press Space.</p>
+        <p class="muted small"><strong>Try a few more.</strong> "Find our onboarding checklist." "Pull the latest weekly update from the product team." The more specific your language, the better the search.</p>
+              <aside class="notes">Follow-up question forces a real read. Cross-check against the page.</aside>
+      </section>
+
+      <!-- VERIFY -->
+      <section>
+        <h2>Verify it <span class="accent">works</span></h2>
+        <p style="font-size:0.8em;">Ask one combined question that forces Claude to search and read:</p>
+        <pre style="font-size:0.55em;"><code class="language-text" data-trim>
+Find the most recent meeting notes in Notion with "product sync" in the title, and summarise the decisions in 3 bullets.
+        </code></pre>
+        <p style="font-size:0.75em; margin-top:0.6em;"><span class="accent-green">Expected:</span> Claude names the Notion tool, returns the page link, and three bullets you can verify against the page.</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.8em; margin:0;">If you see a real page link and accurate bullets, you're done. Otherwise, check Troubleshooting next.</p>
+        </div>
+        <p class="muted small" style="margin-top:0.4em;"><strong>Verification only counts if you can cross-check.</strong> Open the page yourself and confirm the bullets are real, not invented.</p>
+              <aside class="notes">Have them open the Notion page and compare. Invented bullets are the failure mode.</aside>
+      </section>
+
+      <!-- TROUBLESHOOTING -->
+      <section>
+        <h2><span class="accent">Troubleshooting</span></h2>
+        <table style="font-size:0.58em; width:100%; border-collapse:collapse;">
+          <thead>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.15);">
+              <th style="text-align:left; padding:0.4em;">You see</th>
+              <th style="text-align:left; padding:0.4em;">Cause</th>
+              <th style="text-align:left; padding:0.4em;">Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;"><code>notion</code> missing from <code>claude mcp list</code>.</td>
+              <td style="padding:0.4em;">Step 3 command did not run or had a typo.</td>
+              <td style="padding:0.4em;">Re-run the Step 3 command exactly as shown.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">Login page shows "invalid token" or "access denied".</td>
+              <td style="padding:0.4em;">Notion login expired or workspace blocks third-party apps.</td>
+              <td style="padding:0.4em;">Log into Notion in your browser first, then retry <code>/mcp</code>. If a workspace admin blocks apps, ask them to allow the Notion MCP.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;">Search returns empty or "no pages found".</td>
+              <td style="padding:0.4em;">The Notion connection has access to fewer pages than your account.</td>
+              <td style="padding:0.4em;">In Notion, open the page and use Share to grant access to the Notion MCP integration, then retry.</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+              <td style="padding:0.4em;"><code>command not found: claude</code>.</td>
+              <td style="padding:0.4em;">Claude Code not installed on this machine.</td>
+              <td style="padding:0.4em;">Go back to tutorial 01 and install it.</td>
+            </tr>
+            <tr>
+              <td style="padding:0.4em;">Claude answers without using the Notion tool.</td>
+              <td style="padding:0.4em;">Prompt was vague, Claude guessed from memory.</td>
+              <td style="padding:0.4em;">Rephrase: "Use the Notion tool to search for..." Be explicit about wanting a Notion result.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="muted small" style="margin-top:0.4em;"><strong>Nothing here matches your error?</strong> Share the exact message with the team. Nine times out of ten someone has hit it before.</p>
+              <aside class="notes">Access denied usually means workspace admin blocks third-party apps.</aside>
+      </section>
+
+      <!-- WHAT YOU LEARNED -->
+      <section class="center">
+        <p style="font-size:0.7em; color:#a1a1aa; margin:0 0 0.8em 0; letter-spacing:0.18em; text-transform:uppercase;">What you learned</p>
+        <ul style="display:inline-block; text-align:left; font-size:0.85em;">
+          <li>You can connect Claude Code to Notion with one command and one browser login.</li>
+          <li>You can ask Claude to find and read your real Notion pages in plain language.</li>
+          <li>You can verify a search worked by cross-checking the page link and summary against the actual page.</li>
+        </ul>
+        <p class="muted small" style="margin-top:0.6em;"><strong>Next up:</strong> the same pattern works for Google Drive, Linear, Figma, and many more. Once you've done one MCP, you've done them all.</p>
+              <aside class="notes">Same pattern works for Google Drive, Linear, Figma. Plant the seed.</aside>
+      </section>
+
+      <!-- EXERCISE -->
+      <section>
+        <h2><span class="badge badge-amber">Exercise</span> Ask Claude 3 Notion questions</h2>
+        <p style="font-size:0.8em;">Practice using the Notion connection with real questions from your work.</p>
+        <div class="highlight-box" style="margin-top:0.8em;">
+          <p style="font-size:0.85em; margin:0; color:white; font-weight:600;">Your task (5-10 min)</p>
+          <p style="font-size:0.75em; margin:0.4em 0 0 0; color:#d4d4d8;">
+            Ask Claude 3 different questions about pages in your Notion workspace. For each answer, open the real Notion page and verify the answer is accurate.
+          </p>
+        </div>
+        <ul style="font-size:0.72em; margin-top:0.6em;">
+          <li>Question 1: "Find [specific page title] in Notion and summarize it."</li>
+          <li>Question 2: "Who owns [project name] according to Notion?"</li>
+          <li>Question 3: "What were the action items from the last [meeting type] in Notion?"</li>
+        </ul>
+        <p class="muted small" style="margin-top:0.6em;"><span class="accent-green">Done when:</span> all 3 answers checked against the real pages. Note any answer Claude got wrong.</p>
+        <aside class="notes">Give them 8 minutes. The verification step is the exercise. If Claude invents facts, teach them to add 'use the Notion tool' to force a real search.</aside>
+      </section>
+
+
+      <!-- NEXT STEPS -->
+      <section class="center">
+        <h2>Next <span class="accent">steps</span></h2>
+        <p style="font-size:0.9em; margin-top:1em;">Continue with:</p>
+        <p style="font-size:1em;">
+          <a href="./07-create-workflow.html" class="accent">07. How to build a workflow</a>
+        </p>
+        <p class="muted small" style="margin-top:2em;">Roxom AI Tutorials &bull; Connect Claude to your Notion workspace</p>
+        <p class="muted small"><strong>Keep experimenting.</strong> Try asking Claude to draft a Slack message from a Notion doc, or to pull action items out of your meeting notes.</p>
+              <aside class="notes">Pick a page they know well. Verification only works if they can cross-check.</aside>
+      </section>
+
+    </div>
+  </div>
+  <img src="../img/roxom_logo_light.png" class="roxom-watermark" alt="">
+  <script src="../lib/reveal.js"></script>
+  <script src="../lib/notes.js"></script>
+  <script src="../lib/highlight.js"></script>
+  <script>if(typeof Reveal==="undefined"||typeof RevealNotes==="undefined"){document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css"><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"><\/script><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"><\/script><script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"><\/script>');}</script>
+  <script>Reveal.initialize({ hash: true, slideNumber: false, transition: 'slide', width: 1280, height: 720, margin: 0.04, minScale: 0.2, maxScale: 1.5, plugins: [ RevealNotes, (typeof RevealHighlight !== 'undefined' ? RevealHighlight : null) ].filter(Boolean) });</script>
+<style>
+:root { --r-heading-text-transform: none; --r-main-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --r-heading-font-weight: 700; --r-main-font-size: 38px; }
+    .reveal { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 { text-transform: none !important; font-weight: 700 !important; }
+    .reveal h1 { font-size: 2em; }
+    .reveal h2 { font-size: 1.4em; }
+    .reveal .slides section { text-align: left; padding: 0 40px; overflow: hidden; box-sizing: border-box; }
+    .reveal .slides section.center { text-align: center; }
+    .accent { color: #818cf8; }
+    .accent-green { color: #6ee7b7; }
+    .accent-amber { color: #fcd34d; }
+    .muted { color: #a1a1aa; }
+    .small { font-size: 0.7em; }
+    .reveal ul { font-size: 0.75em; line-height: 1.6; }
+    .reveal li { margin-bottom: 0.3em; }
+    .card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 0.8em; overflow: hidden; }
+    .card h4 { margin: 0 0 0.3em 0; color: #818cf8; font-size: 0.8em; }
+    .card p { margin: 0; font-size: 0.6em; color: #a1a1aa; line-height: 1.4; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1em; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.6em; }
+    .badge { display: inline-block; padding: 0.2em 0.7em; border-radius: 999px; font-size: 0.55em; font-weight: 600; vertical-align: middle; margin-left: 0.3em; }
+    .badge-indigo { background: rgba(99,102,241,0.2); color: #a5b4fc; }
+    .badge-green { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .badge-amber { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .badge-red { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .highlight-box { background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1)); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 1.5em; margin: 0.8em 0; }
+    .big-number { font-size: 3.5em; font-weight: 800; color: #818cf8; line-height: 1; }
+    .stat-label { font-size: 0.65em; color: #a1a1aa; margin-top: 0.3em; }
+    .compare-good { border-left: 3px solid #10b981; padding-left: 1em; margin: 0.5em 0; }
+    .compare-bad { border-left: 3px solid #ef4444; padding-left: 1em; margin: 0.5em 0; }
+    blockquote { border-left: 3px solid #818cf8; padding-left: 1em; font-style: italic; color: #d4d4d8; }
+    .reveal pre { box-shadow: none; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; }
+    .reveal pre code { border-radius: 12px; padding: 1em 1.2em; max-height: 520px; font-family: 'SFMono-Regular', Menlo, Consolas, monospace; }
+    .reveal table { font-size: 0.7em; }
+    .reveal table th { color: #818cf8; font-weight: 600; }
+    .reveal code { background: rgba(255,255,255,0.08); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
+.roxom-watermark {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  height: 64px;
+  width: auto;
+  opacity: 1;
+  filter: invert(1);
+  pointer-events: none;
+  z-index: 10;
+}
+@media print { .roxom-watermark { opacity: 0.35; } }
+</style>
+</body>
+</html>
